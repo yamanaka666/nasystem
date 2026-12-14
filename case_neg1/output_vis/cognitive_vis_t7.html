@@ -1,0 +1,176 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 600px;
+                 background-color: #ffffff;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": {"background": "#93C5FD", "border": "#475569"}, "fixed": {"x": true, "y": true}, "id": "EF_sadness", "label": "EF: sadness", "shape": "diamond", "size": 24, "x": -340.0, "y": 0.0}, {"color": {"background": "#93C5FD", "border": "#334155"}, "fixed": {"x": true, "y": true}, "id": "C_7_1", "label": "\u3067\u304d\u3066\u3044\u307e\u305b\u3093", "shape": "box", "title": "sadness: 0.93", "x": 150.0, "y": -200.0}, {"color": {"background": "#93C5FD", "border": "#334155"}, "fixed": {"x": true, "y": true}, "id": "C_7_2", "label": "\u76f4\u524d\u306b\u3067\u304d\u3066\u3044\u307e\u305b\u3093\u3068", "shape": "box", "title": "sadness: 0.90 fear: 0.08", "x": 380.0, "y": 0.0}, {"color": {"background": "#93C5FD", "border": "#334155"}, "fixed": {"x": true, "y": true}, "id": "C_7_3", "label": "\u76f4\u524d\u306b\u3067\u304d\u3066\u3044\u307e\u305b\u3093\u3068\u767d\u72b6\u3059\u308b", "shape": "box", "title": "sadness: 0.90 fear: 0.07", "x": 150.0, "y": 200.0}, {"color": {"background": "#93C5FD", "border": "#334155"}, "fixed": {"x": true, "y": true}, "id": "C_7_4", "label": "\u30e1\u30f3\u30d0\u30fc\u5168\u54e1\u304c\u614c\u3066\u3066\u4f5c\u696d\u3092\u5206\u62c5\u3059\u308b\u3053\u3068\u306b\u306a\u308a", "shape": "box", "title": "sadness: 0.91 fear: 0.06", "x": -80.0, "y": 0.0}]);
+                  edges = new vis.DataSet([{"arrows": "to", "color": "#2563EB", "dashes": false, "from": "C_7_1", "label": "-0.80", "title": "Layer: FCM\u003cbr\u003eWeight: -0.80\u003cbr\u003eReason: \u300e\u3067\u304d\u3066\u3044\u307e\u305b\u3093\u300f\u3068\u3044\u3046\u8a8d\u77e5\u304c\u300e\u30e1\u30f3\u30d0\u30fc\u5168\u54e1\u304c\u614c\u3066\u3066\u4f5c\u696d\u3092\u5206\u62c5\u3059\u308b\u3053\u3068\u306b\u306a\u308a\u300f\u3068\u3044\u3046\u72b6\u6cc1\u3092\u5f15\u304d\u8d77\u3053\u3057\u305f\u305f\u3081\u3001\u8ca0\u306e\u56e0\u679c\u95a2\u4fc2\u304c\u3042\u308b\u3068\u63a8\u6e2c\u3055\u308c\u308b\u3002", "to": "C_7_4", "width": 3.04}, {"arrows": "to", "color": "#DC2626", "dashes": false, "from": "C_7_4", "label": "+0.70", "title": "Layer: FCM\u003cbr\u003eWeight: +0.70\u003cbr\u003eReason: \u300e\u30e1\u30f3\u30d0\u30fc\u5168\u54e1\u304c\u614c\u3066\u3066\u4f5c\u696d\u3092\u5206\u62c5\u3059\u308b\u3053\u3068\u306b\u306a\u308a\u300f\u3068\u3044\u3046\u72b6\u6cc1\u304c\u300e\u76f4\u524d\u306b\u3067\u304d\u3066\u3044\u307e\u305b\u3093\u3068\u767d\u72b6\u3059\u308b\u300f\u3068\u3044\u3046\u8a8d\u77e5\u3092\u5f37\u5316\u3057\u305f\u53ef\u80fd\u6027\u304c\u3042\u308b\u3002", "to": "C_7_3", "width": 2.6599999999999997}, {"arrows": "to", "color": "#DC2626", "dashes": true, "from": "EF_sadness", "label": "+0.90", "title": "Layer: EF\u003cbr\u003eWeight: +0.90\u003cbr\u003eReason: \u300e\u3067\u304d\u3066\u3044\u307e\u305b\u3093\u300f\u3068\u3044\u3046\u8a8d\u77e5\u304c\u5f37\u3044\u60b2\u3057\u307f\u306e\u611f\u60c5\u306b\u3088\u3063\u3066\u3055\u3089\u306b\u5f37\u5316\u3055\u308c\u305f\u3068\u8003\u3048\u3089\u308c\u308b\u3002", "to": "C_7_1", "width": 3.42}, {"arrows": "to", "color": "#DC2626", "dashes": true, "from": "EF_sadness", "label": "+0.85", "title": "Layer: EF\u003cbr\u003eWeight: +0.85\u003cbr\u003eReason: \u300e\u30e1\u30f3\u30d0\u30fc\u5168\u54e1\u304c\u614c\u3066\u3066\u4f5c\u696d\u3092\u5206\u62c5\u3059\u308b\u3053\u3068\u306b\u306a\u308a\u300f\u3068\u3044\u3046\u8a8d\u77e5\u304c\u60b2\u3057\u307f\u306e\u611f\u60c5\u306b\u3088\u3063\u3066\u5f37\u5316\u3055\u308c\u3001\u72b6\u6cc1\u306e\u6df1\u523b\u3055\u3092\u5897\u3057\u305f\u3068\u63a8\u6e2c\u3055\u308c\u308b\u3002", "to": "C_7_4", "width": 3.23}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {"nodes": {"font": {"size": 15, "color": "#0f172a", "face": "HiraginoSans,Meiryo,sans-serif", "strokeWidth": 3, "strokeColor": "#ffffff"}, "borderWidth": 2, "margin": 10, "widthConstraint": {"maximum": 175}, "fixed": {"x": true, "y": true}}, "edges": {"font": {"size": 13, "color": "#0f172a", "background": "rgba(255,255,255,0.92)", "strokeWidth": 0, "align": "middle"}, "arrows": {"to": {"enabled": true, "scaleFactor": 0.9}}, "smooth": {"enabled": true, "type": "curvedCW", "roundness": 0.18}}, "interaction": {"dragNodes": false, "dragView": true, "zoomView": true, "hover": true}, "physics": {"enabled": false}};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    
+        
+            <div id="graph-legend" style="
+                position: fixed; top: 10px; left: 10px; z-index: 9999;
+                background: rgba(255, 255, 255, 0.94); border: 1px solid #cbd5e1;
+                border-radius: 8px; padding: 8px 10px; font-size: 11px; color: #1e293b;
+                font-family: 'Hiragino Sans', 'Meiryo', sans-serif;
+                box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12); max-width: 180px;
+            ">
+              <div style="font-weight:bold; margin-bottom:5px; border-bottom:1px solid #e2e8f0; padding-bottom:3px;">
+                ノード色凡例
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;"><span style="display:inline-block;width:13px;height:13px;border-radius:3px;background:#FDE047;border:1px solid #475569;flex-shrink:0;"></span><span>喜び (joy)</span></div><div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;"><span style="display:inline-block;width:13px;height:13px;border-radius:3px;background:#93C5FD;border:1px solid #475569;flex-shrink:0;"></span><span>悲しみ (sadness)</span></div><div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;"><span style="display:inline-block;width:13px;height:13px;border-radius:3px;background:#FDBA74;border:1px solid #475569;flex-shrink:0;"></span><span>期待 (anticipation)</span></div><div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;"><span style="display:inline-block;width:13px;height:13px;border-radius:3px;background:#F9A8D4;border:1px solid #475569;flex-shrink:0;"></span><span>驚き (surprise)</span></div><div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;"><span style="display:inline-block;width:13px;height:13px;border-radius:3px;background:#FCA5A5;border:1px solid #475569;flex-shrink:0;"></span><span>怒り (anger)</span></div><div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;"><span style="display:inline-block;width:13px;height:13px;border-radius:3px;background:#C4B5FD;border:1px solid #475569;flex-shrink:0;"></span><span>恐れ (fear)</span></div><div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;"><span style="display:inline-block;width:13px;height:13px;border-radius:3px;background:#6EE7B7;border:1px solid #475569;flex-shrink:0;"></span><span>嫌悪 (disgust)</span></div><div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;"><span style="display:inline-block;width:13px;height:13px;border-radius:3px;background:#5EEAD4;border:1px solid #475569;flex-shrink:0;"></span><span>信頼 (trust)</span></div><div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;"><span style="display:inline-block;width:13px;height:13px;border-radius:3px;background:#E2E8F0;border:1px solid #475569;flex-shrink:0;"></span><span>中立 (neutral)</span></div>
+              <div style="font-weight:bold; margin:7px 0 3px; border-bottom:1px solid #e2e8f0; padding-bottom:3px;">
+                エッジ凡例（因果・影響）
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px;">
+                <span style="display:inline-block;width:16px;height:3px;background:#DC2626;"></span>
+                <span>プラス影響 (+)</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px;">
+                <span style="display:inline-block;width:16px;height:3px;background:#2563EB;"></span>
+                <span>マイナス影響 (-)</span>
+              </div>
+              
+              <div style="margin-top:5px; color:#64748b; font-size:10px;">
+                ※ホイールで拡大縮小・ドラッグで画面移動可
+              </div>
+            </div>
+            
+        <script type="text/javascript">
+          window.addEventListener("load", function() {
+            if (window.location.search.indexOf("nolegend=1") !== -1) {
+              var lg = document.getElementById("graph-legend");
+              if (lg) lg.style.display = "none";
+            }
+            if (typeof network !== "undefined") {
+              network.redraw();
+              network.fit({ animation: false });
+            }
+          });
+          window.addEventListener("resize", function() {
+            if (typeof network !== "undefined") {
+              network.redraw();
+              network.fit({ animation: false });
+            }
+          });
+        </script>
+        </body>
+        
+</html>

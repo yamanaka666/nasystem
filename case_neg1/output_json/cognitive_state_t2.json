@@ -1,0 +1,197 @@
+{
+  "time_step": 2,
+  "narrative": "完璧なものを見せたかったので、誰にも相談せず徹夜で資料を仕上げました。自信を持って朝のミーティングでその資料を共有したんです。",
+  "environment": "完璧なものを見せたかったので、誰にも相談せず徹夜で資料を仕上げました。",
+  "action": "自信を持って朝のミーティングでその資料を共有したんです。",
+  "impact": {
+    "完璧なものを見せたかったので": 0.0,
+    "誰にも相談せず": 0.0,
+    "自信を持って": 0.0,
+    "自信を持って朝のミーティングでその資料を共有したんです": 0.0,
+    "リーダーから方向性が少しズレているから": 1.0,
+    "真っ白に": 1.0,
+    "その瞬間頭が真っ白になって": 1.0
+  },
+  "is_final_step": false,
+  "nodes": {
+    "C_2_1": {
+      "id": "C_2_1",
+      "label": "完璧なものを見せたかったので",
+      "wrime_emotions": {
+        "joy": 0.019,
+        "sadness": 0.01,
+        "anticipation": 0.973,
+        "surprise": 0.004,
+        "anger": 0.003,
+        "fear": 0.005,
+        "disgust": 0.004,
+        "trust": 0.004
+      },
+      "activation": 1.0
+    },
+    "C_2_2": {
+      "id": "C_2_2",
+      "label": "誰にも相談せず",
+      "wrime_emotions": {
+        "joy": 0.128,
+        "sadness": 0.02,
+        "anticipation": 0.796,
+        "surprise": 0.008,
+        "anger": 0.003,
+        "fear": 0.024,
+        "disgust": 0.009,
+        "trust": 0.013
+      },
+      "activation": 1.0
+    },
+    "C_2_3": {
+      "id": "C_2_3",
+      "label": "自信を持って",
+      "wrime_emotions": {
+        "joy": 0.032,
+        "sadness": 0.005,
+        "anticipation": 0.952,
+        "surprise": 0.004,
+        "anger": 0.005,
+        "fear": 0.004,
+        "disgust": 0.004,
+        "trust": 0.007
+      },
+      "activation": 1.0
+    },
+    "C_2_4": {
+      "id": "C_2_4",
+      "label": "自信を持って朝のミーティングでその資料を共有したんです",
+      "wrime_emotions": {
+        "joy": 0.503,
+        "sadness": 0.002,
+        "anticipation": 0.454,
+        "surprise": 0.002,
+        "anger": 0.005,
+        "fear": 0.003,
+        "disgust": 0.005,
+        "trust": 0.013
+      },
+      "activation": 1.0
+    }
+  },
+  "edges": [
+    {
+      "source_id": "C_2_1",
+      "target_id": "C_2_4",
+      "weight": 0.7,
+      "layer": "FCM",
+      "reasoning": "完璧なものを見せたいという欲求が、資料を自信を持って共有する行動に影響を与えた。"
+    },
+    {
+      "source_id": "C_2_3",
+      "target_id": "C_2_4",
+      "weight": 0.8,
+      "layer": "FCM",
+      "reasoning": "自信を持っていることが、資料を共有する行動に直接的に影響を与えた。"
+    },
+    {
+      "source_id": "EF_anticipation",
+      "target_id": "C_2_1",
+      "weight": 0.9,
+      "layer": "EF",
+      "reasoning": "完璧なものを見せたいという認知は、期待感によって強く活性化された。"
+    },
+    {
+      "source_id": "EF_anticipation",
+      "target_id": "C_2_3",
+      "weight": 0.85,
+      "layer": "EF",
+      "reasoning": "自信を持つという認知は、期待感によって強化された。"
+    },
+    {
+      "source_id": "EF_anticipation",
+      "target_id": "C_2_4",
+      "weight": 0.6,
+      "layer": "EF",
+      "reasoning": "資料を共有する行動は、期待感によって促進された。"
+    }
+  ],
+  "intervention": {
+    "target_time_step": 2,
+    "detected_loops": [],
+    "edge_perturbations": [
+      {
+        "source_id": "EF_anticipation",
+        "target_id": "C_2_1",
+        "layer": "EF",
+        "old_weight": 0.9,
+        "new_weight": 0.702,
+        "delta_weight": -0.198,
+        "reason": "【偏り検知】感情フィルター（EF_anticipation）による「完璧なものを見せたかったので」への過剰バイアス緩和",
+        "is_seed": true,
+        "hop_distance": 0
+      },
+      {
+        "source_id": "EF_anticipation",
+        "target_id": "C_2_3",
+        "layer": "EF",
+        "old_weight": 0.85,
+        "new_weight": 0.663,
+        "delta_weight": -0.187,
+        "reason": "【偏り検知】感情フィルター（EF_anticipation）による「自信を持って」への過剰バイアス緩和",
+        "is_seed": true,
+        "hop_distance": 0
+      },
+      {
+        "source_id": "EF_anticipation",
+        "target_id": "C_2_4",
+        "layer": "EF",
+        "old_weight": 0.6,
+        "new_weight": 0.468,
+        "delta_weight": -0.132,
+        "reason": "【偏り検知】感情フィルター（EF_anticipation）による「自信を持って朝のミーティングでその資料を共有したんです」への過剰バイアス緩和",
+        "is_seed": true,
+        "hop_distance": 0
+      },
+      {
+        "source_id": "C_2_3",
+        "target_id": "C_2_4",
+        "layer": "FCM",
+        "old_weight": 0.8,
+        "new_weight": 0.624,
+        "delta_weight": -0.176,
+        "reason": "【偏り検知】感情フィルター（EF_anticipation）による「自信を持って朝のミーティングでその資料を共有したんです」への過剰バイアス緩和",
+        "is_seed": false,
+        "hop_distance": 1
+      },
+      {
+        "source_id": "C_2_1",
+        "target_id": "C_2_4",
+        "layer": "FCM",
+        "old_weight": 0.7,
+        "new_weight": 0.546,
+        "delta_weight": -0.154,
+        "reason": "【偏り検知】感情フィルター（EF_anticipation）による「自信を持って朝のミーティングでその資料を共有したんです」への過剰バイアス緩和",
+        "is_seed": false,
+        "hop_distance": 1
+      }
+    ],
+    "node_activation_before": {
+      "C_2_1": 0.5975,
+      "C_2_2": 0.0503,
+      "C_2_3": 0.5739,
+      "C_2_4": 0.8331
+    },
+    "node_activation_after": {
+      "C_2_1": 0.4983,
+      "C_2_2": 0.0503,
+      "C_2_3": 0.477,
+      "C_2_4": 0.7023
+    },
+    "activation_diff": {
+      "C_2_1": -0.0992,
+      "C_2_2": 0.0,
+      "C_2_3": -0.0969,
+      "C_2_4": -0.1308
+    },
+    "reconstructed_narrative": "完璧なものを見せたいと思っていたので、徹夜で資料を仕上げましたが、今は少し肩の力を抜いて考えられるようになりました。朝のミーティングで資料を共有した時、自信を持っていたのは確かですが、今はその経験から学べることがあると感じています。次はもっとチームと相談しながら進めてみようと思います。",
+    "intervention_summary": "感情フィルター（EF_anticipation）の過剰バイアスが緩和され、完璧主義や自信過剰の認知が少し和らぎました。その結果、相談者は経験を通じて学びを得ることに価値を見出し、次回はチームと協力する選択肢を自然に考えるようになっています。",
+    "bias_severity_score": 0.0
+  }
+}

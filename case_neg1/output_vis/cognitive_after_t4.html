@@ -1,0 +1,176 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 600px;
+                 background-color: #ffffff;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": {"background": "#C4B5FD", "border": "#475569"}, "fixed": {"x": true, "y": true}, "id": "EF_fear", "label": "EF: fear", "shape": "diamond", "size": 24, "x": -340.0, "y": 0.0}, {"color": {"background": "#C4B5FD", "border": "#334155"}, "fixed": {"x": true, "y": true}, "id": "C_4_1", "label": "\u81ea\u5206\u306f\u5168\u304f\u5f79\u306b\u7acb\u305f\u306a\u3044\u7121\u80fd\u306a\u4eba\u9593\u3060\n\u6d3b\u6027\u5ea6: 0.75\u21920.63 (-0.12)", "shape": "box", "title": "\u4ecb\u5165\u524d: 0.751 \u4ecb\u5165\u5f8c: 0.627 \u5dee\u5206 \u0394c: -0.124", "x": 150.0, "y": -200.0}, {"color": {"background": "#C4B5FD", "border": "#334155"}, "fixed": {"x": true, "y": true}, "id": "C_4_2", "label": "\u308f\u304b\u308a\u307e\u3057\u305f\n\u6d3b\u6027\u5ea6: 0.05\u21920.05 (+0.00)", "shape": "box", "title": "\u4ecb\u5165\u524d: 0.050 \u4ecb\u5165\u5f8c: 0.050 \u5dee\u5206 \u0394c: +0.000", "x": 368.7, "y": -61.8}, {"color": {"background": "#C4B5FD", "border": "#334155"}, "fixed": {"x": true, "y": true}, "id": "C_4_3", "label": "\u3044\u3063\u3071\u3044\u306b\n\u6d3b\u6027\u5ea6: 0.05\u21920.05 (+0.00)", "shape": "box", "title": "\u4ecb\u5165\u524d: 0.050 \u4ecb\u5165\u5f8c: 0.050 \u5dee\u5206 \u0394c: +0.000", "x": 285.2, "y": 161.8}, {"color": {"background": "#C4B5FD", "border": "#334155"}, "fixed": {"x": true, "y": true}, "id": "C_4_4", "label": "\u60e8\u3081\u3055\u3068\u6016\u3055\u3067\u3044\u3063\u3071\u3044\u306b\u306a\u308a\n\u6d3b\u6027\u5ea6: 0.58\u21920.49 (-0.10)", "shape": "box", "title": "\u4ecb\u5165\u524d: 0.585 \u4ecb\u5165\u5f8c: 0.487 \u5dee\u5206 \u0394c: -0.098", "x": 14.8, "y": 161.8}, {"color": {"background": "#C4B5FD", "border": "#334155"}, "fixed": {"x": true, "y": true}, "id": "C_4_5", "label": "\u81ea\u5206\u306f\u5168\u304f\u5f79\u306b\u7acb\u305f\u306a\u3044\n\u6d3b\u6027\u5ea6: 0.48\u21920.38 (-0.10)", "shape": "box", "title": "\u4ecb\u5165\u524d: 0.479 \u4ecb\u5165\u5f8c: 0.381 \u5dee\u5206 \u0394c: -0.099", "x": -68.7, "y": -61.8}]);
+                  edges = new vis.DataSet([{"arrows": "to", "color": "#059669", "dashes": false, "from": "C_4_1", "label": "[u_th] +0.80\u2192+0.68", "title": "\u3010u_th \u6ce2\u53ca\u30a8\u30c3\u30b8\u3011\u003cbr\u003e\u30b7\u30fc\u30c9\u300c\u81ea\u5206\u306f\u5168\u304f\u5f79\u306b\u7acb\u305f\u306a\u3044\u7121\u80fd\u306a\u4eba\u9593\u3060\u300d\u306e\u7de9\u548c\u306b\u4f34\u3046\u6ce2\u53ca\uff08\u8ddd\u96e21\uff09\u003cbr\u003e\u91cd\u307f\u5909\u5316: +0.80 \u2192 +0.68", "to": "C_4_5", "width": 3.8}, {"arrows": "to", "color": "#059669", "dashes": false, "from": "C_4_4", "label": "[u_th] +0.70\u2192+0.55", "title": "\u3010u_th \u6ce2\u53ca\u30a8\u30c3\u30b8\u3011\u003cbr\u003e\u3010\u504f\u308a\u691c\u77e5\u3011\u611f\u60c5\u30d5\u30a3\u30eb\u30bf\u30fc\uff08EF_fear\uff09\u306b\u3088\u308b\u300c\u81ea\u5206\u306f\u5168\u304f\u5f79\u306b\u7acb\u305f\u306a\u3044\u7121\u80fd\u306a\u4eba\u9593\u3060\u300d\u3078\u306e\u904e\u5270\u30d0\u30a4\u30a2\u30b9\u7de9\u548c\u003cbr\u003e\u91cd\u307f\u5909\u5316: +0.70 \u2192 +0.55", "to": "C_4_1", "width": 3.8}, {"arrows": "to", "color": "#059669", "dashes": true, "from": "EF_fear", "label": "[u_th] +0.85\u2192+0.66", "title": "\u3010u_th \u6ce2\u53ca\u30a8\u30c3\u30b8\u3011\u003cbr\u003e\u3010\u504f\u308a\u691c\u77e5\u3011\u611f\u60c5\u30d5\u30a3\u30eb\u30bf\u30fc\uff08EF_fear\uff09\u306b\u3088\u308b\u300c\u81ea\u5206\u306f\u5168\u304f\u5f79\u306b\u7acb\u305f\u306a\u3044\u7121\u80fd\u306a\u4eba\u9593\u3060\u300d\u3078\u306e\u904e\u5270\u30d0\u30a4\u30a2\u30b9\u7de9\u548c\u003cbr\u003e\u91cd\u307f\u5909\u5316: +0.85 \u2192 +0.66", "to": "C_4_1", "width": 3.8}, {"arrows": "to", "color": "#059669", "dashes": true, "from": "EF_fear", "label": "[u_th] +0.90\u2192+0.70", "title": "\u3010u_th \u6ce2\u53ca\u30a8\u30c3\u30b8\u3011\u003cbr\u003e\u3010\u504f\u308a\u691c\u77e5\u3011\u611f\u60c5\u30d5\u30a3\u30eb\u30bf\u30fc\uff08EF_fear\uff09\u306b\u3088\u308b\u300c\u60e8\u3081\u3055\u3068\u6016\u3055\u3067\u3044\u3063\u3071\u3044\u306b\u306a\u308a\u300d\u3078\u306e\u904e\u5270\u30d0\u30a4\u30a2\u30b9\u7de9\u548c\u003cbr\u003e\u91cd\u307f\u5909\u5316: +0.90 \u2192 +0.70", "to": "C_4_4", "width": 3.8}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {"nodes": {"font": {"size": 15, "color": "#0f172a", "face": "HiraginoSans,Meiryo,sans-serif", "strokeWidth": 3, "strokeColor": "#ffffff"}, "borderWidth": 2, "margin": 10, "widthConstraint": {"maximum": 175}, "fixed": {"x": true, "y": true}}, "edges": {"font": {"size": 13, "color": "#0f172a", "background": "rgba(255,255,255,0.92)", "strokeWidth": 0, "align": "middle"}, "arrows": {"to": {"enabled": true, "scaleFactor": 0.9}}, "smooth": {"enabled": true, "type": "curvedCW", "roundness": 0.18}}, "interaction": {"dragNodes": false, "dragView": true, "zoomView": true, "hover": true}, "physics": {"enabled": false}};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    
+        
+            <div id="graph-legend" style="
+                position: fixed; top: 10px; left: 10px; z-index: 9999;
+                background: rgba(255, 255, 255, 0.94); border: 1px solid #cbd5e1;
+                border-radius: 8px; padding: 8px 10px; font-size: 11px; color: #1e293b;
+                font-family: 'Hiragino Sans', 'Meiryo', sans-serif;
+                box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12); max-width: 180px;
+            ">
+              <div style="font-weight:bold; margin-bottom:5px; border-bottom:1px solid #e2e8f0; padding-bottom:3px;">
+                ノード色凡例
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;"><span style="display:inline-block;width:13px;height:13px;border-radius:3px;background:#FDE047;border:1px solid #475569;flex-shrink:0;"></span><span>喜び (joy)</span></div><div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;"><span style="display:inline-block;width:13px;height:13px;border-radius:3px;background:#93C5FD;border:1px solid #475569;flex-shrink:0;"></span><span>悲しみ (sadness)</span></div><div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;"><span style="display:inline-block;width:13px;height:13px;border-radius:3px;background:#FDBA74;border:1px solid #475569;flex-shrink:0;"></span><span>期待 (anticipation)</span></div><div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;"><span style="display:inline-block;width:13px;height:13px;border-radius:3px;background:#F9A8D4;border:1px solid #475569;flex-shrink:0;"></span><span>驚き (surprise)</span></div><div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;"><span style="display:inline-block;width:13px;height:13px;border-radius:3px;background:#FCA5A5;border:1px solid #475569;flex-shrink:0;"></span><span>怒り (anger)</span></div><div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;"><span style="display:inline-block;width:13px;height:13px;border-radius:3px;background:#C4B5FD;border:1px solid #475569;flex-shrink:0;"></span><span>恐れ (fear)</span></div><div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;"><span style="display:inline-block;width:13px;height:13px;border-radius:3px;background:#6EE7B7;border:1px solid #475569;flex-shrink:0;"></span><span>嫌悪 (disgust)</span></div><div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;"><span style="display:inline-block;width:13px;height:13px;border-radius:3px;background:#5EEAD4;border:1px solid #475569;flex-shrink:0;"></span><span>信頼 (trust)</span></div><div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;"><span style="display:inline-block;width:13px;height:13px;border-radius:3px;background:#E2E8F0;border:1px solid #475569;flex-shrink:0;"></span><span>中立 (neutral)</span></div>
+              <div style="font-weight:bold; margin:7px 0 3px; border-bottom:1px solid #e2e8f0; padding-bottom:3px;">
+                エッジ凡例（因果・影響）
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px;">
+                <span style="display:inline-block;width:16px;height:3px;background:#DC2626;"></span>
+                <span>プラス影響 (+)</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px;">
+                <span style="display:inline-block;width:16px;height:3px;background:#2563EB;"></span>
+                <span>マイナス影響 (-)</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;margin-top:2px;"><span style="display:inline-block;width:16px;height:3px;background:#059669;"></span><span>u_th 介入緩和</span></div>
+              <div style="margin-top:5px; color:#64748b; font-size:10px;">
+                ※ホイールで拡大縮小・ドラッグで画面移動可
+              </div>
+            </div>
+            
+        <script type="text/javascript">
+          window.addEventListener("load", function() {
+            if (window.location.search.indexOf("nolegend=1") !== -1) {
+              var lg = document.getElementById("graph-legend");
+              if (lg) lg.style.display = "none";
+            }
+            if (typeof network !== "undefined") {
+              network.redraw();
+              network.fit({ animation: false });
+            }
+          });
+          window.addEventListener("resize", function() {
+            if (typeof network !== "undefined") {
+              network.redraw();
+              network.fit({ animation: false });
+            }
+          });
+        </script>
+        </body>
+        
+</html>

@@ -1,0 +1,188 @@
+{
+  "time_step": 5,
+  "narrative": "ミーティング後、修正案を作ろうとパソコンに向かいましたが、またダメ出しされるのが怖くて手が動かなくなりました。リーダーに方向性を確認したいと思いつつ、無能だと思われるのが怖くて相談できませんでした。",
+  "environment": "ミーティング後、修正案を作ろうとパソコンに向かいましたが、またダメ出しされるのが怖くて手が動かなくなりました。",
+  "action": "リーダーに方向性を確認したいと思いつつ、無能だと思われるのが怖くて相談できませんでした。",
+  "impact": {
+    "ミーティング後修正案を作ろうと": -1.0,
+    "ミーティング後修正案を作ろうとパソコンに向かいましたが": 0.0,
+    "またダメ出しされるのが怖くて": 0.0,
+    "またダメ出しされるのが怖くて手が動かなく": 0.0,
+    "リーダーに方向性を確認したいと": 0.0,
+    "進捗どうですか？手伝いましょうか？": 1.0,
+    "大丈夫です、順調です": 1.0,
+    "手伝いましょうかと連絡が来ました": 1.0,
+    "本当は全く進んでいないのに弱みを見せたく": 1.0
+  },
+  "is_final_step": false,
+  "nodes": {
+    "C_5_1": {
+      "id": "C_5_1",
+      "label": "ミーティング後修正案を作ろうと",
+      "wrime_emotions": {
+        "joy": 0.015,
+        "sadness": 0.034,
+        "anticipation": 0.016,
+        "surprise": 0.01,
+        "anger": 0.007,
+        "fear": 0.948,
+        "disgust": 0.008,
+        "trust": 0.003
+      },
+      "activation": 1.0
+    },
+    "C_5_2": {
+      "id": "C_5_2",
+      "label": "ミーティング後修正案を作ろうとパソコンに向かいましたが",
+      "wrime_emotions": {
+        "joy": 0.014,
+        "sadness": 0.037,
+        "anticipation": 0.015,
+        "surprise": 0.009,
+        "anger": 0.007,
+        "fear": 0.948,
+        "disgust": 0.009,
+        "trust": 0.003
+      },
+      "activation": 1.0
+    },
+    "C_5_3": {
+      "id": "C_5_3",
+      "label": "またダメ出しされるのが怖くて",
+      "wrime_emotions": {
+        "joy": 0.012,
+        "sadness": 0.036,
+        "anticipation": 0.015,
+        "surprise": 0.011,
+        "anger": 0.009,
+        "fear": 0.95,
+        "disgust": 0.009,
+        "trust": 0.004
+      },
+      "activation": 1.0
+    },
+    "C_5_4": {
+      "id": "C_5_4",
+      "label": "またダメ出しされるのが怖くて手が動かなく",
+      "wrime_emotions": {
+        "joy": 0.012,
+        "sadness": 0.035,
+        "anticipation": 0.015,
+        "surprise": 0.011,
+        "anger": 0.009,
+        "fear": 0.951,
+        "disgust": 0.01,
+        "trust": 0.004
+      },
+      "activation": 1.0
+    },
+    "C_5_5": {
+      "id": "C_5_5",
+      "label": "リーダーに方向性を確認したいと",
+      "wrime_emotions": {
+        "joy": 0.013,
+        "sadness": 0.032,
+        "anticipation": 0.041,
+        "surprise": 0.005,
+        "anger": 0.005,
+        "fear": 0.925,
+        "disgust": 0.006,
+        "trust": 0.003
+      },
+      "activation": 1.0
+    }
+  },
+  "edges": [
+    {
+      "source_id": "C_5_3",
+      "target_id": "C_5_4",
+      "weight": 0.9,
+      "layer": "FCM",
+      "reasoning": "『またダメ出しされるのが怖くて』という認知が『手が動かなく』なるという行動に強く影響を与えている。"
+    },
+    {
+      "source_id": "C_5_5",
+      "target_id": "C_5_1",
+      "weight": -0.7,
+      "layer": "FCM",
+      "reasoning": "『リーダーに方向性を確認したいと』思うことが『修正案を作ろうと』する意欲を減少させている。"
+    },
+    {
+      "source_id": "EF_fear",
+      "target_id": "C_5_3",
+      "weight": 0.95,
+      "layer": "EF",
+      "reasoning": "恐怖の感情が『またダメ出しされるのが怖くて』という認知を強く歪めている。"
+    },
+    {
+      "source_id": "EF_fear",
+      "target_id": "C_5_4",
+      "weight": 0.95,
+      "layer": "EF",
+      "reasoning": "恐怖の感情が『手が動かなく』なるという認知を強く歪めている。"
+    }
+  ],
+  "intervention": {
+    "target_time_step": 5,
+    "detected_loops": [],
+    "edge_perturbations": [
+      {
+        "source_id": "EF_fear",
+        "target_id": "C_5_3",
+        "layer": "EF",
+        "old_weight": 0.95,
+        "new_weight": 0.741,
+        "delta_weight": -0.209,
+        "reason": "【偏り検知】感情フィルター（EF_fear）による「またダメ出しされるのが怖くて」への過剰バイアス緩和",
+        "is_seed": true,
+        "hop_distance": 0
+      },
+      {
+        "source_id": "EF_fear",
+        "target_id": "C_5_4",
+        "layer": "EF",
+        "old_weight": 0.95,
+        "new_weight": 0.741,
+        "delta_weight": -0.209,
+        "reason": "【偏り検知】感情フィルター（EF_fear）による「またダメ出しされるのが怖くて手が動かなく」への過剰バイアス緩和",
+        "is_seed": true,
+        "hop_distance": 0
+      },
+      {
+        "source_id": "C_5_3",
+        "target_id": "C_5_4",
+        "layer": "FCM",
+        "old_weight": 0.9,
+        "new_weight": 0.702,
+        "delta_weight": -0.198,
+        "reason": "【偏り検知】感情フィルター（EF_fear）による「またダメ出しされるのが怖くて手が動かなく」への過剰バイアス緩和",
+        "is_seed": false,
+        "hop_distance": 1
+      }
+    ],
+    "node_activation_before": {
+      "C_5_1": 0.0503,
+      "C_5_2": 0.0503,
+      "C_5_3": 0.6106,
+      "C_5_4": 0.8216,
+      "C_5_5": 0.0503
+    },
+    "node_activation_after": {
+      "C_5_1": 0.0503,
+      "C_5_2": 0.0503,
+      "C_5_3": 0.5102,
+      "C_5_4": 0.7017,
+      "C_5_5": 0.0503
+    },
+    "activation_diff": {
+      "C_5_1": 0.0,
+      "C_5_2": 0.0,
+      "C_5_3": -0.1004,
+      "C_5_4": -0.1199,
+      "C_5_5": 0.0
+    },
+    "reconstructed_narrative": "ミーティング後、修正案を作ろうとパソコンに向かいましたが、以前ほどの恐怖は感じなくなりました。リーダーに方向性を確認することが、私の成長につながると考えられるようになりました。次回はもっと自信を持って、チームと協力しながら進めていきたいと思います。",
+    "intervention_summary": "感情フィルターによる恐怖の過剰バイアスが緩和され、ダメ出しへの恐怖が減少したことで、リーダーに相談することが成長の機会と捉えられるようになった。これにより、手が動かなくなることへの恐怖も和らぎ、行動の選択肢が広がった。",
+    "bias_severity_score": 0.0
+  }
+}

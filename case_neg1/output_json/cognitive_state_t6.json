@@ -1,0 +1,215 @@
+{
+  "time_step": 6,
+  "narrative": "翌日、メンバーからチャットで『進捗どうですか？手伝いましょうか？』と連絡が来ました。本当は全く進んでいないのに、弱みを見せたくなくて『大丈夫です、順調です』と嘘をついてしまいました。",
+  "environment": "翌日、メンバーからチャットで『進捗どうですか？",
+  "action": "本当は全く進んでいないのに、弱みを見せたくなくて『大丈夫です、順調です』と嘘をついてしまいました。",
+  "impact": {
+    "進捗どうですか？手伝いましょうか？": -1.0,
+    "大丈夫です、順調です": -1.0,
+    "手伝いましょうかと連絡が来ました": 0.0,
+    "本当は全く進んでいないのに": 0.0,
+    "本当は全く進んでいないのに弱みを見せたく": 0.0,
+    "できていません": 1.0,
+    "直前にできていませんと白状する": 1.0
+  },
+  "is_final_step": false,
+  "nodes": {
+    "C_6_1": {
+      "id": "C_6_1",
+      "label": "進捗どうですか？手伝いましょうか？",
+      "wrime_emotions": {
+        "joy": 0.033,
+        "sadness": 0.082,
+        "anticipation": 0.011,
+        "surprise": 0.028,
+        "anger": 0.003,
+        "fear": 0.914,
+        "disgust": 0.007,
+        "trust": 0.003
+      },
+      "activation": 1.0
+    },
+    "C_6_2": {
+      "id": "C_6_2",
+      "label": "大丈夫です、順調です",
+      "wrime_emotions": {
+        "joy": 0.08,
+        "sadness": 0.03,
+        "anticipation": 0.028,
+        "surprise": 0.015,
+        "anger": 0.004,
+        "fear": 0.925,
+        "disgust": 0.008,
+        "trust": 0.007
+      },
+      "activation": 1.0
+    },
+    "C_6_3": {
+      "id": "C_6_3",
+      "label": "手伝いましょうかと連絡が来ました",
+      "wrime_emotions": {
+        "joy": 0.162,
+        "sadness": 0.087,
+        "anticipation": 0.035,
+        "surprise": 0.1,
+        "anger": 0.003,
+        "fear": 0.71,
+        "disgust": 0.008,
+        "trust": 0.007
+      },
+      "activation": 1.0
+    },
+    "C_6_4": {
+      "id": "C_6_4",
+      "label": "本当は全く進んでいないのに",
+      "wrime_emotions": {
+        "joy": 0.021,
+        "sadness": 0.114,
+        "anticipation": 0.005,
+        "surprise": 0.022,
+        "anger": 0.003,
+        "fear": 0.904,
+        "disgust": 0.007,
+        "trust": 0.002
+      },
+      "activation": 1.0
+    },
+    "C_6_5": {
+      "id": "C_6_5",
+      "label": "本当は全く進んでいないのに弱みを見せたく",
+      "wrime_emotions": {
+        "joy": 0.025,
+        "sadness": 0.046,
+        "anticipation": 0.012,
+        "surprise": 0.015,
+        "anger": 0.005,
+        "fear": 0.949,
+        "disgust": 0.008,
+        "trust": 0.004
+      },
+      "activation": 1.0
+    }
+  },
+  "edges": [
+    {
+      "source_id": "C_6_1",
+      "target_id": "C_6_2",
+      "weight": -0.8,
+      "layer": "FCM",
+      "reasoning": "『進捗どうですか？手伝いましょうか？』という質問が、進捗が順調であるという嘘をつく行動を引き起こした。"
+    },
+    {
+      "source_id": "C_6_4",
+      "target_id": "C_6_5",
+      "weight": 0.9,
+      "layer": "FCM",
+      "reasoning": "『本当は全く進んでいないのに』という認識が、弱みを見せたくないという感情を強化した。"
+    },
+    {
+      "source_id": "C_6_5",
+      "target_id": "C_6_2",
+      "weight": -0.7,
+      "layer": "FCM",
+      "reasoning": "弱みを見せたくないという感情が、順調であるという嘘をつく行動を促進した。"
+    },
+    {
+      "source_id": "EF_fear",
+      "target_id": "C_6_2",
+      "weight": 0.85,
+      "layer": "EF",
+      "reasoning": "恐怖が『大丈夫です、順調です』という嘘をつく行動を強化した。"
+    },
+    {
+      "source_id": "EF_fear",
+      "target_id": "C_6_5",
+      "weight": 0.9,
+      "layer": "EF",
+      "reasoning": "恐怖が弱みを見せたくないという感情を強化した。"
+    }
+  ],
+  "intervention": {
+    "target_time_step": 6,
+    "detected_loops": [],
+    "edge_perturbations": [
+      {
+        "source_id": "EF_fear",
+        "target_id": "C_6_5",
+        "layer": "EF",
+        "old_weight": 0.9,
+        "new_weight": 0.702,
+        "delta_weight": -0.198,
+        "reason": "【偏り検知】感情フィルター（EF_fear）による「本当は全く進んでいないのに弱みを見せたく」への過剰バイアス緩和",
+        "is_seed": true,
+        "hop_distance": 0
+      },
+      {
+        "source_id": "EF_fear",
+        "target_id": "C_6_2",
+        "layer": "EF",
+        "old_weight": 0.85,
+        "new_weight": 0.663,
+        "delta_weight": -0.187,
+        "reason": "【偏り検知】感情フィルター（EF_fear）による「大丈夫です、順調です」への過剰バイアス緩和",
+        "is_seed": true,
+        "hop_distance": 0
+      },
+      {
+        "source_id": "C_6_4",
+        "target_id": "C_6_5",
+        "layer": "FCM",
+        "old_weight": 0.9,
+        "new_weight": 0.702,
+        "delta_weight": -0.198,
+        "reason": "【偏り検知】感情フィルター（EF_fear）による「本当は全く進んでいないのに弱みを見せたく」への過剰バイアス緩和",
+        "is_seed": false,
+        "hop_distance": 1
+      },
+      {
+        "source_id": "C_6_1",
+        "target_id": "C_6_2",
+        "layer": "FCM",
+        "old_weight": -0.8,
+        "new_weight": -0.624,
+        "delta_weight": 0.176,
+        "reason": "【偏り検知】感情フィルター（EF_fear）による「大丈夫です、順調です」への過剰バイアス緩和",
+        "is_seed": false,
+        "hop_distance": 1
+      },
+      {
+        "source_id": "C_6_5",
+        "target_id": "C_6_2",
+        "layer": "FCM",
+        "old_weight": -0.7,
+        "new_weight": -0.546,
+        "delta_weight": 0.154,
+        "reason": "【偏り検知】感情フィルター（EF_fear）による「大丈夫です、順調です」への過剰バイアス緩和",
+        "is_seed": false,
+        "hop_distance": 1
+      }
+    ],
+    "node_activation_before": {
+      "C_6_1": 0.0503,
+      "C_6_2": 0.1507,
+      "C_6_3": 0.0503,
+      "C_6_4": 0.0503,
+      "C_6_5": 0.6673
+    },
+    "node_activation_after": {
+      "C_6_1": 0.0503,
+      "C_6_2": 0.1565,
+      "C_6_3": 0.0503,
+      "C_6_4": 0.0503,
+      "C_6_5": 0.5652
+    },
+    "activation_diff": {
+      "C_6_1": 0.0,
+      "C_6_2": 0.0058,
+      "C_6_3": 0.0,
+      "C_6_4": 0.0,
+      "C_6_5": -0.1021
+    },
+    "reconstructed_narrative": "翌日、メンバーから『進捗どうですか？手伝いましょうか？』と連絡が来た時、以前ほどの恐怖を感じることはありませんでした。正直に『まだ進んでいないので、手伝ってもらえると助かります』と伝えることができました。これをきっかけに、チームのサポートをもっと頼りにしようと思います。",
+    "intervention_summary": "感情フィルター（EF_fear）の過剰バイアスが緩和されたことで、弱みを見せることへの恐怖が減少し、正直に状況を伝える選択ができるようになりました。これにより、チームメンバーとの協力を自然に受け入れる視点が形成されました。",
+    "bias_severity_score": 0.0
+  }
+}

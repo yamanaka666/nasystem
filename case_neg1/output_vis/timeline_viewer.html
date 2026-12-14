@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><title>認知構造時系列</title>
+<style>
+  body { font-family: sans-serif; margin: 20px; background: #f5f7fa; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .tab-btn { padding: 8px 16px; border: none; background: #dce3ec; border-radius: 6px; cursor: pointer; font-weight: bold; }
+  .tab-btn.active { background: #1e88e5; color: #fff; }
+  .narrative { background: #fff; padding: 12px 16px; border-left: 4px solid #1e88e5; margin-bottom: 10px; border-radius: 4px; }
+</style></head><body>
+  <h2>ナラティブ認知構造（FCM + EF）時系列可視化</h2>
+  <div class="tabs"><button class="tab-btn active" onclick="openTab(1, this)">t=1</button><button class="tab-btn " onclick="openTab(2, this)">t=2</button><button class="tab-btn " onclick="openTab(3, this)">t=3</button><button class="tab-btn " onclick="openTab(4, this)">t=4</button><button class="tab-btn " onclick="openTab(5, this)">t=5</button><button class="tab-btn " onclick="openTab(6, this)">t=6</button><button class="tab-btn " onclick="openTab(7, this)">t=7</button><button class="tab-btn " onclick="openTab(8, this)">t=8</button></div>
+            <div id="panel-1" class="panel" style="display:block;">
+              <div class="narrative"><strong>t=1 ナラティブ:</strong> 来月の大切なプロジェクト発表に向けて、私が構成案の叩き台を作る役割を引き受けました。チームに貢献できる絶好の機会だと思って、すごく張り切っていたんです。</div>
+              <iframe class="tl-frame" src="cognitive_vis_t1.html" width="100%" height="650px" frameborder="0"></iframe>
+            </div>
+            <div id="panel-2" class="panel" style="display:none;">
+              <div class="narrative"><strong>t=2 ナラティブ:</strong> 完璧なものを見せたかったので、誰にも相談せず徹夜で資料を仕上げました。自信を持って朝のミーティングでその資料を共有したんです。</div>
+              <iframe class="tl-frame" data-src="cognitive_vis_t2.html" width="100%" height="650px" frameborder="0"></iframe>
+            </div>
+            <div id="panel-3" class="panel" style="display:none;">
+              <div class="narrative"><strong>t=3 ナラティブ:</strong> するとリーダーから『方向性が少しズレているから、構成をゼロから見直そう』と言われました。その瞬間、頭が真っ白になって、自分の努力がすべて否定されたような強いショックを受けました。</div>
+              <iframe class="tl-frame" data-src="cognitive_vis_t3.html" width="100%" height="650px" frameborder="0"></iframe>
+            </div>
+            <div id="panel-4" class="panel" style="display:none;">
+              <div class="narrative"><strong>t=4 ナラティブ:</strong> 惨めさと怖さでいっぱいになり、『自分は全く役に立たない無能な人間だ』と思い込みました。何か聞き返したらさらに怒られる気がして、質問も反論もせず『わかりました』とだけ言って黙り込みました。</div>
+              <iframe class="tl-frame" data-src="cognitive_vis_t4.html" width="100%" height="650px" frameborder="0"></iframe>
+            </div>
+            <div id="panel-5" class="panel" style="display:none;">
+              <div class="narrative"><strong>t=5 ナラティブ:</strong> ミーティング後、修正案を作ろうとパソコンに向かいましたが、またダメ出しされるのが怖くて手が動かなくなりました。リーダーに方向性を確認したいと思いつつ、無能だと思われるのが怖くて相談できませんでした。</div>
+              <iframe class="tl-frame" data-src="cognitive_vis_t5.html" width="100%" height="650px" frameborder="0"></iframe>
+            </div>
+            <div id="panel-6" class="panel" style="display:none;">
+              <div class="narrative"><strong>t=6 ナラティブ:</strong> 翌日、メンバーからチャットで『進捗どうですか？手伝いましょうか？』と連絡が来ました。本当は全く進んでいないのに、弱みを見せたくなくて『大丈夫です、順調です』と嘘をついてしまいました。</div>
+              <iframe class="tl-frame" data-src="cognitive_vis_t6.html" width="100%" height="650px" frameborder="0"></iframe>
+            </div>
+            <div id="panel-7" class="panel" style="display:none;">
+              <div class="narrative"><strong>t=7 ナラティブ:</strong> 結局、提出期限の直前になっても資料は白紙同然のままで、直前に『できていません』と白状する羽目になりました。メンバー全員が慌てて作業を分担することになり、チームに多大な迷惑をかけてしまいました。</div>
+              <iframe class="tl-frame" data-src="cognitive_vis_t7.html" width="100%" height="650px" frameborder="0"></iframe>
+            </div>
+            <div id="panel-8" class="panel" style="display:none;">
+              <div class="narrative"><strong>t=8 ナラティブ:</strong> この経験で、私はチームで働く力がないし、頑張っても空回りして周りに迷惑をかけるだけの存在なんだと思い知りました。もう自分から提案したり役割を引き受けたりするのはやめようと思います。</div>
+              <iframe class="tl-frame" data-src="cognitive_vis_t8.html" width="100%" height="650px" frameborder="0"></iframe>
+            </div>
+  <script>
+    function openTab(t,btn){
+      document.querySelectorAll('.panel').forEach(p=>p.style.display='none');
+      document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+      const p = document.getElementById('panel-'+t);
+      p.style.display='block';
+      btn.classList.add('active');
+      p.querySelectorAll('iframe.tl-frame').forEach(fr => {
+        const s = fr.getAttribute('data-src');
+        if (s && !fr.getAttribute('src')) fr.setAttribute('src', s);
+      });
+    }
+  </script>
+</body></html>

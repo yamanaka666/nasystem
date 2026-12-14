@@ -1,0 +1,179 @@
+{
+  "time_step": 7,
+  "narrative": "結局、提出期限の直前になっても資料は白紙同然のままで、直前に『できていません』と白状する羽目になりました。メンバー全員が慌てて作業を分担することになり、チームに多大な迷惑をかけてしまいました。",
+  "environment": "結局、提出期限の直前になっても資料は白紙同然のままで、直前に『できていません』と白状する羽目になりました。",
+  "action": "メンバー全員が慌てて作業を分担することになり、チームに多大な迷惑をかけてしまいました。",
+  "impact": {
+    "できていません": -1.0,
+    "直前にできていませんと": 0.0,
+    "直前にできていませんと白状する": 0.0,
+    "メンバー全員が慌てて作業を分担することになり": 0.0,
+    "チームで働く": 1.0,
+    "自分から提案したり": 1.0,
+    "自分から提案したり役割を引き受けたり": 1.0
+  },
+  "is_final_step": false,
+  "nodes": {
+    "C_7_1": {
+      "id": "C_7_1",
+      "label": "できていません",
+      "wrime_emotions": {
+        "joy": 0.005,
+        "sadness": 0.929,
+        "anticipation": 0.002,
+        "surprise": 0.004,
+        "anger": 0.004,
+        "fear": 0.048,
+        "disgust": 0.009,
+        "trust": 0.001
+      },
+      "activation": 1.0
+    },
+    "C_7_2": {
+      "id": "C_7_2",
+      "label": "直前にできていませんと",
+      "wrime_emotions": {
+        "joy": 0.005,
+        "sadness": 0.895,
+        "anticipation": 0.002,
+        "surprise": 0.005,
+        "anger": 0.005,
+        "fear": 0.08,
+        "disgust": 0.01,
+        "trust": 0.001
+      },
+      "activation": 1.0
+    },
+    "C_7_3": {
+      "id": "C_7_3",
+      "label": "直前にできていませんと白状する",
+      "wrime_emotions": {
+        "joy": 0.005,
+        "sadness": 0.9,
+        "anticipation": 0.002,
+        "surprise": 0.004,
+        "anger": 0.006,
+        "fear": 0.072,
+        "disgust": 0.014,
+        "trust": 0.001
+      },
+      "activation": 1.0
+    },
+    "C_7_4": {
+      "id": "C_7_4",
+      "label": "メンバー全員が慌てて作業を分担することになり",
+      "wrime_emotions": {
+        "joy": 0.004,
+        "sadness": 0.912,
+        "anticipation": 0.002,
+        "surprise": 0.005,
+        "anger": 0.005,
+        "fear": 0.064,
+        "disgust": 0.009,
+        "trust": 0.001
+      },
+      "activation": 1.0
+    }
+  },
+  "edges": [
+    {
+      "source_id": "C_7_1",
+      "target_id": "C_7_4",
+      "weight": -0.8,
+      "layer": "FCM",
+      "reasoning": "『できていません』という認知が『メンバー全員が慌てて作業を分担することになり』という状況を引き起こしたため、負の因果関係があると推測される。"
+    },
+    {
+      "source_id": "C_7_4",
+      "target_id": "C_7_3",
+      "weight": 0.7,
+      "layer": "FCM",
+      "reasoning": "『メンバー全員が慌てて作業を分担することになり』という状況が『直前にできていませんと白状する』という認知を強化した可能性がある。"
+    },
+    {
+      "source_id": "EF_sadness",
+      "target_id": "C_7_1",
+      "weight": 0.9,
+      "layer": "EF",
+      "reasoning": "『できていません』という認知が強い悲しみの感情によってさらに強化されたと考えられる。"
+    },
+    {
+      "source_id": "EF_sadness",
+      "target_id": "C_7_4",
+      "weight": 0.85,
+      "layer": "EF",
+      "reasoning": "『メンバー全員が慌てて作業を分担することになり』という認知が悲しみの感情によって強化され、状況の深刻さを増したと推測される。"
+    }
+  ],
+  "intervention": {
+    "target_time_step": 7,
+    "detected_loops": [],
+    "edge_perturbations": [
+      {
+        "source_id": "EF_sadness",
+        "target_id": "C_7_1",
+        "layer": "EF",
+        "old_weight": 0.9,
+        "new_weight": 0.702,
+        "delta_weight": -0.198,
+        "reason": "【偏り検知】感情フィルター（EF_sadness）による「できていません」への過剰バイアス緩和",
+        "is_seed": true,
+        "hop_distance": 0
+      },
+      {
+        "source_id": "EF_sadness",
+        "target_id": "C_7_4",
+        "layer": "EF",
+        "old_weight": 0.85,
+        "new_weight": 0.663,
+        "delta_weight": -0.187,
+        "reason": "【偏り検知】感情フィルター（EF_sadness）による「メンバー全員が慌てて作業を分担することになり」への過剰バイアス緩和",
+        "is_seed": true,
+        "hop_distance": 0
+      },
+      {
+        "source_id": "C_7_1",
+        "target_id": "C_7_4",
+        "layer": "FCM",
+        "old_weight": -0.8,
+        "new_weight": -0.624,
+        "delta_weight": 0.176,
+        "reason": "【偏り検知】感情フィルター（EF_sadness）による「メンバー全員が慌てて作業を分担することになり」への過剰バイアス緩和",
+        "is_seed": false,
+        "hop_distance": 1
+      },
+      {
+        "source_id": "C_7_4",
+        "target_id": "C_7_3",
+        "layer": "FCM",
+        "old_weight": 0.7,
+        "new_weight": 0.592,
+        "delta_weight": -0.108,
+        "reason": "シード「メンバー全員が慌てて作業を分担することになり」の緩和に伴う波及（距離1）",
+        "is_seed": false,
+        "hop_distance": 1
+      }
+    ],
+    "node_activation_before": {
+      "C_7_1": 0.5784,
+      "C_7_2": 0.0503,
+      "C_7_3": 0.209,
+      "C_7_4": 0.2384
+    },
+    "node_activation_after": {
+      "C_7_1": 0.481,
+      "C_7_2": 0.0503,
+      "C_7_3": 0.1839,
+      "C_7_4": 0.2324
+    },
+    "activation_diff": {
+      "C_7_1": -0.0974,
+      "C_7_2": 0.0,
+      "C_7_3": -0.0251,
+      "C_7_4": -0.006
+    },
+    "reconstructed_narrative": "提出期限の直前になっても資料はまだ完成していませんでしたが、メンバーに正直に伝えることができました。みんなが協力してくれたおかげで、無事に資料を完成させることができました。これを機に、チームのサポートをもっと頼りにしていこうと思います。",
+    "intervention_summary": "感情フィルターの偏りが緩和され、過度な悲しみや恐怖のバイアスが減少したことで、チームへの迷惑をかけたという思いが軽減され、協力を得ることの前向きな側面に目を向けられるようになりました。",
+    "bias_severity_score": 0.0
+  }
+}

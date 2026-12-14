@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>u_th 偏り検知根拠と実変化プロセス (t=1)</title>
+<style>
+  body {
+    margin: 0; padding: 14px 18px; font-family: "Hiragino Sans", "Meiryo", sans-serif;
+    background: #f8fafc; color: #1e293b; font-size: 13px; line-height: 1.55;
+  }
+  .section-box {
+    background: #fff; border: 1px solid #cbd5e1; border-radius: 8px;
+    padding: 12px 15px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  .section-title {
+    font-weight: bold; font-size: 14px; color: #0f172a; margin-bottom: 10px;
+    padding-bottom: 5px; border-bottom: 2px solid #ea580c;
+  }
+  .section-title.green { border-bottom-color: #059669; }
+  .seed-table { width: 100%; border-collapse: collapse; margin-bottom: 10px; font-size: 12.5px; }
+  .seed-table th { background: #fff7ed; color: #9a3412; text-align: left; padding: 6px 8px; border-bottom: 1px solid #fed7aa; }
+  .seed-table td { padding: 7px 8px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+  .num-cell { font-family: monospace; font-size: 13px; white-space: nowrap; }
+  .arrow-cell { color: #94a3b8; text-align: center; }
+  .after-seed { color: #c2410c; font-weight: bold; }
+  .delta-seed { background: #ffedd5; color: #c2410c; padding: 1px 6px; border-radius: 4px; font-weight: bold; font-size: 11px; }
+  .delta-prop { background: #dcfce7; color: #047857; padding: 1px 6px; border-radius: 4px; font-weight: bold; font-size: 11px; }
+  .badge-seed { background: #ea580c; color: #fff; font-size: 10px; padding: 2px 6px; border-radius: 4px; font-weight: bold; }
+  .badge-prop { background: #059669; color: #fff; font-size: 10px; padding: 2px 6px; border-radius: 4px; }
+  .reason-sub { font-size: 11px; color: #64748b; margin-top: 2px; }
+  .seed-nodes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin-bottom: 10px; }
+  .seed-node-box { background: #fff7ed; border: 1.5px solid #fdba74; border-radius: 6px; padding: 8px 10px; }
+  .sn-title { font-weight: bold; color: #9a3412; font-size: 12px; margin-bottom: 3px; }
+  .sn-metrics { font-size: 12px; color: #334155; }
+  .legend-inline { display: flex; gap: 14px; font-size: 11px; color: #475569; margin-bottom: 6px; flex-wrap: wrap; }
+  .dot-seed { display:inline-block; width:10px; height:10px; border:2px solid #ea580c; background:#ffedd5; }
+  .line-seed { display:inline-block; width:16px; height:3px; background:#ea580c; vertical-align:middle; }
+  .line-prop { display:inline-block; width:16px; height:3px; background:#059669; vertical-align:middle; }
+  iframe { width: 100%; height: 410px; border: 1px solid #e2e8f0; border-radius: 6px; background: #fff; }
+  .turn-card {
+    background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #64748b;
+    border-radius: 6px; padding: 9px 12px; margin-bottom: 8px;
+  }
+  .turn-card.active-turn {
+    background: #fff7ed; border-color: #fdba74; border-left: 4px solid #ea580c;
+  }
+  .turn-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; font-size: 11px; }
+  .turn-step { font-weight: bold; color: #0f172a; }
+  .badge-this-t { background: #ea580c; color: #fff; padding: 1px 8px; border-radius: 999px; font-weight: bold; }
+  .badge-other-t { background: #e2e8f0; color: #475569; padding: 1px 8px; border-radius: 999px; }
+  .turn-focus-line { font-size: 12px; color: #9a3412; margin-bottom: 4px; }
+  .turn-speech { color: #1e293b; font-style: italic; margin-bottom: 4px; }
+  .turn-effect { font-size: 12px; color: #047857; }
+  .node-row { display: flex; justify-content: space-between; padding: 5px 8px; border-bottom: 1px solid #f1f5f9; font-size: 12px; }
+</style>
+</head>
+<body>
+  <div class="section-box">
+    <div class="section-title">① u_th 算出の元になった偏り検知箇所（シード）と実際の変化（t=1）</div>
+    <table class="seed-table">
+      <thead>
+        <tr>
+          <th>層</th>
+          <th>検知された偏り結合（u_th 算出の根拠）</th>
+          <th>介入前</th>
+          <th></th>
+          <th>介入後の実変化 (Δw)</th>
+        </tr>
+      </thead>
+      <tbody><tr><td colspan='5'>この時刻で直接検知された偏りエッジはありません（他時刻からの波及のみ）</td></tr></tbody>
+    </table>
+    <div class="seed-nodes-grid"></div>
+    <div class="legend-inline">
+      <span><span class="dot-seed"></span> オレンジ太枠：偏り検知シード</span>
+      <span><span class="line-seed"></span> オレンジ太線：u_th 算出元の直接緩和エッジ</span>
+      <span><span class="line-prop"></span> 緑線：周辺への構造波及エッジ</span>
+    </div>
+    <iframe src="uth_graph_t1.html"></iframe>
+  </div>
+
+  <div class="section-box">
+    <div class="section-title green">② エージェントの働きかけと対象偏りの対応関係</div>
+    
+            <div class="turn-card">
+              <div class="turn-header">
+                <span class="turn-step">働きかけ #1</span>
+                <span class='badge-other-t'>時刻 t=4 の偏りへの働きかけ（波及連動）</span>
+              </div>
+              <div class="turn-focus-line">狙いとする偏り箇所：<strong>自己否定の悪循環</strong></div>
+              <div class="turn-speech">「自分が無能だと感じてしまうのは、何かを失敗した時に強く思い込んでしまうからかもしれませんね。でも、失敗は成長の一部ですし、新しい視点を得るチャンスでもありますよ。」</div>
+              <div class="turn-effect"><strong>▶ 意図された構造変容：</strong> 失敗を自己否定ではなく、学びの機会として捉える視点転換を促す</div>
+            </div>
+            
+            <div class="turn-card">
+              <div class="turn-header">
+                <span class="turn-step">働きかけ #2</span>
+                <span class='badge-other-t'>時刻 t=5 の偏りへの働きかけ（波及連動）</span>
+              </div>
+              <div class="turn-focus-line">狙いとする偏り箇所：<strong>恐怖の過剰バイアス</strong></div>
+              <div class="turn-speech">「そうですね。恐れや不安を感じるのは自然ですが、それを少しずつ和らげて、安心してチームと協力できるようになるといいですね。」</div>
+              <div class="turn-effect"><strong>▶ 意図された構造変容：</strong> 恐怖を和らげて、相談や協力を求めることへの抵抗感を減らす</div>
+            </div>
+            
+  </div>
+
+  <div class="section-box">
+    <div class="section-title green">③ シードから周辺構造への波及結果（二次的変化）</div>
+    <details open>
+      <summary style="cursor:pointer; font-weight:bold; color:#047857; margin-bottom:6px;">
+        波及したエッジ一覧（0 本）と周辺ノードの活性度変化
+      </summary>
+      <ul style="margin:4px 0 10px; padding-left:18px; font-size:12px;">
+        <li>周辺エッジへの波及なし</li>
+      </ul>
+      <div class='node-row'><span>来月の大切なプロジェクト発表に向けて</span><span>0.05 → <b>0.05</b> <span class='delta-prop'>(Δc=+0.00)</span></span></div><div class='node-row'><span>構成案の叩き台を作る</span><span>0.05 → <b>0.05</b> <span class='delta-prop'>(Δc=+0.00)</span></span></div><div class='node-row'><span>チームに貢献できる</span><span>0.05 → <b>0.05</b> <span class='delta-prop'>(Δc=+0.00)</span></span></div><div class='node-row'><span>チームに貢献できる絶好の機会だと思って</span><span>0.05 → <b>0.05</b> <span class='delta-prop'>(Δc=+0.00)</span></span></div>
+    </details>
+  </div>
+</body>
+</html>

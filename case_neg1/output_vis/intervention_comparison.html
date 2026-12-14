@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>全時系列 u_th 認知変容・物語再構築 比較ビューア</title>
+<style>
+  body { font-family: sans-serif; margin: 16px; background: #f4f6f9; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  .tab-btn { padding: 8px 16px; border: none; background: #dce3ec; border-radius: 6px; cursor: pointer; font-weight: bold; }
+  .tab-btn.active { background: #047857; color: #fff; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+  .card { background: #fff; padding: 14px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+  .before { border-top: 5px solid #dc2626; }
+  .after { border-top: 5px solid #059669; }
+  .uth-box { background: #ecfdf5; padding: 12px 16px; border-left: 5px solid #059669; border-radius: 6px; margin-bottom: 14px; }
+</style>
+</head>
+<body>
+  <h3>全時系列 認知変容（u_th）および物語再構築の比較（t=1 〜 t=8）</h3>
+  <div class="tabs"><button class="tab-btn active" onclick="openTab(1, this)">t=1</button><button class="tab-btn " onclick="openTab(2, this)">t=2</button><button class="tab-btn " onclick="openTab(3, this)">t=3</button><button class="tab-btn " onclick="openTab(4, this)">t=4</button><button class="tab-btn " onclick="openTab(5, this)">t=5</button><button class="tab-btn " onclick="openTab(6, this)">t=6</button><button class="tab-btn " onclick="openTab(7, this)">t=7</button><button class="tab-btn " onclick="openTab(8, this)">t=8</button></div>
+  
+            <div id="panel-1" class="panel" style="display:block;">
+              <div class="uth-box">
+                <strong>[t=1] 導出された介入ベクトル u_th と構造全体への波及:</strong>
+                <ul></ul>
+                <p><strong>変容の経過・視点の変化:</strong> 認知構造全体の変容が穏やかであるため、元のナラティブの期待感や意欲は維持されつつ、結果に対する柔軟な受け止め方が加わり、経験から学ぶ姿勢が自然に語られています。</p>
+              </div>
+              <div class="grid">
+                <div class="card before">
+                  <h3>変容前（ドミナント・ストーリー）</h3>
+                  <p>来月の大切なプロジェクト発表に向けて、私が構成案の叩き台を作る役割を引き受けました。チームに貢献できる絶好の機会だと思って、すごく張り切っていたんです。</p>
+                  <iframe class="comp-frame" src="cognitive_vis_t1.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+                <div class="card after">
+                  <h3>変容後（オルタナティブ・ストーリー）</h3>
+                  <p>来月のプロジェクト発表に向けて構成案の叩き台を作る役割を引き受けました。チームに貢献できると感じていて、張り切っている自分がいます。これが良い経験になると思いますし、どんな結果になっても学べることがあると考えています。</p>
+                  <iframe class="comp-frame" src="cognitive_after_t1.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+              </div>
+            </div>
+            
+            <div id="panel-2" class="panel" style="display:none;">
+              <div class="uth-box">
+                <strong>[t=2] 導出された介入ベクトル u_th と構造全体への波及:</strong>
+                <ul><li><strong>[EF] EF_anticipation → C_2_1</strong>: +0.90 → <span style='color:#047857;font-weight:bold;'>+0.70</span> (【偏り検知】感情フィルター（EF_anticipation）による「完璧なものを見せたかったので」への過剰バイアス緩和)</li><li><strong>[EF] EF_anticipation → C_2_3</strong>: +0.85 → <span style='color:#047857;font-weight:bold;'>+0.66</span> (【偏り検知】感情フィルター（EF_anticipation）による「自信を持って」への過剰バイアス緩和)</li><li><strong>[EF] EF_anticipation → C_2_4</strong>: +0.60 → <span style='color:#047857;font-weight:bold;'>+0.47</span> (【偏り検知】感情フィルター（EF_anticipation）による「自信を持って朝のミーティングでその資料を共有したんです」への過剰バイアス緩和)</li><li><strong>[FCM] C_2_3 → C_2_4</strong>: +0.80 → <span style='color:#047857;font-weight:bold;'>+0.62</span> (【偏り検知】感情フィルター（EF_anticipation）による「自信を持って朝のミーティングでその資料を共有したんです」への過剰バイアス緩和)</li><li><strong>[FCM] C_2_1 → C_2_4</strong>: +0.70 → <span style='color:#047857;font-weight:bold;'>+0.55</span> (【偏り検知】感情フィルター（EF_anticipation）による「自信を持って朝のミーティングでその資料を共有したんです」への過剰バイアス緩和)</li></ul>
+                <p><strong>変容の経過・視点の変化:</strong> 感情フィルター（EF_anticipation）の過剰バイアスが緩和され、完璧主義や自信過剰の認知が少し和らぎました。その結果、相談者は経験を通じて学びを得ることに価値を見出し、次回はチームと協力する選択肢を自然に考えるようになっています。</p>
+              </div>
+              <div class="grid">
+                <div class="card before">
+                  <h3>変容前（ドミナント・ストーリー）</h3>
+                  <p>完璧なものを見せたかったので、誰にも相談せず徹夜で資料を仕上げました。自信を持って朝のミーティングでその資料を共有したんです。</p>
+                  <iframe class="comp-frame" data-src="cognitive_vis_t2.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+                <div class="card after">
+                  <h3>変容後（オルタナティブ・ストーリー）</h3>
+                  <p>完璧なものを見せたいと思っていたので、徹夜で資料を仕上げましたが、今は少し肩の力を抜いて考えられるようになりました。朝のミーティングで資料を共有した時、自信を持っていたのは確かですが、今はその経験から学べることがあると感じています。次はもっとチームと相談しながら進めてみようと思います。</p>
+                  <iframe class="comp-frame" data-src="cognitive_after_t2.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+              </div>
+            </div>
+            
+            <div id="panel-3" class="panel" style="display:none;">
+              <div class="uth-box">
+                <strong>[t=3] 導出された介入ベクトル u_th と構造全体への波及:</strong>
+                <ul><li><strong>[FCM] C_3_2 → C_3_3</strong>: -0.80 → <span style='color:#047857;font-weight:bold;'>-0.62</span> (【偏り検知】最大重み結合を中心とした認知構造の再均衡化)</li></ul>
+                <p><strong>変容の経過・視点の変化:</strong> 認知構造の偏りが緩和され、極端な否定感が和らいだことで、過去の出来事を成長の機会として捉えられるようになった。これにより、自己否定から学びへの転換が可能となり、今後の柔軟な対応への意欲が自然に湧き上がっている。</p>
+              </div>
+              <div class="grid">
+                <div class="card before">
+                  <h3>変容前（ドミナント・ストーリー）</h3>
+                  <p>するとリーダーから『方向性が少しズレているから、構成をゼロから見直そう』と言われました。その瞬間、頭が真っ白になって、自分の努力がすべて否定されたような強いショックを受けました。</p>
+                  <iframe class="comp-frame" data-src="cognitive_vis_t3.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+                <div class="card after">
+                  <h3>変容後（オルタナティブ・ストーリー）</h3>
+                  <p>リーダーから方向性がズレていると言われた時はショックでしたが、今振り返ると、それは私の成長のチャンスだったと思います。自分の努力が否定されたわけではなく、ただ新しい視点を取り入れる必要があったのだと理解できました。次回はもっと柔軟に考えて、チームと協力しながら進めていきたいです。</p>
+                  <iframe class="comp-frame" data-src="cognitive_after_t3.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+              </div>
+            </div>
+            
+            <div id="panel-4" class="panel" style="display:none;">
+              <div class="uth-box">
+                <strong>[t=4] 導出された介入ベクトル u_th と構造全体への波及:</strong>
+                <ul><li><strong>[EF] EF_fear → C_4_4</strong>: +0.90 → <span style='color:#047857;font-weight:bold;'>+0.70</span> (【偏り検知】感情フィルター（EF_fear）による「惨めさと怖さでいっぱいになり」への過剰バイアス緩和)</li><li><strong>[EF] EF_fear → C_4_1</strong>: +0.85 → <span style='color:#047857;font-weight:bold;'>+0.66</span> (【偏り検知】感情フィルター（EF_fear）による「自分は全く役に立たない無能な人間だ」への過剰バイアス緩和)</li><li><strong>[FCM] C_4_4 → C_4_1</strong>: +0.70 → <span style='color:#047857;font-weight:bold;'>+0.55</span> (【偏り検知】感情フィルター（EF_fear）による「自分は全く役に立たない無能な人間だ」への過剰バイアス緩和)</li><li><strong>[FCM] C_4_1 → C_4_5</strong>: +0.80 → <span style='color:#047857;font-weight:bold;'>+0.68</span> (シード「自分は全く役に立たない無能な人間だ」の緩和に伴う波及（距離1）)</li></ul>
+                <p><strong>変容の経過・視点の変化:</strong> 感情フィルターによる恐怖の過剰バイアスが緩和され、自己否定の認知が少しずつ和らいだことで、出来事を成長の機会として捉える視点が自然に立ち現れた。これにより、次回への具体的な行動選択肢が柔軟に考えられるようになった。</p>
+              </div>
+              <div class="grid">
+                <div class="card before">
+                  <h3>変容前（ドミナント・ストーリー）</h3>
+                  <p>惨めさと怖さでいっぱいになり、『自分は全く役に立たない無能な人間だ』と思い込みました。何か聞き返したらさらに怒られる気がして、質問も反論もせず『わかりました』とだけ言って黙り込みました。</p>
+                  <iframe class="comp-frame" data-src="cognitive_vis_t4.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+                <div class="card after">
+                  <h3>変容後（オルタナティブ・ストーリー）</h3>
+                  <p>リーダーから方向性がズレていると言われた時、最初はとても怖かったし、自分が無能だと感じていました。でも今は、それが私にとって成長のきっかけだったと考えています。自分の価値を否定されたわけではなく、新しい視点を取り入れるチャンスだったのです。次回はもっと自信を持って、チームと協力しながら進めていきたいと思います。</p>
+                  <iframe class="comp-frame" data-src="cognitive_after_t4.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+              </div>
+            </div>
+            
+            <div id="panel-5" class="panel" style="display:none;">
+              <div class="uth-box">
+                <strong>[t=5] 導出された介入ベクトル u_th と構造全体への波及:</strong>
+                <ul><li><strong>[EF] EF_fear → C_5_3</strong>: +0.95 → <span style='color:#047857;font-weight:bold;'>+0.74</span> (【偏り検知】感情フィルター（EF_fear）による「またダメ出しされるのが怖くて」への過剰バイアス緩和)</li><li><strong>[EF] EF_fear → C_5_4</strong>: +0.95 → <span style='color:#047857;font-weight:bold;'>+0.74</span> (【偏り検知】感情フィルター（EF_fear）による「またダメ出しされるのが怖くて手が動かなく」への過剰バイアス緩和)</li><li><strong>[FCM] C_5_3 → C_5_4</strong>: +0.90 → <span style='color:#047857;font-weight:bold;'>+0.70</span> (【偏り検知】感情フィルター（EF_fear）による「またダメ出しされるのが怖くて手が動かなく」への過剰バイアス緩和)</li></ul>
+                <p><strong>変容の経過・視点の変化:</strong> 感情フィルターによる恐怖の過剰バイアスが緩和され、ダメ出しへの恐怖が減少したことで、リーダーに相談することが成長の機会と捉えられるようになった。これにより、手が動かなくなることへの恐怖も和らぎ、行動の選択肢が広がった。</p>
+              </div>
+              <div class="grid">
+                <div class="card before">
+                  <h3>変容前（ドミナント・ストーリー）</h3>
+                  <p>ミーティング後、修正案を作ろうとパソコンに向かいましたが、またダメ出しされるのが怖くて手が動かなくなりました。リーダーに方向性を確認したいと思いつつ、無能だと思われるのが怖くて相談できませんでした。</p>
+                  <iframe class="comp-frame" data-src="cognitive_vis_t5.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+                <div class="card after">
+                  <h3>変容後（オルタナティブ・ストーリー）</h3>
+                  <p>ミーティング後、修正案を作ろうとパソコンに向かいましたが、以前ほどの恐怖は感じなくなりました。リーダーに方向性を確認することが、私の成長につながると考えられるようになりました。次回はもっと自信を持って、チームと協力しながら進めていきたいと思います。</p>
+                  <iframe class="comp-frame" data-src="cognitive_after_t5.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+              </div>
+            </div>
+            
+            <div id="panel-6" class="panel" style="display:none;">
+              <div class="uth-box">
+                <strong>[t=6] 導出された介入ベクトル u_th と構造全体への波及:</strong>
+                <ul><li><strong>[EF] EF_fear → C_6_5</strong>: +0.90 → <span style='color:#047857;font-weight:bold;'>+0.70</span> (【偏り検知】感情フィルター（EF_fear）による「本当は全く進んでいないのに弱みを見せたく」への過剰バイアス緩和)</li><li><strong>[EF] EF_fear → C_6_2</strong>: +0.85 → <span style='color:#047857;font-weight:bold;'>+0.66</span> (【偏り検知】感情フィルター（EF_fear）による「大丈夫です、順調です」への過剰バイアス緩和)</li><li><strong>[FCM] C_6_4 → C_6_5</strong>: +0.90 → <span style='color:#047857;font-weight:bold;'>+0.70</span> (【偏り検知】感情フィルター（EF_fear）による「本当は全く進んでいないのに弱みを見せたく」への過剰バイアス緩和)</li><li><strong>[FCM] C_6_1 → C_6_2</strong>: -0.80 → <span style='color:#047857;font-weight:bold;'>-0.62</span> (【偏り検知】感情フィルター（EF_fear）による「大丈夫です、順調です」への過剰バイアス緩和)</li><li><strong>[FCM] C_6_5 → C_6_2</strong>: -0.70 → <span style='color:#047857;font-weight:bold;'>-0.55</span> (【偏り検知】感情フィルター（EF_fear）による「大丈夫です、順調です」への過剰バイアス緩和)</li></ul>
+                <p><strong>変容の経過・視点の変化:</strong> 感情フィルター（EF_fear）の過剰バイアスが緩和されたことで、弱みを見せることへの恐怖が減少し、正直に状況を伝える選択ができるようになりました。これにより、チームメンバーとの協力を自然に受け入れる視点が形成されました。</p>
+              </div>
+              <div class="grid">
+                <div class="card before">
+                  <h3>変容前（ドミナント・ストーリー）</h3>
+                  <p>翌日、メンバーからチャットで『進捗どうですか？手伝いましょうか？』と連絡が来ました。本当は全く進んでいないのに、弱みを見せたくなくて『大丈夫です、順調です』と嘘をついてしまいました。</p>
+                  <iframe class="comp-frame" data-src="cognitive_vis_t6.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+                <div class="card after">
+                  <h3>変容後（オルタナティブ・ストーリー）</h3>
+                  <p>翌日、メンバーから『進捗どうですか？手伝いましょうか？』と連絡が来た時、以前ほどの恐怖を感じることはありませんでした。正直に『まだ進んでいないので、手伝ってもらえると助かります』と伝えることができました。これをきっかけに、チームのサポートをもっと頼りにしようと思います。</p>
+                  <iframe class="comp-frame" data-src="cognitive_after_t6.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+              </div>
+            </div>
+            
+            <div id="panel-7" class="panel" style="display:none;">
+              <div class="uth-box">
+                <strong>[t=7] 導出された介入ベクトル u_th と構造全体への波及:</strong>
+                <ul><li><strong>[EF] EF_sadness → C_7_1</strong>: +0.90 → <span style='color:#047857;font-weight:bold;'>+0.70</span> (【偏り検知】感情フィルター（EF_sadness）による「できていません」への過剰バイアス緩和)</li><li><strong>[EF] EF_sadness → C_7_4</strong>: +0.85 → <span style='color:#047857;font-weight:bold;'>+0.66</span> (【偏り検知】感情フィルター（EF_sadness）による「メンバー全員が慌てて作業を分担することになり」への過剰バイアス緩和)</li><li><strong>[FCM] C_7_1 → C_7_4</strong>: -0.80 → <span style='color:#047857;font-weight:bold;'>-0.62</span> (【偏り検知】感情フィルター（EF_sadness）による「メンバー全員が慌てて作業を分担することになり」への過剰バイアス緩和)</li><li><strong>[FCM] C_7_4 → C_7_3</strong>: +0.70 → <span style='color:#047857;font-weight:bold;'>+0.59</span> (シード「メンバー全員が慌てて作業を分担することになり」の緩和に伴う波及（距離1）)</li></ul>
+                <p><strong>変容の経過・視点の変化:</strong> 感情フィルターの偏りが緩和され、過度な悲しみや恐怖のバイアスが減少したことで、チームへの迷惑をかけたという思いが軽減され、協力を得ることの前向きな側面に目を向けられるようになりました。</p>
+              </div>
+              <div class="grid">
+                <div class="card before">
+                  <h3>変容前（ドミナント・ストーリー）</h3>
+                  <p>結局、提出期限の直前になっても資料は白紙同然のままで、直前に『できていません』と白状する羽目になりました。メンバー全員が慌てて作業を分担することになり、チームに多大な迷惑をかけてしまいました。</p>
+                  <iframe class="comp-frame" data-src="cognitive_vis_t7.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+                <div class="card after">
+                  <h3>変容後（オルタナティブ・ストーリー）</h3>
+                  <p>提出期限の直前になっても資料はまだ完成していませんでしたが、メンバーに正直に伝えることができました。みんなが協力してくれたおかげで、無事に資料を完成させることができました。これを機に、チームのサポートをもっと頼りにしていこうと思います。</p>
+                  <iframe class="comp-frame" data-src="cognitive_after_t7.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+              </div>
+            </div>
+            
+            <div id="panel-8" class="panel" style="display:none;">
+              <div class="uth-box">
+                <strong>[t=8] 導出された介入ベクトル u_th と構造全体への波及:</strong>
+                <ul><li><strong>[EF] EF_sadness → C_8_2</strong>: +0.95 → <span style='color:#047857;font-weight:bold;'>+0.74</span> (【偏り検知】感情フィルター（EF_sadness）による「この経験で私はチームで働く力がないし」への過剰バイアス緩和)</li><li><strong>[EF] EF_sadness → C_8_3</strong>: +0.92 → <span style='color:#047857;font-weight:bold;'>+0.72</span> (【偏り検知】感情フィルター（EF_sadness）による「頑張っても空回りして」への過剰バイアス緩和)</li><li><strong>[EF] EF_sadness → C_8_5</strong>: +0.90 → <span style='color:#047857;font-weight:bold;'>+0.70</span> (【偏り検知】感情フィルター（EF_sadness）による「自分から提案したり役割を引き受けたり」への過剰バイアス緩和)</li><li><strong>[FCM] C_8_2 → C_8_3</strong>: +0.90 → <span style='color:#047857;font-weight:bold;'>+0.70</span> (【偏り検知】感情フィルター（EF_sadness）による「頑張っても空回りして」への過剰バイアス緩和)</li><li><strong>[FCM] C_8_3 → C_8_5</strong>: +0.80 → <span style='color:#047857;font-weight:bold;'>+0.62</span> (【偏り検知】感情フィルター（EF_sadness）による「自分から提案したり役割を引き受けたり」への過剰バイアス緩和)</li><li><strong>[FCM] C_8_5 → C_8_4</strong>: +0.70 → <span style='color:#047857;font-weight:bold;'>+0.59</span> (シード「自分から提案したり役割を引き受けたり」の緩和に伴う波及（距離1）)</li></ul>
+                <p><strong>変容の経過・視点の変化:</strong> 感情フィルター（EF_sadness）の緩和により、過去の経験に対する自己否定的な認識が和らぎ、チームのサポートを受け入れることができたという新しい視点が生まれました。これにより、提案や役割を引き受けることへの恐れが減少し、柔軟な行動選択が可能になりました。</p>
+              </div>
+              <div class="grid">
+                <div class="card before">
+                  <h3>変容前（ドミナント・ストーリー）</h3>
+                  <p>この経験で、私はチームで働く力がないし、頑張っても空回りして周りに迷惑をかけるだけの存在なんだと思い知りました。もう自分から提案したり役割を引き受けたりするのはやめようと思います。</p>
+                  <iframe class="comp-frame" data-src="cognitive_vis_t8.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+                <div class="card after">
+                  <h3>変容後（オルタナティブ・ストーリー）</h3>
+                  <p>資料が期限直前まで完成していなかったことは焦りましたが、正直にチームに状況を伝えて助けを求めることができました。みんなが協力してくれたおかげで、無事に資料を完成させることができたので、これからはもっとチームのサポートを頼りにしながら進めていこうと思います。自分一人で抱え込まず、提案や役割を引き受けることも恐れずにやってみようと思います。</p>
+                  <iframe class="comp-frame" data-src="cognitive_after_t8.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+              </div>
+            </div>
+            
+  <script>
+    function openTab(t, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.style.display = 'none');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      const targetPanel = document.getElementById('panel-' + t);
+      targetPanel.style.display = 'block';
+      btn.classList.add('active');
+
+      // 非表示状態だったiframeを表示タイミングで遅延ロード（vis.jsのキャンバスサイズ0によるエッジ消失を防止）
+      targetPanel.querySelectorAll('iframe.comp-frame').forEach(fr => {
+        const pendingSrc = fr.getAttribute('data-src');
+        if (pendingSrc && !fr.getAttribute('src')) {
+          fr.setAttribute('src', pendingSrc);
+        } else if (fr.contentWindow) {
+          fr.contentWindow.dispatchEvent(new Event('resize'));
+        }
+      });
+    }
+  </script>
+</body>
+</html>
