@@ -1,0 +1,187 @@
+{
+  "time_step": 7,
+  "narrative": "ついに自分だけのスケジュール管理アプリが完成しました。実際に毎日の生活で使ってみるとすごく便利で、友人に見せたら『すごい、使いやすいね！』と褒めてもらえて本当に嬉しかったです。",
+  "environment": "ついに自分だけのスケジュール管理アプリが完成しました。",
+  "action": "実際に毎日の生活で使ってみるとすごく便利で、友人に見せたら『すごい、使いやすいね！』と褒めてもらえて本当に嬉しかったです。",
+  "impact": {
+    "すごい、使いやすいね！": -1.0,
+    "ついに自分だけのスケジュール管理アプリが完成しました": 0.0,
+    "実際に毎日の生活で使ってみると": 0.0,
+    "実際に毎日の生活で使ってみるとすごく便利で": 0.0,
+    "友人に見せたら": -1.0,
+    "今回の経験を通して": 1.0,
+    "一つずつ試して": 1.0,
+    "一つずつ試していけば": 1.0
+  },
+  "is_final_step": false,
+  "nodes": {
+    "C_7_1": {
+      "id": "C_7_1",
+      "label": "すごい、使いやすいね！",
+      "wrime_emotions": {
+        "joy": 0.984,
+        "sadness": 0.003,
+        "anticipation": 0.006,
+        "surprise": 0.004,
+        "anger": 0.002,
+        "fear": 0.003,
+        "disgust": 0.003,
+        "trust": 0.003
+      },
+      "activation": 1.0
+    },
+    "C_7_2": {
+      "id": "C_7_2",
+      "label": "ついに自分だけのスケジュール管理アプリが完成しました",
+      "wrime_emotions": {
+        "joy": 0.984,
+        "sadness": 0.003,
+        "anticipation": 0.007,
+        "surprise": 0.004,
+        "anger": 0.002,
+        "fear": 0.003,
+        "disgust": 0.003,
+        "trust": 0.003
+      },
+      "activation": 1.0
+    },
+    "C_7_3": {
+      "id": "C_7_3",
+      "label": "実際に毎日の生活で使ってみると",
+      "wrime_emotions": {
+        "joy": 0.985,
+        "sadness": 0.003,
+        "anticipation": 0.006,
+        "surprise": 0.004,
+        "anger": 0.002,
+        "fear": 0.003,
+        "disgust": 0.003,
+        "trust": 0.003
+      },
+      "activation": 1.0
+    },
+    "C_7_4": {
+      "id": "C_7_4",
+      "label": "実際に毎日の生活で使ってみるとすごく便利で",
+      "wrime_emotions": {
+        "joy": 0.985,
+        "sadness": 0.003,
+        "anticipation": 0.006,
+        "surprise": 0.004,
+        "anger": 0.002,
+        "fear": 0.003,
+        "disgust": 0.003,
+        "trust": 0.003
+      },
+      "activation": 1.0
+    },
+    "C_7_5": {
+      "id": "C_7_5",
+      "label": "友人に見せたら",
+      "wrime_emotions": {
+        "joy": 0.985,
+        "sadness": 0.003,
+        "anticipation": 0.006,
+        "surprise": 0.004,
+        "anger": 0.002,
+        "fear": 0.003,
+        "disgust": 0.003,
+        "trust": 0.003
+      },
+      "activation": 1.0
+    }
+  },
+  "edges": [
+    {
+      "source_id": "C_7_5",
+      "target_id": "C_7_1",
+      "weight": -0.8,
+      "layer": "FCM",
+      "reasoning": "友人に見せたことが『すごい、使いやすいね！』という認知の消失に影響を与えたと考えられる。"
+    },
+    {
+      "source_id": "C_7_2",
+      "target_id": "C_7_5",
+      "weight": 0.0,
+      "layer": "FCM",
+      "reasoning": "アプリの完成が友人に見せる行動に直接的な影響を与えたとは考えにくい。"
+    },
+    {
+      "source_id": "EF_joy",
+      "target_id": "C_7_1",
+      "weight": 0.5,
+      "layer": "EF",
+      "reasoning": "喜びの感情が『すごい、使いやすいね！』という認知の受け止め方を強化したが、最終的には消失した。"
+    },
+    {
+      "source_id": "EF_joy",
+      "target_id": "C_7_5",
+      "weight": 0.5,
+      "layer": "EF",
+      "reasoning": "喜びの感情が『友人に見せたら』という認知の受け止め方を強化したが、最終的には消失した。"
+    }
+  ],
+  "intervention": {
+    "target_time_step": 7,
+    "detected_loops": [],
+    "edge_perturbations": [
+      {
+        "source_id": "C_7_5",
+        "target_id": "C_7_1",
+        "layer": "FCM",
+        "old_weight": -0.8,
+        "new_weight": -0.624,
+        "delta_weight": 0.176,
+        "reason": "【偏り検知】最大重み結合を中心とした認知構造の再均衡化",
+        "is_seed": true,
+        "hop_distance": 0
+      },
+      {
+        "source_id": "EF_joy",
+        "target_id": "C_7_1",
+        "layer": "EF",
+        "old_weight": 0.5,
+        "new_weight": 0.412,
+        "delta_weight": -0.088,
+        "reason": "【偏り検知】最大重み結合を中心とした認知構造の再均衡化",
+        "is_seed": false,
+        "hop_distance": 1
+      },
+      {
+        "source_id": "EF_joy",
+        "target_id": "C_7_5",
+        "layer": "EF",
+        "old_weight": 0.5,
+        "new_weight": 0.452,
+        "delta_weight": -0.048,
+        "reason": "シード「すごい、使いやすいね！」の緩和に伴う波及（距離1）",
+        "is_seed": false,
+        "hop_distance": 1
+      }
+    ],
+    "node_activation_before": {
+      "C_7_1": 0.1332,
+      "C_7_2": 0.0503,
+      "C_7_3": 0.0503,
+      "C_7_4": 0.0503,
+      "C_7_5": 0.386
+    },
+    "node_activation_after": {
+      "C_7_1": 0.1388,
+      "C_7_2": 0.0503,
+      "C_7_3": 0.0503,
+      "C_7_4": 0.0503,
+      "C_7_5": 0.3562
+    },
+    "activation_diff": {
+      "C_7_1": 0.0056,
+      "C_7_2": 0.0,
+      "C_7_3": 0.0,
+      "C_7_4": 0.0,
+      "C_7_5": -0.0298
+    },
+    "reconstructed_narrative": "自分だけのスケジュール管理アプリを完成させて、友人に見せた時に『すごい、使いやすいね！』と言ってもらえたことは嬉しかったです。でも、振り返ってみると、最初は基礎でつまずいていたこともありました。今では自然に使えるようになっていることに気づき、自分の成長を実感しています。これからも他の人の作品を参考にしながら、自分のスタイルを磨いていきたいと思います。",
+    "intervention_summary": "認知構造全体の偏りが緩和され、友人の評価に対する過度の依存が軽減されました。その結果、自己評価が安定し、過去の努力と成長を自然に受け入れる視点が生まれました。",
+    "bias_severity_score": 0.0
+  }
+}

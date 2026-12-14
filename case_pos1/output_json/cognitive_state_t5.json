@@ -1,0 +1,232 @@
+{
+  "time_step": 5,
+  "narrative": "もっと使いやすくしたくて、他の人が公開している作品の設計も調べてみました。最初は自分の作り方の荒さに気づきましたが、『こういう工夫を取り入れればもっと良くなるんだ！』と刺激を受けて夢中で改善しました。",
+  "environment": "もっと使いやすくしたくて、他の人が公開している作品の設計も調べてみました。",
+  "action": "最初は自分の作り方の荒さに気づきましたが、『こういう工夫を取り入れればもっと良くなるんだ！』と刺激を受けて夢中で改善しました。",
+  "impact": {
+    "こういう工夫を取り入れればもっと良くなるんだ！": 0.0,
+    "使いやすく": -1.0,
+    "もっと使いやすくしたくて": -1.0,
+    "他の人が公開している": 0.0,
+    "最初は自分の作り方の荒さに気づきましたが": 0.0,
+    "振り返ると": 1.0
+  },
+  "is_final_step": false,
+  "nodes": {
+    "C_5_1": {
+      "id": "C_5_1",
+      "label": "こういう工夫を取り入れればもっと良くなるんだ！",
+      "wrime_emotions": {
+        "joy": 0.845,
+        "sadness": 0.002,
+        "anticipation": 0.198,
+        "surprise": 0.003,
+        "anger": 0.002,
+        "fear": 0.001,
+        "disgust": 0.001,
+        "trust": 0.004
+      },
+      "activation": 1.0
+    },
+    "C_5_2": {
+      "id": "C_5_2",
+      "label": "使いやすく",
+      "wrime_emotions": {
+        "joy": 0.824,
+        "sadness": 0.002,
+        "anticipation": 0.246,
+        "surprise": 0.002,
+        "anger": 0.002,
+        "fear": 0.001,
+        "disgust": 0.002,
+        "trust": 0.004
+      },
+      "activation": 1.0
+    },
+    "C_5_3": {
+      "id": "C_5_3",
+      "label": "もっと使いやすくしたくて",
+      "wrime_emotions": {
+        "joy": 0.847,
+        "sadness": 0.002,
+        "anticipation": 0.243,
+        "surprise": 0.003,
+        "anger": 0.002,
+        "fear": 0.001,
+        "disgust": 0.001,
+        "trust": 0.004
+      },
+      "activation": 1.0
+    },
+    "C_5_4": {
+      "id": "C_5_4",
+      "label": "他の人が公開している",
+      "wrime_emotions": {
+        "joy": 0.974,
+        "sadness": 0.002,
+        "anticipation": 0.023,
+        "surprise": 0.004,
+        "anger": 0.002,
+        "fear": 0.002,
+        "disgust": 0.002,
+        "trust": 0.006
+      },
+      "activation": 1.0
+    },
+    "C_5_5": {
+      "id": "C_5_5",
+      "label": "最初は自分の作り方の荒さに気づきましたが",
+      "wrime_emotions": {
+        "joy": 0.947,
+        "sadness": 0.002,
+        "anticipation": 0.046,
+        "surprise": 0.008,
+        "anger": 0.002,
+        "fear": 0.002,
+        "disgust": 0.002,
+        "trust": 0.006
+      },
+      "activation": 1.0
+    }
+  },
+  "edges": [
+    {
+      "source_id": "C_5_1",
+      "target_id": "C_5_2",
+      "weight": -0.6,
+      "layer": "FCM",
+      "reasoning": "『こういう工夫を取り入れればもっと良くなるんだ！』という認知が、既存の『使いやすく』という認知を弱化させた可能性がある。"
+    },
+    {
+      "source_id": "C_5_1",
+      "target_id": "C_5_3",
+      "weight": -0.6,
+      "layer": "FCM",
+      "reasoning": "『こういう工夫を取り入れればもっと良くなるんだ！』という認知が、『もっと使いやすくしたくて』という認知を弱化させた可能性がある。"
+    },
+    {
+      "source_id": "C_5_5",
+      "target_id": "C_5_2",
+      "weight": -0.4,
+      "layer": "FCM",
+      "reasoning": "『最初は自分の作り方の荒さに気づきましたが』という認知が、『使いやすく』という認知を弱化させた可能性がある。"
+    },
+    {
+      "source_id": "EF_joy",
+      "target_id": "C_5_1",
+      "weight": 0.85,
+      "layer": "EF",
+      "reasoning": "喜びの感情が『こういう工夫を取り入れればもっと良くなるんだ！』という認知を強化した。"
+    },
+    {
+      "source_id": "EF_joy",
+      "target_id": "C_5_4",
+      "weight": 0.7,
+      "layer": "EF",
+      "reasoning": "喜びの感情が『他の人が公開している』という認知を強化した。"
+    },
+    {
+      "source_id": "EF_joy",
+      "target_id": "C_5_5",
+      "weight": 0.7,
+      "layer": "EF",
+      "reasoning": "喜びの感情が『最初は自分の作り方の荒さに気づきましたが』という認知を強化した。"
+    }
+  ],
+  "intervention": {
+    "target_time_step": 5,
+    "detected_loops": [],
+    "edge_perturbations": [
+      {
+        "source_id": "EF_joy",
+        "target_id": "C_5_1",
+        "layer": "EF",
+        "old_weight": 0.85,
+        "new_weight": 0.663,
+        "delta_weight": -0.187,
+        "reason": "【偏り検知】感情フィルター（EF_joy）による「こういう工夫を取り入れればもっと良くなるんだ！」への過剰バイアス緩和",
+        "is_seed": true,
+        "hop_distance": 0
+      },
+      {
+        "source_id": "EF_joy",
+        "target_id": "C_5_4",
+        "layer": "EF",
+        "old_weight": 0.7,
+        "new_weight": 0.546,
+        "delta_weight": -0.154,
+        "reason": "【偏り検知】感情フィルター（EF_joy）による「他の人が公開している」への過剰バイアス緩和",
+        "is_seed": true,
+        "hop_distance": 0
+      },
+      {
+        "source_id": "EF_joy",
+        "target_id": "C_5_5",
+        "layer": "EF",
+        "old_weight": 0.7,
+        "new_weight": 0.546,
+        "delta_weight": -0.154,
+        "reason": "【偏り検知】感情フィルター（EF_joy）による「最初は自分の作り方の荒さに気づきましたが」への過剰バイアス緩和",
+        "is_seed": true,
+        "hop_distance": 0
+      },
+      {
+        "source_id": "C_5_1",
+        "target_id": "C_5_2",
+        "layer": "FCM",
+        "old_weight": -0.6,
+        "new_weight": -0.508,
+        "delta_weight": 0.092,
+        "reason": "シード「こういう工夫を取り入れればもっと良くなるんだ！」の緩和に伴う波及（距離1）",
+        "is_seed": false,
+        "hop_distance": 1
+      },
+      {
+        "source_id": "C_5_1",
+        "target_id": "C_5_3",
+        "layer": "FCM",
+        "old_weight": -0.6,
+        "new_weight": -0.508,
+        "delta_weight": 0.092,
+        "reason": "シード「こういう工夫を取り入れればもっと良くなるんだ！」の緩和に伴う波及（距離1）",
+        "is_seed": false,
+        "hop_distance": 1
+      },
+      {
+        "source_id": "C_5_5",
+        "target_id": "C_5_2",
+        "layer": "FCM",
+        "old_weight": -0.4,
+        "new_weight": -0.338,
+        "delta_weight": 0.062,
+        "reason": "シード「こういう工夫を取り入れればもっと良くなるんだ！」の緩和に伴う波及（距離1）",
+        "is_seed": false,
+        "hop_distance": 1
+      }
+    ],
+    "node_activation_before": {
+      "C_5_1": 0.5743,
+      "C_5_2": 0.0503,
+      "C_5_3": 0.0503,
+      "C_5_4": 0.4976,
+      "C_5_5": 0.4976
+    },
+    "node_activation_after": {
+      "C_5_1": 0.4774,
+      "C_5_2": 0.0503,
+      "C_5_3": 0.0503,
+      "C_5_4": 0.4102,
+      "C_5_5": 0.4102
+    },
+    "activation_diff": {
+      "C_5_1": -0.0969,
+      "C_5_2": 0.0,
+      "C_5_3": 0.0,
+      "C_5_4": -0.0874,
+      "C_5_5": -0.0874
+    },
+    "reconstructed_narrative": "他の人の作品を調べたことで、自分の作り方の改善点に気づくことができました。最初は自分の荒さに少し戸惑いましたが、他の人の工夫を取り入れることで、より良いものを作れる可能性を感じました。これからは、他人のアイデアを参考にしつつ、自分のスタイルを磨いていきたいと思います。",
+    "intervention_summary": "感情フィルターの過剰なバイアスが緩和されたことで、他者の作品への過度な喜びや自分の荒さへの過度な反応が抑えられ、よりバランスの取れた視点から自己改善の可能性を捉えられるようになりました。認知構造の変容により、他者のアイデアを参考にしつつ自己のスタイルを磨くという柔軟な選択肢が自然に浮かび上がりました。",
+    "bias_severity_score": 0.0
+  }
+}

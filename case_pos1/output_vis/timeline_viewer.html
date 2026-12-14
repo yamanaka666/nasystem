@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><title>認知構造時系列</title>
+<style>
+  body { font-family: sans-serif; margin: 20px; background: #f5f7fa; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .tab-btn { padding: 8px 16px; border: none; background: #dce3ec; border-radius: 6px; cursor: pointer; font-weight: bold; }
+  .tab-btn.active { background: #1e88e5; color: #fff; }
+  .narrative { background: #fff; padding: 12px 16px; border-left: 4px solid #1e88e5; margin-bottom: 10px; border-radius: 4px; }
+</style></head><body>
+  <h2>ナラティブ認知構造（FCM + EF）時系列可視化</h2>
+  <div class="tabs"><button class="tab-btn active" onclick="openTab(1, this)">t=1</button><button class="tab-btn " onclick="openTab(2, this)">t=2</button><button class="tab-btn " onclick="openTab(3, this)">t=3</button><button class="tab-btn " onclick="openTab(4, this)">t=4</button><button class="tab-btn " onclick="openTab(5, this)">t=5</button><button class="tab-btn " onclick="openTab(6, this)">t=6</button><button class="tab-btn " onclick="openTab(7, this)">t=7</button><button class="tab-btn " onclick="openTab(8, this)">t=8</button></div>
+            <div id="panel-1" class="panel" style="display:block;">
+              <div class="narrative"><strong>t=1 ナラティブ:</strong> ずっと便利だと思っていた自分専用のスケジュール管理アプリを、自分の手で作ってみたいと思い立ちました。プログラミングは初心者でしたが、『自分のアイデアが形になったら面白そう！』とワクワクして学習を始めました。</div>
+              <iframe class="tl-frame" src="cognitive_vis_t1.html" width="100%" height="650px" frameborder="0"></iframe>
+            </div>
+            <div id="panel-2" class="panel" style="display:none;">
+              <div class="narrative"><strong>t=2 ナラティブ:</strong> 最初の週末、チュートリアルを見ながら基本の画面を表示させることができました。自分が書いたコードで画面が動いたのを見て、『自分にもできるんだ！』とすごく嬉しくなりました。</div>
+              <iframe class="tl-frame" data-src="cognitive_vis_t2.html" width="100%" height="650px" frameborder="0"></iframe>
+            </div>
+            <div id="panel-3" class="panel" style="display:none;">
+              <div class="narrative"><strong>t=3 ナラティブ:</strong> 次に自分のオリジナル機能を追加しようとしたところ、見たこともない赤いエラーメッセージが大量に出て動かなくなりました。一瞬『難しすぎたかな』と焦りましたが、『ここが理解できれば仕組みがもっと深くわかるはず』と捉え直しました。</div>
+              <iframe class="tl-frame" data-src="cognitive_vis_t3.html" width="100%" height="650px" frameborder="0"></iframe>
+            </div>
+            <div id="panel-4" class="panel" style="display:none;">
+              <div class="narrative"><strong>t=4 ナラティブ:</strong> まるでパズルを解いているような感覚になって、エラーの原因を一つずつ切り分けながら検索して試しました。2時間ほど試行錯誤した結果、ついにエラーが消えて狙い通りに動いたときはガッツポーズをしました。</div>
+              <iframe class="tl-frame" data-src="cognitive_vis_t4.html" width="100%" height="650px" frameborder="0"></iframe>
+            </div>
+            <div id="panel-5" class="panel" style="display:none;">
+              <div class="narrative"><strong>t=5 ナラティブ:</strong> もっと使いやすくしたくて、他の人が公開している作品の設計も調べてみました。最初は自分の作り方の荒さに気づきましたが、『こういう工夫を取り入れればもっと良くなるんだ！』と刺激を受けて夢中で改善しました。</div>
+              <iframe class="tl-frame" data-src="cognitive_vis_t5.html" width="100%" height="650px" frameborder="0"></iframe>
+            </div>
+            <div id="panel-6" class="panel" style="display:none;">
+              <div class="narrative"><strong>t=6 ナラティブ:</strong> 毎日少しずつ機能を追加していくうちに、最初は白紙だった画面がどんどん自分好みのデザインに育っていきました。振り返ると、最初の頃につまずいていた基礎が当たり前のように使えるようになっていて成長を感じました。</div>
+              <iframe class="tl-frame" data-src="cognitive_vis_t6.html" width="100%" height="650px" frameborder="0"></iframe>
+            </div>
+            <div id="panel-7" class="panel" style="display:none;">
+              <div class="narrative"><strong>t=7 ナラティブ:</strong> ついに自分だけのスケジュール管理アプリが完成しました。実際に毎日の生活で使ってみるとすごく便利で、友人に見せたら『すごい、使いやすいね！』と褒めてもらえて本当に嬉しかったです。</div>
+              <iframe class="tl-frame" data-src="cognitive_vis_t7.html" width="100%" height="650px" frameborder="0"></iframe>
+            </div>
+            <div id="panel-8" class="panel" style="display:none;">
+              <div class="narrative"><strong>t=8 ナラティブ:</strong> 今回の経験を通して、最初はわからないことだらけでも、一つずつ試していけば必ず形にできると確信しました。失敗やエラーも成長のヒントだと思えるようになったので、次はもっと大きなシステム作りにも挑戦してみたいです。</div>
+              <iframe class="tl-frame" data-src="cognitive_vis_t8.html" width="100%" height="650px" frameborder="0"></iframe>
+            </div>
+  <script>
+    function openTab(t,btn){
+      document.querySelectorAll('.panel').forEach(p=>p.style.display='none');
+      document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+      const p = document.getElementById('panel-'+t);
+      p.style.display='block';
+      btn.classList.add('active');
+      p.querySelectorAll('iframe.tl-frame').forEach(fr => {
+        const s = fr.getAttribute('data-src');
+        if (s && !fr.getAttribute('src')) fr.setAttribute('src', s);
+      });
+    }
+  </script>
+</body></html>

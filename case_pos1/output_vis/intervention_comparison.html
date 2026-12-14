@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>全時系列 u_th 認知変容・物語再構築 比較ビューア</title>
+<style>
+  body { font-family: sans-serif; margin: 16px; background: #f4f6f9; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  .tab-btn { padding: 8px 16px; border: none; background: #dce3ec; border-radius: 6px; cursor: pointer; font-weight: bold; }
+  .tab-btn.active { background: #047857; color: #fff; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+  .card { background: #fff; padding: 14px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+  .before { border-top: 5px solid #dc2626; }
+  .after { border-top: 5px solid #059669; }
+  .uth-box { background: #ecfdf5; padding: 12px 16px; border-left: 5px solid #059669; border-radius: 6px; margin-bottom: 14px; }
+</style>
+</head>
+<body>
+  <h3>全時系列 認知変容（u_th）および物語再構築の比較（t=1 〜 t=8）</h3>
+  <div class="tabs"><button class="tab-btn active" onclick="openTab(1, this)">t=1</button><button class="tab-btn " onclick="openTab(2, this)">t=2</button><button class="tab-btn " onclick="openTab(3, this)">t=3</button><button class="tab-btn " onclick="openTab(4, this)">t=4</button><button class="tab-btn " onclick="openTab(5, this)">t=5</button><button class="tab-btn " onclick="openTab(6, this)">t=6</button><button class="tab-btn " onclick="openTab(7, this)">t=7</button><button class="tab-btn " onclick="openTab(8, this)">t=8</button></div>
+  
+            <div id="panel-1" class="panel" style="display:block;">
+              <div class="uth-box">
+                <strong>[t=1] 導出された介入ベクトル u_th と構造全体への波及:</strong>
+                <ul><li><strong>[EF] EF_anticipation → C_1_4</strong>: +0.90 → <span style='color:#047857;font-weight:bold;'>+0.70</span> (【偏り検知】感情フィルター（EF_anticipation）による「自分のアイデアが形になったら」への過剰バイアス緩和)</li><li><strong>[EF] EF_anticipation → C_1_1</strong>: +0.85 → <span style='color:#047857;font-weight:bold;'>+0.66</span> (【偏り検知】感情フィルター（EF_anticipation）による「自分のアイデアが形になったら面白そう！」への過剰バイアス緩和)</li><li><strong>[FCM] C_1_1 → C_1_4</strong>: +0.80 → <span style='color:#047857;font-weight:bold;'>+0.62</span> (【偏り検知】感情フィルター（EF_anticipation）による「自分のアイデアが形になったら」への過剰バイアス緩和)</li><li><strong>[FCM] C_1_4 → C_1_5</strong>: +0.70 → <span style='color:#047857;font-weight:bold;'>+0.59</span> (シード「自分のアイデアが形になったら」の緩和に伴う波及（距離1）)</li></ul>
+                <p><strong>変容の経過・視点の変化:</strong> 感情フィルターの過剰な期待が緩和され、アイデアが形になることへの過度な興奮が落ち着いた結果、現実的な視点でプロジェクトに取り組む姿勢が生まれました。これにより、学習過程そのものを楽しむ余裕が生まれています。</p>
+              </div>
+              <div class="grid">
+                <div class="card before">
+                  <h3>変容前（ドミナント・ストーリー）</h3>
+                  <p>ずっと便利だと思っていた自分専用のスケジュール管理アプリを、自分の手で作ってみたいと思い立ちました。プログラミングは初心者でしたが、『自分のアイデアが形になったら面白そう！』とワクワクして学習を始めました。</p>
+                  <iframe class="comp-frame" src="cognitive_vis_t1.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+                <div class="card after">
+                  <h3>変容後（オルタナティブ・ストーリー）</h3>
+                  <p>自分専用のスケジュール管理アプリを作りたいと思い立った時は、初心者ながらもワクワクしていました。今はその気持ちを少し落ち着かせて、現実的なステップを踏んでいこうと思います。アイデアが形になる過程も楽しみつつ、学びながら進めていくことに価値があると感じています。</p>
+                  <iframe class="comp-frame" src="cognitive_after_t1.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+              </div>
+            </div>
+            
+            <div id="panel-2" class="panel" style="display:none;">
+              <div class="uth-box">
+                <strong>[t=2] 導出された介入ベクトル u_th と構造全体への波及:</strong>
+                <ul></ul>
+                <p><strong>変容の経過・視点の変化:</strong> 認知構造全体の変容により、初めての成功体験が単なる喜びに留まらず、次のステップへの計画と学びの楽しさに繋がる視点へと自然に広がりました。これにより、過去の成功が未来の行動を支える基盤として認識され、柔軟な進行が可能となっています。</p>
+              </div>
+              <div class="grid">
+                <div class="card before">
+                  <h3>変容前（ドミナント・ストーリー）</h3>
+                  <p>最初の週末、チュートリアルを見ながら基本の画面を表示させることができました。自分が書いたコードで画面が動いたのを見て、『自分にもできるんだ！』とすごく嬉しくなりました。</p>
+                  <iframe class="comp-frame" data-src="cognitive_vis_t2.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+                <div class="card after">
+                  <h3>変容後（オルタナティブ・ストーリー）</h3>
+                  <p>最初の週末にチュートリアルを見ながら基本の画面を表示させることができた時、確かに嬉しかったです。自分が書いたコードで画面が動いたのを見て、『自分にもできるんだ！』と感じました。今はその経験を基に、次のステップに進むための計画を立てています。学びながら進めることに価値があると感じ、少しずつ進歩していくことを楽しんでいます。</p>
+                  <iframe class="comp-frame" data-src="cognitive_after_t2.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+              </div>
+            </div>
+            
+            <div id="panel-3" class="panel" style="display:none;">
+              <div class="uth-box">
+                <strong>[t=3] 導出された介入ベクトル u_th と構造全体への波及:</strong>
+                <ul></ul>
+                <p><strong>変容の経過・視点の変化:</strong> 認知構造全体の変容によって、エラーに対する恐れが和らぎ、学びのプロセスとして捉える柔軟性が生まれました。これにより、エラーを新たな知識を得る機会として前向きに捉え直す視点が自然に形成されました。</p>
+              </div>
+              <div class="grid">
+                <div class="card before">
+                  <h3>変容前（ドミナント・ストーリー）</h3>
+                  <p>次に自分のオリジナル機能を追加しようとしたところ、見たこともない赤いエラーメッセージが大量に出て動かなくなりました。一瞬『難しすぎたかな』と焦りましたが、『ここが理解できれば仕組みがもっと深くわかるはず』と捉え直しました。</p>
+                  <iframe class="comp-frame" data-src="cognitive_vis_t3.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+                <div class="card after">
+                  <h3>変容後（オルタナティブ・ストーリー）</h3>
+                  <p>次に自分のオリジナル機能を追加しようとしたところ、見たこともない赤いエラーメッセージが大量に出て動かなくなりました。一瞬焦りましたが、これも学びの一部だと捉えています。エラーを通じて新しい知識を得るチャンスだと思い、次はどんな解決策があるかを調べてみようと思います。</p>
+                  <iframe class="comp-frame" data-src="cognitive_after_t3.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+              </div>
+            </div>
+            
+            <div id="panel-4" class="panel" style="display:none;">
+              <div class="uth-box">
+                <strong>[t=4] 導出された介入ベクトル u_th と構造全体への波及:</strong>
+                <ul><li><strong>[EF] EF_joy → C_4_1</strong>: +0.85 → <span style='color:#047857;font-weight:bold;'>+0.66</span> (【偏り検知】感情フィルター（EF_joy）による「まるでパズルを解いているような」への過剰バイアス緩和)</li><li><strong>[EF] EF_joy → C_4_3</strong>: -0.70 → <span style='color:#047857;font-weight:bold;'>-0.55</span> (【偏り検知】感情フィルター（EF_joy）による「エラーの原因を一つずつ切り分けながら」への過剰バイアス緩和)</li><li><strong>[FCM] C_4_3 → C_4_4</strong>: -0.80 → <span style='color:#047857;font-weight:bold;'>-0.68</span> (シード「エラーの原因を一つずつ切り分けながら」の緩和に伴う波及（距離1）)</li><li><strong>[FCM] C_4_4 → C_4_5</strong>: +0.90 → <span style='color:#047857;font-weight:bold;'>+0.82</span> (シード「エラーの原因を一つずつ切り分けながら」の緩和に伴う波及（距離2）)</li></ul>
+                <p><strong>変容の経過・視点の変化:</strong> 認知構造全体の変容により、感情フィルターの偏りが緩和され、エラーに対する過剰な喜びや焦りが和らぎました。これにより、エラーを学びの機会として捉え、冷静に対処する姿勢が強調され、達成感を感じることができるようになりました。これが新しい視点として語りに反映されています。</p>
+              </div>
+              <div class="grid">
+                <div class="card before">
+                  <h3>変容前（ドミナント・ストーリー）</h3>
+                  <p>まるでパズルを解いているような感覚になって、エラーの原因を一つずつ切り分けながら検索して試しました。2時間ほど試行錯誤した結果、ついにエラーが消えて狙い通りに動いたときはガッツポーズをしました。</p>
+                  <iframe class="comp-frame" data-src="cognitive_vis_t4.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+                <div class="card after">
+                  <h3>変容後（オルタナティブ・ストーリー）</h3>
+                  <p>エラーに直面したとき、最初は少し焦りましたが、これは学びの一部だと捉えることができました。エラーを通じて新しい知識を得るチャンスだと思い、冷静に原因を切り分けて調べていく過程で、少しずつ解決策が見えてきました。時間はかかりましたが、最終的に問題が解決したときは、達成感を感じました。これからもこの経験を活かして、より効率的に問題を解決できるようになりたいと思います。</p>
+                  <iframe class="comp-frame" data-src="cognitive_after_t4.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+              </div>
+            </div>
+            
+            <div id="panel-5" class="panel" style="display:none;">
+              <div class="uth-box">
+                <strong>[t=5] 導出された介入ベクトル u_th と構造全体への波及:</strong>
+                <ul><li><strong>[EF] EF_joy → C_5_1</strong>: +0.85 → <span style='color:#047857;font-weight:bold;'>+0.66</span> (【偏り検知】感情フィルター（EF_joy）による「こういう工夫を取り入れればもっと良くなるんだ！」への過剰バイアス緩和)</li><li><strong>[EF] EF_joy → C_5_4</strong>: +0.70 → <span style='color:#047857;font-weight:bold;'>+0.55</span> (【偏り検知】感情フィルター（EF_joy）による「他の人が公開している」への過剰バイアス緩和)</li><li><strong>[EF] EF_joy → C_5_5</strong>: +0.70 → <span style='color:#047857;font-weight:bold;'>+0.55</span> (【偏り検知】感情フィルター（EF_joy）による「最初は自分の作り方の荒さに気づきましたが」への過剰バイアス緩和)</li><li><strong>[FCM] C_5_1 → C_5_2</strong>: -0.60 → <span style='color:#047857;font-weight:bold;'>-0.51</span> (シード「こういう工夫を取り入れればもっと良くなるんだ！」の緩和に伴う波及（距離1）)</li><li><strong>[FCM] C_5_1 → C_5_3</strong>: -0.60 → <span style='color:#047857;font-weight:bold;'>-0.51</span> (シード「こういう工夫を取り入れればもっと良くなるんだ！」の緩和に伴う波及（距離1）)</li><li><strong>[FCM] C_5_5 → C_5_2</strong>: -0.40 → <span style='color:#047857;font-weight:bold;'>-0.34</span> (シード「こういう工夫を取り入れればもっと良くなるんだ！」の緩和に伴う波及（距離1）)</li></ul>
+                <p><strong>変容の経過・視点の変化:</strong> 感情フィルターの過剰なバイアスが緩和されたことで、他者の作品への過度な喜びや自分の荒さへの過度な反応が抑えられ、よりバランスの取れた視点から自己改善の可能性を捉えられるようになりました。認知構造の変容により、他者のアイデアを参考にしつつ自己のスタイルを磨くという柔軟な選択肢が自然に浮かび上がりました。</p>
+              </div>
+              <div class="grid">
+                <div class="card before">
+                  <h3>変容前（ドミナント・ストーリー）</h3>
+                  <p>もっと使いやすくしたくて、他の人が公開している作品の設計も調べてみました。最初は自分の作り方の荒さに気づきましたが、『こういう工夫を取り入れればもっと良くなるんだ！』と刺激を受けて夢中で改善しました。</p>
+                  <iframe class="comp-frame" data-src="cognitive_vis_t5.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+                <div class="card after">
+                  <h3>変容後（オルタナティブ・ストーリー）</h3>
+                  <p>他の人の作品を調べたことで、自分の作り方の改善点に気づくことができました。最初は自分の荒さに少し戸惑いましたが、他の人の工夫を取り入れることで、より良いものを作れる可能性を感じました。これからは、他人のアイデアを参考にしつつ、自分のスタイルを磨いていきたいと思います。</p>
+                  <iframe class="comp-frame" data-src="cognitive_after_t5.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+              </div>
+            </div>
+            
+            <div id="panel-6" class="panel" style="display:none;">
+              <div class="uth-box">
+                <strong>[t=6] 導出された介入ベクトル u_th と構造全体への波及:</strong>
+                <ul><li><strong>[EF] EF_joy → C_6_1</strong>: +0.80 → <span style='color:#047857;font-weight:bold;'>+0.62</span> (【偏り検知】感情フィルター（EF_joy）による「毎日少しずつ機能を追加していく」への過剰バイアス緩和)</li><li><strong>[EF] EF_joy → C_6_2</strong>: +0.60 → <span style='color:#047857;font-weight:bold;'>+0.47</span> (【偏り検知】感情フィルター（EF_joy）による「振り返ると」への過剰バイアス緩和)</li><li><strong>[FCM] C_6_3 → C_6_2</strong>: -0.50 → <span style='color:#047857;font-weight:bold;'>-0.39</span> (【偏り検知】感情フィルター（EF_joy）による「振り返ると」への過剰バイアス緩和)</li><li><strong>[FCM] C_6_1 → C_6_3</strong>: +0.70 → <span style='color:#047857;font-weight:bold;'>+0.59</span> (シード「毎日少しずつ機能を追加していく」の緩和に伴う波及（距離1）)</li></ul>
+                <p><strong>変容の経過・視点の変化:</strong> 感情フィルターの過剰バイアスが緩和されたことで、過去のつまずきも成長の一部として捉えられるようになり、他者のアイデアを取り入れる柔軟性が増した視点が反映されています。</p>
+              </div>
+              <div class="grid">
+                <div class="card before">
+                  <h3>変容前（ドミナント・ストーリー）</h3>
+                  <p>毎日少しずつ機能を追加していくうちに、最初は白紙だった画面がどんどん自分好みのデザインに育っていきました。振り返ると、最初の頃につまずいていた基礎が当たり前のように使えるようになっていて成長を感じました。</p>
+                  <iframe class="comp-frame" data-src="cognitive_vis_t6.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+                <div class="card after">
+                  <h3>変容後（オルタナティブ・ストーリー）</h3>
+                  <p>毎日少しずつ機能を追加していくことで、画面が自分好みのデザインに育っていくのを楽しんでいます。振り返ると、最初の頃は基礎でつまずいていたこともありましたが、それが今では自然に使えるようになっていることに気づきました。これからも他の人の作品を参考にしつつ、自分のスタイルを磨いていきたいと思います。</p>
+                  <iframe class="comp-frame" data-src="cognitive_after_t6.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+              </div>
+            </div>
+            
+            <div id="panel-7" class="panel" style="display:none;">
+              <div class="uth-box">
+                <strong>[t=7] 導出された介入ベクトル u_th と構造全体への波及:</strong>
+                <ul><li><strong>[FCM] C_7_5 → C_7_1</strong>: -0.80 → <span style='color:#047857;font-weight:bold;'>-0.62</span> (【偏り検知】最大重み結合を中心とした認知構造の再均衡化)</li><li><strong>[EF] EF_joy → C_7_1</strong>: +0.50 → <span style='color:#047857;font-weight:bold;'>+0.41</span> (【偏り検知】最大重み結合を中心とした認知構造の再均衡化)</li><li><strong>[EF] EF_joy → C_7_5</strong>: +0.50 → <span style='color:#047857;font-weight:bold;'>+0.45</span> (シード「すごい、使いやすいね！」の緩和に伴う波及（距離1）)</li></ul>
+                <p><strong>変容の経過・視点の変化:</strong> 認知構造全体の偏りが緩和され、友人の評価に対する過度の依存が軽減されました。その結果、自己評価が安定し、過去の努力と成長を自然に受け入れる視点が生まれました。</p>
+              </div>
+              <div class="grid">
+                <div class="card before">
+                  <h3>変容前（ドミナント・ストーリー）</h3>
+                  <p>ついに自分だけのスケジュール管理アプリが完成しました。実際に毎日の生活で使ってみるとすごく便利で、友人に見せたら『すごい、使いやすいね！』と褒めてもらえて本当に嬉しかったです。</p>
+                  <iframe class="comp-frame" data-src="cognitive_vis_t7.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+                <div class="card after">
+                  <h3>変容後（オルタナティブ・ストーリー）</h3>
+                  <p>自分だけのスケジュール管理アプリを完成させて、友人に見せた時に『すごい、使いやすいね！』と言ってもらえたことは嬉しかったです。でも、振り返ってみると、最初は基礎でつまずいていたこともありました。今では自然に使えるようになっていることに気づき、自分の成長を実感しています。これからも他の人の作品を参考にしながら、自分のスタイルを磨いていきたいと思います。</p>
+                  <iframe class="comp-frame" data-src="cognitive_after_t7.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+              </div>
+            </div>
+            
+            <div id="panel-8" class="panel" style="display:none;">
+              <div class="uth-box">
+                <strong>[t=8] 導出された介入ベクトル u_th と構造全体への波及:</strong>
+                <ul><li><strong>[EF] EF_anticipation → C_8_1</strong>: +0.95 → <span style='color:#047857;font-weight:bold;'>+0.74</span> (【偏り検知】感情フィルター（EF_anticipation）による「今回の経験を通して」への過剰バイアス緩和)</li><li><strong>[EF] EF_anticipation → C_8_5</strong>: +0.94 → <span style='color:#047857;font-weight:bold;'>+0.73</span> (【偏り検知】感情フィルター（EF_anticipation）による「必ず形にできると」への過剰バイアス緩和)</li><li><strong>[EF] EF_anticipation → C_8_4</strong>: +0.93 → <span style='color:#047857;font-weight:bold;'>+0.72</span> (【偏り検知】感情フィルター（EF_anticipation）による「一つずつ試していけば」への過剰バイアス緩和)</li><li><strong>[FCM] C_8_4 → C_8_5</strong>: +0.90 → <span style='color:#047857;font-weight:bold;'>+0.70</span> (【偏り検知】感情フィルター（EF_anticipation）による「必ず形にできると」への過剰バイアス緩和)</li><li><strong>[FCM] C_8_3 → C_8_4</strong>: +0.85 → <span style='color:#047857;font-weight:bold;'>+0.66</span> (【偏り検知】感情フィルター（EF_anticipation）による「一つずつ試していけば」への過剰バイアス緩和)</li><li><strong>[FCM] C_8_1 → C_8_2</strong>: +0.90 → <span style='color:#047857;font-weight:bold;'>+0.76</span> (シード「今回の経験を通して」の緩和に伴う波及（距離1）)</li><li><strong>[EF] EF_anticipation → C_8_3</strong>: +0.92 → <span style='color:#047857;font-weight:bold;'>+0.81</span> (シード「一つずつ試していけば」の緩和に伴う波及（距離1）)</li><li><strong>[EF] EF_anticipation → C_8_2</strong>: +0.90 → <span style='color:#047857;font-weight:bold;'>+0.79</span> (シード「今回の経験を通して」の緩和に伴う波及（距離1）)</li><li><strong>[FCM] C_8_2 → C_8_3</strong>: +0.80 → <span style='color:#047857;font-weight:bold;'>+0.70</span> (シード「一つずつ試していけば」の緩和に伴う波及（距離1）)</li></ul>
+                <p><strong>変容の経過・視点の変化:</strong> 感情フィルター（EF_anticipation）による過剰な期待や確信が緩和され、柔軟な視点が生まれました。これにより、失敗やエラーを受け入れつつ、次の挑戦に向けて前向きに取り組む姿勢が強調されました。認知構造全体のバランスが取れ、過度なプレッシャーや期待から解放された語りになっています。</p>
+              </div>
+              <div class="grid">
+                <div class="card before">
+                  <h3>変容前（ドミナント・ストーリー）</h3>
+                  <p>今回の経験を通して、最初はわからないことだらけでも、一つずつ試していけば必ず形にできると確信しました。失敗やエラーも成長のヒントだと思えるようになったので、次はもっと大きなシステム作りにも挑戦してみたいです。</p>
+                  <iframe class="comp-frame" data-src="cognitive_vis_t8.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+                <div class="card after">
+                  <h3>変容後（オルタナティブ・ストーリー）</h3>
+                  <p>今回の経験を通して、最初はわからないことが多かったですが、少しずつ試していくことで形にすることができました。失敗やエラーも成長の一部と捉えられるようになり、次はもっと大きなシステム作りに挑戦してみたいです。これからも柔軟に学び続けていこうと思います。</p>
+                  <iframe class="comp-frame" data-src="cognitive_after_t8.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+              </div>
+            </div>
+            
+  <script>
+    function openTab(t, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.style.display = 'none');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      const targetPanel = document.getElementById('panel-' + t);
+      targetPanel.style.display = 'block';
+      btn.classList.add('active');
+
+      // 非表示状態だったiframeを表示タイミングで遅延ロード（vis.jsのキャンバスサイズ0によるエッジ消失を防止）
+      targetPanel.querySelectorAll('iframe.comp-frame').forEach(fr => {
+        const pendingSrc = fr.getAttribute('data-src');
+        if (pendingSrc && !fr.getAttribute('src')) {
+          fr.setAttribute('src', pendingSrc);
+        } else if (fr.contentWindow) {
+          fr.contentWindow.dispatchEvent(new Event('resize'));
+        }
+      });
+    }
+  </script>
+</body>
+</html>

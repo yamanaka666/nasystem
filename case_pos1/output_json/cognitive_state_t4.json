@@ -1,0 +1,197 @@
+{
+  "time_step": 4,
+  "narrative": "まるでパズルを解いているような感覚になって、エラーの原因を一つずつ切り分けながら検索して試しました。2時間ほど試行錯誤した結果、ついにエラーが消えて狙い通りに動いたときはガッツポーズをしました。",
+  "environment": "まるでパズルを解いているような感覚になって、エラーの原因を一つずつ切り分けながら検索して試しました。",
+  "action": "2時間ほど試行錯誤した結果、ついにエラーが消えて狙い通りに動いたときはガッツポーズをしました。",
+  "impact": {
+    "まるでパズルを解いているような": 0.0,
+    "まるでパズルを解いているような感覚になって": 0.0,
+    "エラーの原因を一つずつ切り分けながら": -1.0,
+    "ついにエラーが消えて": -1.0,
+    "ついにエラーが消えて狙い通りに動いた": 0.0,
+    "使いやすく": 1.0,
+    "もっと使いやすくしたくて": 1.0
+  },
+  "is_final_step": false,
+  "nodes": {
+    "C_4_1": {
+      "id": "C_4_1",
+      "label": "まるでパズルを解いているような",
+      "wrime_emotions": {
+        "joy": 0.985,
+        "sadness": 0.003,
+        "anticipation": 0.004,
+        "surprise": 0.005,
+        "anger": 0.002,
+        "fear": 0.003,
+        "disgust": 0.003,
+        "trust": 0.003
+      },
+      "activation": 1.0
+    },
+    "C_4_2": {
+      "id": "C_4_2",
+      "label": "まるでパズルを解いているような感覚になって",
+      "wrime_emotions": {
+        "joy": 0.985,
+        "sadness": 0.003,
+        "anticipation": 0.004,
+        "surprise": 0.005,
+        "anger": 0.002,
+        "fear": 0.003,
+        "disgust": 0.003,
+        "trust": 0.003
+      },
+      "activation": 1.0
+    },
+    "C_4_3": {
+      "id": "C_4_3",
+      "label": "エラーの原因を一つずつ切り分けながら",
+      "wrime_emotions": {
+        "joy": 0.985,
+        "sadness": 0.003,
+        "anticipation": 0.004,
+        "surprise": 0.004,
+        "anger": 0.002,
+        "fear": 0.003,
+        "disgust": 0.003,
+        "trust": 0.003
+      },
+      "activation": 1.0
+    },
+    "C_4_4": {
+      "id": "C_4_4",
+      "label": "ついにエラーが消えて",
+      "wrime_emotions": {
+        "joy": 0.985,
+        "sadness": 0.003,
+        "anticipation": 0.004,
+        "surprise": 0.005,
+        "anger": 0.002,
+        "fear": 0.003,
+        "disgust": 0.003,
+        "trust": 0.003
+      },
+      "activation": 1.0
+    },
+    "C_4_5": {
+      "id": "C_4_5",
+      "label": "ついにエラーが消えて狙い通りに動いた",
+      "wrime_emotions": {
+        "joy": 0.985,
+        "sadness": 0.003,
+        "anticipation": 0.005,
+        "surprise": 0.005,
+        "anger": 0.002,
+        "fear": 0.003,
+        "disgust": 0.003,
+        "trust": 0.003
+      },
+      "activation": 1.0
+    }
+  },
+  "edges": [
+    {
+      "source_id": "C_4_3",
+      "target_id": "C_4_4",
+      "weight": -0.8,
+      "layer": "FCM",
+      "reasoning": "エラーの原因を切り分けるプロセスが進むことで、エラーが消えるという結果に至る因果関係が弱まった。"
+    },
+    {
+      "source_id": "C_4_4",
+      "target_id": "C_4_5",
+      "weight": 0.9,
+      "layer": "FCM",
+      "reasoning": "エラーが消えることが狙い通りに動くことに強く結びついている。"
+    },
+    {
+      "source_id": "EF_joy",
+      "target_id": "C_4_1",
+      "weight": 0.85,
+      "layer": "EF",
+      "reasoning": "パズルを解くような感覚が喜びによって強化され、問題解決のプロセスを前向きに捉えた。"
+    },
+    {
+      "source_id": "EF_joy",
+      "target_id": "C_4_3",
+      "weight": -0.7,
+      "layer": "EF",
+      "reasoning": "喜びがエラーの原因を切り分けるプロセスの重要性を相対的に低下させた。"
+    }
+  ],
+  "intervention": {
+    "target_time_step": 4,
+    "detected_loops": [],
+    "edge_perturbations": [
+      {
+        "source_id": "EF_joy",
+        "target_id": "C_4_1",
+        "layer": "EF",
+        "old_weight": 0.85,
+        "new_weight": 0.663,
+        "delta_weight": -0.187,
+        "reason": "【偏り検知】感情フィルター（EF_joy）による「まるでパズルを解いているような」への過剰バイアス緩和",
+        "is_seed": true,
+        "hop_distance": 0
+      },
+      {
+        "source_id": "EF_joy",
+        "target_id": "C_4_3",
+        "layer": "EF",
+        "old_weight": -0.7,
+        "new_weight": -0.546,
+        "delta_weight": 0.154,
+        "reason": "【偏り検知】感情フィルター（EF_joy）による「エラーの原因を一つずつ切り分けながら」への過剰バイアス緩和",
+        "is_seed": true,
+        "hop_distance": 0
+      },
+      {
+        "source_id": "C_4_3",
+        "target_id": "C_4_4",
+        "layer": "FCM",
+        "old_weight": -0.8,
+        "new_weight": -0.677,
+        "delta_weight": 0.123,
+        "reason": "シード「エラーの原因を一つずつ切り分けながら」の緩和に伴う波及（距離1）",
+        "is_seed": false,
+        "hop_distance": 1
+      },
+      {
+        "source_id": "C_4_4",
+        "target_id": "C_4_5",
+        "layer": "FCM",
+        "old_weight": 0.9,
+        "new_weight": 0.824,
+        "delta_weight": -0.076,
+        "reason": "シード「エラーの原因を一つずつ切り分けながら」の緩和に伴う波及（距離2）",
+        "is_seed": false,
+        "hop_distance": 2
+      }
+    ],
+    "node_activation_before": {
+      "C_4_1": 0.5789,
+      "C_4_2": 0.0503,
+      "C_4_3": 0.0503,
+      "C_4_4": 0.0503,
+      "C_4_5": 0.184
+    },
+    "node_activation_after": {
+      "C_4_1": 0.4815,
+      "C_4_2": 0.0503,
+      "C_4_3": 0.0503,
+      "C_4_4": 0.0503,
+      "C_4_5": 0.1734
+    },
+    "activation_diff": {
+      "C_4_1": -0.0974,
+      "C_4_2": 0.0,
+      "C_4_3": 0.0,
+      "C_4_4": 0.0,
+      "C_4_5": -0.0106
+    },
+    "reconstructed_narrative": "エラーに直面したとき、最初は少し焦りましたが、これは学びの一部だと捉えることができました。エラーを通じて新しい知識を得るチャンスだと思い、冷静に原因を切り分けて調べていく過程で、少しずつ解決策が見えてきました。時間はかかりましたが、最終的に問題が解決したときは、達成感を感じました。これからもこの経験を活かして、より効率的に問題を解決できるようになりたいと思います。",
+    "intervention_summary": "認知構造全体の変容により、感情フィルターの偏りが緩和され、エラーに対する過剰な喜びや焦りが和らぎました。これにより、エラーを学びの機会として捉え、冷静に対処する姿勢が強調され、達成感を感じることができるようになりました。これが新しい視点として語りに反映されています。",
+    "bias_severity_score": 0.0
+  }
+}

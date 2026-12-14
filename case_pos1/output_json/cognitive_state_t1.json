@@ -1,0 +1,197 @@
+{
+  "time_step": 1,
+  "narrative": "ずっと便利だと思っていた自分専用のスケジュール管理アプリを、自分の手で作ってみたいと思い立ちました。プログラミングは初心者でしたが、『自分のアイデアが形になったら面白そう！』とワクワクして学習を始めました。",
+  "environment": "ずっと便利だと思っていた自分専用のスケジュール管理アプリを、自分の手で作ってみたいと思い立ちました。",
+  "action": "プログラミングは初心者でしたが、『自分のアイデアが形になったら面白そう！』とワクワクして学習を始めました。",
+  "impact": {
+    "自分のアイデアが形になったら面白そう！": 0.0,
+    "ずっと便利だと": 0.0,
+    "ずっと便利だと思っていた": 0.0,
+    "自分のアイデアが形になったら": 0.0,
+    "自分のアイデアが形になったら面白そうと": 0.0,
+    "最初の週末チュートリアルを見ながら": 1.0,
+    "自分が書いたコードで画面が動いたのを": 1.0
+  },
+  "is_final_step": false,
+  "nodes": {
+    "C_1_1": {
+      "id": "C_1_1",
+      "label": "自分のアイデアが形になったら面白そう！",
+      "wrime_emotions": {
+        "joy": 0.039,
+        "sadness": 0.004,
+        "anticipation": 0.962,
+        "surprise": 0.003,
+        "anger": 0.002,
+        "fear": 0.003,
+        "disgust": 0.002,
+        "trust": 0.002
+      },
+      "activation": 1.0
+    },
+    "C_1_2": {
+      "id": "C_1_2",
+      "label": "ずっと便利だと",
+      "wrime_emotions": {
+        "joy": 0.045,
+        "sadness": 0.004,
+        "anticipation": 0.957,
+        "surprise": 0.003,
+        "anger": 0.002,
+        "fear": 0.003,
+        "disgust": 0.002,
+        "trust": 0.002
+      },
+      "activation": 1.0
+    },
+    "C_1_3": {
+      "id": "C_1_3",
+      "label": "ずっと便利だと思っていた",
+      "wrime_emotions": {
+        "joy": 0.046,
+        "sadness": 0.004,
+        "anticipation": 0.956,
+        "surprise": 0.003,
+        "anger": 0.002,
+        "fear": 0.003,
+        "disgust": 0.001,
+        "trust": 0.002
+      },
+      "activation": 1.0
+    },
+    "C_1_4": {
+      "id": "C_1_4",
+      "label": "自分のアイデアが形になったら",
+      "wrime_emotions": {
+        "joy": 0.03,
+        "sadness": 0.006,
+        "anticipation": 0.967,
+        "surprise": 0.003,
+        "anger": 0.002,
+        "fear": 0.003,
+        "disgust": 0.002,
+        "trust": 0.002
+      },
+      "activation": 1.0
+    },
+    "C_1_5": {
+      "id": "C_1_5",
+      "label": "自分のアイデアが形になったら面白そうと",
+      "wrime_emotions": {
+        "joy": 0.041,
+        "sadness": 0.004,
+        "anticipation": 0.961,
+        "surprise": 0.003,
+        "anger": 0.002,
+        "fear": 0.003,
+        "disgust": 0.002,
+        "trust": 0.002
+      },
+      "activation": 1.0
+    }
+  },
+  "edges": [
+    {
+      "source_id": "C_1_1",
+      "target_id": "C_1_4",
+      "weight": 0.8,
+      "layer": "FCM",
+      "reasoning": "『自分のアイデアが形になったら面白そう！』という認知が『自分のアイデアが形になったら』という具体的な行動への期待を強化している。"
+    },
+    {
+      "source_id": "C_1_4",
+      "target_id": "C_1_5",
+      "weight": 0.7,
+      "layer": "FCM",
+      "reasoning": "『自分のアイデアが形になったら』という期待が『面白そうと』感じる認知を強化している。"
+    },
+    {
+      "source_id": "EF_anticipation",
+      "target_id": "C_1_1",
+      "weight": 0.85,
+      "layer": "EF",
+      "reasoning": "『自分のアイデアが形になったら面白そう！』という認知が強い期待感（anticipation）によってさらに強化されている。"
+    },
+    {
+      "source_id": "EF_anticipation",
+      "target_id": "C_1_4",
+      "weight": 0.9,
+      "layer": "EF",
+      "reasoning": "『自分のアイデアが形になったら』という認知が期待感（anticipation）によって強く影響を受けている。"
+    }
+  ],
+  "intervention": {
+    "target_time_step": 1,
+    "detected_loops": [],
+    "edge_perturbations": [
+      {
+        "source_id": "EF_anticipation",
+        "target_id": "C_1_4",
+        "layer": "EF",
+        "old_weight": 0.9,
+        "new_weight": 0.702,
+        "delta_weight": -0.198,
+        "reason": "【偏り検知】感情フィルター（EF_anticipation）による「自分のアイデアが形になったら」への過剰バイアス緩和",
+        "is_seed": true,
+        "hop_distance": 0
+      },
+      {
+        "source_id": "EF_anticipation",
+        "target_id": "C_1_1",
+        "layer": "EF",
+        "old_weight": 0.85,
+        "new_weight": 0.663,
+        "delta_weight": -0.187,
+        "reason": "【偏り検知】感情フィルター（EF_anticipation）による「自分のアイデアが形になったら面白そう！」への過剰バイアス緩和",
+        "is_seed": true,
+        "hop_distance": 0
+      },
+      {
+        "source_id": "C_1_1",
+        "target_id": "C_1_4",
+        "layer": "FCM",
+        "old_weight": 0.8,
+        "new_weight": 0.624,
+        "delta_weight": -0.176,
+        "reason": "【偏り検知】感情フィルター（EF_anticipation）による「自分のアイデアが形になったら」への過剰バイアス緩和",
+        "is_seed": false,
+        "hop_distance": 1
+      },
+      {
+        "source_id": "C_1_4",
+        "target_id": "C_1_5",
+        "layer": "FCM",
+        "old_weight": 0.7,
+        "new_weight": 0.592,
+        "delta_weight": -0.108,
+        "reason": "シード「自分のアイデアが形になったら」の緩和に伴う波及（距離1）",
+        "is_seed": false,
+        "hop_distance": 1
+      }
+    ],
+    "node_activation_before": {
+      "C_1_1": 0.5714,
+      "C_1_2": 0.0503,
+      "C_1_3": 0.0503,
+      "C_1_4": 0.7884,
+      "C_1_5": 0.4453
+    },
+    "node_activation_after": {
+      "C_1_1": 0.4747,
+      "C_1_2": 0.0503,
+      "C_1_3": 0.0503,
+      "C_1_4": 0.6661,
+      "C_1_5": 0.3552
+    },
+    "activation_diff": {
+      "C_1_1": -0.0967,
+      "C_1_2": 0.0,
+      "C_1_3": 0.0,
+      "C_1_4": -0.1223,
+      "C_1_5": -0.0901
+    },
+    "reconstructed_narrative": "自分専用のスケジュール管理アプリを作りたいと思い立った時は、初心者ながらもワクワクしていました。今はその気持ちを少し落ち着かせて、現実的なステップを踏んでいこうと思います。アイデアが形になる過程も楽しみつつ、学びながら進めていくことに価値があると感じています。",
+    "intervention_summary": "感情フィルターの過剰な期待が緩和され、アイデアが形になることへの過度な興奮が落ち着いた結果、現実的な視点でプロジェクトに取り組む姿勢が生まれました。これにより、学習過程そのものを楽しむ余裕が生まれています。",
+    "bias_severity_score": 0.0
+  }
+}

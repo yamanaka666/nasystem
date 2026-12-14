@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ナラティブ・セラピー 対話＆認知構造再構築システム</title>
+<script src="dialogue_script.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: "Hiragino Sans", "Meiryo", sans-serif;
+    background: #e5ebf3; color: #1e293b; height: 100vh; display: flex; flex-direction: column; overflow: hidden;
+  }
+  header {
+    background: #0f172a; color: #fff; padding: 10px 20px;
+    display: flex; justify-content: space-between; align-items: center; z-index: 20; flex-shrink: 0;
+  }
+  header h1 { font-size: 15px; margin: 0; }
+  .header-right { display: flex; align-items: center; gap: 10px; }
+  .stage-badge {
+    background: #1e40af; color: #dbeafe; padding: 4px 12px; border-radius: 999px; font-size: 11.5px; font-weight: bold;
+  }
+  .stage-badge.stage-2 { background: #065f46; color: #d1fae5; }
+  .phase-badge {
+    background: #334155; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: bold;
+  }
+  .toggle-drawer-btn {
+    background: #38bdf8; color: #0f172a; border: none; padding: 6px 14px;
+    border-radius: 6px; font-weight: bold; font-size: 12px; cursor: pointer;
+  }
+  .toggle-drawer-btn:hover { background: #7dd3fc; }
+  .hidden { display: none !important; }
+
+  .workspace {
+    flex: 1; display: flex; width: 100%; height: 100%; overflow: hidden; position: relative;
+  }
+  .chat-pane {
+    flex: 1 1 auto; min-width: 280px; display: flex; flex-direction: column;
+    background: #dce6f2; height: 100%; overflow: hidden;
+  }
+  .chat-messages {
+    flex: 1; padding: 20px 6%; overflow-y: auto; display: flex; flex-direction: column; gap: 14px;
+  }
+
+  .phase-divider {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    margin: 16px 0 8px; width: 100%;
+  }
+  .phase-divider::before, .phase-divider::after {
+    content: ""; flex: 1; height: 2px; border-radius: 2px;
+  }
+  .phase-divider span {
+    padding: 5px 14px; border-radius: 999px; font-size: 11.5px; font-weight: bold;
+    letter-spacing: 0.02em; box-shadow: 0 2px 5px rgba(0,0,0,0.08); text-align: center;
+  }
+  .phase-divider.phase-1::before, .phase-divider.phase-1::after { background: #64748b; }
+  .phase-divider.phase-1 span { background: #334155; color: #f8fafc; }
+
+  .phase-divider.phase-2::before, .phase-divider.phase-2::after { background: #d97706; }
+  .phase-divider.phase-2 span { background: #fef3c7; color: #92400e; border: 1.5px solid #f59e0b; }
+
+  .phase-divider.phase-3::before, .phase-divider.phase-3::after { background: #059669; }
+  .phase-divider.phase-3 span { background: #d1fae5; color: #065f46; border: 1.5px solid #10b981; }
+
+  .msg-row { display: flex; flex-direction: column; max-width: 82%; }
+  .msg-row.agent { align-self: flex-start; align-items: flex-start; }
+  .msg-row.patient { align-self: flex-end; align-items: flex-end; }
+  .sender-name { font-size: 11px; color: #475569; margin-bottom: 4px; font-weight: bold; }
+  .bubble {
+    padding: 11px 15px; border-radius: 14px; line-height: 1.6; font-size: 14px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08); word-break: break-word;
+  }
+  .agent .bubble { background: #ffffff; color: #1e293b; border-top-left-radius: 3px; }
+  .patient .bubble { background: #2563eb; color: #ffffff; border-top-right-radius: 3px; }
+  .patient.alt-story .bubble { background: #059669; }
+
+  .inspect-chip {
+    margin-top: 5px; background: rgba(255,255,255,0.9); border: 1px solid #cbd5e1;
+    color: #0f172a; font-size: 11px; padding: 3px 10px; border-radius: 999px; cursor: pointer;
+  }
+  .inspect-chip:hover { background: #fff; border-color: #2563eb; color: #2563eb; }
+  .inspect-chip.uth-chip { border-color: #f59e0b; color: #92400e; background: #fffbeb; }
+
+  /* アンケート案内カード */
+  .survey-card {
+    margin: 18px auto 8px; max-width: 620px; width: 100%;
+    background: #ffffff; border: 2px solid #2563eb; border-radius: 12px;
+    padding: 16px 20px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
+    text-align: center;
+  }
+  .survey-card.final { border-color: #059669; background: #f0fdf4; }
+  .survey-card h3 { margin: 0 0 8px; font-size: 15px; color: #0f172a; }
+  .survey-card p { margin: 0 0 14px; font-size: 13px; color: #475569; line-height: 1.6; }
+  .survey-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  .survey-link-btn {
+    display: inline-block; background: #2563eb; color: #fff; text-decoration: none;
+    padding: 9px 18px; border-radius: 8px; font-weight: bold; font-size: 13px;
+  }
+  .survey-link-btn:hover { background: #1d4ed8; }
+  .survey-link-btn.final { background: #059669; }
+  .survey-link-btn.final:hover { background: #047857; }
+  .unlock-stage2-btn {
+    background: #f59e0b; color: #fff; border: none; padding: 9px 18px;
+    border-radius: 8px; font-weight: bold; font-size: 13px; cursor: pointer;
+  }
+  .unlock-stage2-btn:hover { background: #d97706; }
+
+  .chat-controls {
+    background: #fff; padding: 10px 18px; border-top: 1px solid #cbd5e1;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+  .btn-group { display: flex; gap: 8px; }
+  button.ctrl {
+    padding: 8px 14px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 13px;
+  }
+  .btn-primary { background: #2563eb; color: #fff; }
+  .btn-primary:hover { background: #1d4ed8; }
+  .btn-secondary { background: #e2e8f0; color: #1e293b; }
+  .btn-auto { background: #0d9488; color: #fff; }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .resizer {
+    width: 8px; background: #cbd5e1; cursor: col-resize; display: none;
+    align-items: center; justify-content: center; flex-shrink: 0; user-select: none;
+    transition: background 0.15s;
+  }
+  .resizer:hover, .resizer.dragging { background: #38bdf8; }
+  .resizer::after {
+    content: "⋮"; color: #475569; font-weight: bold; font-size: 14px;
+  }
+  .resizer.visible { display: flex; }
+
+  .vis-drawer {
+    width: 0; min-width: 0; background: #fff; display: none; flex-direction: column;
+    height: 100%; overflow: hidden; flex-shrink: 0;
+  }
+  .vis-drawer.open {
+    display: flex; width: 52%; min-width: 340px; max-width: 80%;
+  }
+
+  .vis-tabs {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #f1f5f9; border-bottom: 1px solid #cbd5e1; padding: 8px 10px 0; flex-shrink: 0;
+  }
+  .vis-tab-group { display: flex; gap: 4px; flex-wrap: wrap; }
+  .vis-tab {
+    padding: 7px 10px; border: 1px solid transparent; border-bottom: none;
+    border-radius: 6px 6px 0 0; background: #e2e8f0; color: #475569; cursor: pointer; font-size: 11px; font-weight: bold;
+  }
+  .vis-tab.active { background: #fff; color: #0f172a; border-color: #cbd5e1; }
+  .vis-tab.uth-tab.active { border-top: 3px solid #f59e0b; color: #92400e; }
+  .vis-tab.locked { opacity: 0.5; cursor: not-allowed; background: #cbd5e1; color: #64748b; }
+  .close-drawer-btn {
+    background: transparent; border: none; font-size: 18px; color: #475569; cursor: pointer; padding: 2px 8px;
+  }
+
+  .vis-toolbar {
+    padding: 8px 14px; background: #f8fafc; border-bottom: 1px solid #e2e8f0;
+    display: flex; justify-content: space-between; align-items: center; font-size: 12px; flex-shrink: 0;
+  }
+  .vis-meta {
+    padding: 8px 14px; background: #eff6ff; color: #1e3a8a; font-size: 12px; border-bottom: 1px solid #dbeafe; flex-shrink: 0;
+  }
+  .vis-frame-wrap { flex: 1; position: relative; overflow: hidden; }
+  iframe { width: 100%; height: 100%; border: none; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>ナラティブ認知構造（FCM + EF）対話・再構築システム</h1>
+    <div class="header-right">
+      <span id="stageBadge" class="stage-badge">実験段階 1：対話の閲覧</span>
+      <span id="phaseBadge" class="phase-badge">フェーズ1</span>
+      <button class="toggle-drawer-btn hidden" id="drawerToggleBtn" onclick="toggleDrawer()">🔍 認知構造を表示</button>
+    </div>
+  </header>
+
+  <div class="workspace" id="workspace">
+    <div class="chat-pane" id="chatPane">
+      <div id="chatMessages" class="chat-messages"></div>
+      <div class="chat-controls">
+        <span id="progressText" style="font-size:12px; color:#475569;">0 / 0 ターン</span>
+        <div class="btn-group">
+          <button class="ctrl btn-secondary" onclick="resetChat()">最初から</button>
+          <button class="ctrl btn-auto" id="autoBtn" onclick="toggleAutoPlay()">自動再生</button>
+          <button class="ctrl btn-primary" id="nextBtn" onclick="nextTurn()">次の発話へ ▶</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="resizer" id="dragResizer" title="左右にドラッグして画面比率を変更"></div>
+
+    <aside id="visDrawer" class="vis-drawer">
+      <div class="vis-tabs">
+        <div class="vis-tab-group">
+          <button class="vis-tab active" id="tab-before" onclick="switchVisTab('before')">1. 推測構造 (変容前)</button>
+          <button class="vis-tab uth-tab locked" id="tab-uth_process" onclick="switchVisTab('uth_process')">🔒 2. u_th 作用・介入</button>
+          <button class="vis-tab locked" id="tab-after" onclick="switchVisTab('after')">🔒 3. 再構築構造 (変容後)</button>
+          <button class="vis-tab locked" id="tab-uth" onclick="switchVisTab('uth')">🔒 4. 全体比較</button>
+        </div>
+        <button class="close-drawer-btn" onclick="closeDrawer()" title="閉じる">✕</button>
+      </div>
+      <div class="vis-toolbar">
+        <div>
+          <strong id="graphTitle">認知構造ネットワーク</strong>
+          <select id="stepSelector" onchange="onSelectTimeStep()" style="margin-left:8px; padding:2px 6px;"></select>
+        </div>
+        <a id="openNewTabLink" href="#" target="_blank" style="color:#2563eb; font-weight:bold; text-decoration:none;">別タブで開く ↗</a>
+      </div>
+      <div id="visMeta" class="vis-meta">発話横のボタンまたは右上から認知構造・u_thの作用を確認できます。</div>
+      <div class="vis-frame-wrap">
+        <iframe id="graphFrame" src="cognitive_vis_t1.html"></iframe>
+      </div>
+    </aside>
+  </div>
+
+<script>
+  const data = window.DIALOGUE_DATA || {
+    chat_steps: [],
+    time_steps: [1],
+    mid_survey_url: "",
+    final_survey_url: ""
+  };
+  let currentIndex = -1;
+  let lastPhase = 0;
+  let phase2Unlocked = false;
+  let phase3Unlocked = false;
+  let structureUnlocked = false; // Stage 2（中間アンケート完了後）で true
+  let currentVisMode = "before";
+  let currentTimeStep = data.time_steps[0] || 1;
+  let autoTimer = null;
+
+  function init() {
+    const sel = document.getElementById("stepSelector");
+    data.time_steps.forEach(t => {
+      const opt = document.createElement("option");
+      opt.value = t;
+      opt.textContent = `時刻 t=${t}`;
+      sel.appendChild(opt);
+    });
+    setupResizer();
+    updateProgress();
+    if (data.chat_steps.length > 0) {
+      nextTurn();
+    }
+  }
+
+  function setupResizer() {
+    const resizer = document.getElementById("dragResizer");
+    const drawer = document.getElementById("visDrawer");
+    const workspace = document.getElementById("workspace");
+    const frame = document.getElementById("graphFrame");
+    let isResizing = false;
+
+    resizer.addEventListener("mousedown", () => {
+      isResizing = true;
+      resizer.classList.add("dragging");
+      frame.style.pointerEvents = "none";
+      document.body.style.cursor = "col-resize";
+    });
+
+    window.addEventListener("mousemove", (e) => {
+      if (!isResizing) return;
+      const rect = workspace.getBoundingClientRect();
+      const rightWidth = rect.right - e.clientX;
+      const minW = 320;
+      const maxW = rect.width - 280;
+      if (rightWidth >= minW && rightWidth <= maxW) {
+        drawer.style.width = `${rightWidth}px`;
+      }
+    });
+
+    window.addEventListener("mouseup", () => {
+      if (!isResizing) return;
+      isResizing = false;
+      resizer.classList.remove("dragging");
+      frame.style.pointerEvents = "auto";
+      document.body.style.cursor = "default";
+      if (frame.contentWindow) {
+        frame.contentWindow.dispatchEvent(new Event("resize"));
+      }
+    });
+  }
+
+  function unlockPhase2Tabs() {
+    if (phase2Unlocked) return;
+    phase2Unlocked = true;
+    const tabProc = document.getElementById("tab-uth_process");
+    tabProc.classList.remove("locked");
+    tabProc.textContent = "2. u_th 作用・介入";
+  }
+
+  function unlockPhase3Tabs() {
+    if (phase3Unlocked) return;
+    phase3Unlocked = true;
+    const tabAfter = document.getElementById("tab-after");
+    const tabUth = document.getElementById("tab-uth");
+    tabAfter.classList.remove("locked");
+    tabUth.classList.remove("locked");
+    tabAfter.textContent = "3. 再構築構造 (変容後)";
+    tabUth.textContent = "4. 全体比較";
+  }
+
+  function lockAllProgressiveTabs() {
+    phase2Unlocked = false;
+    phase3Unlocked = false;
+    const tabProc = document.getElementById("tab-uth_process");
+    const tabAfter = document.getElementById("tab-after");
+    const tabUth = document.getElementById("tab-uth");
+    tabProc.classList.add("locked");
+    tabAfter.classList.add("locked");
+    tabUth.classList.add("locked");
+    tabProc.textContent = "🔒 2. u_th 作用・介入";
+    tabAfter.textContent = "🔒 3. 再構築構造 (変容後)";
+    tabUth.textContent = "🔒 4. 全体比較";
+  }
+
+  /* 中間アンケート完了後に認知構造ビューアと各発話の参照ボタンを一斉解放（Stage 2へ移行） */
+  function completeMidSurveyAndUnlockStructure() {
+    if (structureUnlocked) return;
+    structureUnlocked = true;
+
+    const stageBadge = document.getElementById("stageBadge");
+    stageBadge.textContent = "実験段階 2：対話＋認知構造の閲覧";
+    stageBadge.classList.add("stage-2");
+
+    // ヘッダーの「認知構造を表示」ボタンを表示
+    document.getElementById("drawerToggleBtn").classList.remove("hidden");
+
+    // すでに表示済みの発話にある認知構造ボタンをすべて表示
+    document.querySelectorAll(".inspect-chip").forEach(chip => {
+      chip.classList.remove("hidden");
+    });
+
+    // 中間アンケートカードを完了表示に更新し、その上に最終アンケートカードを配置
+    const midBtn = document.getElementById("unlockStage2Btn");
+    if (midBtn) {
+      midBtn.disabled = true;
+      midBtn.textContent = "✅ 認知構造の可視化を解放済み";
+    }
+
+    appendFinalSurveyCard();
+    openDrawer();
+
+    // 最初の時刻（t=1）の「推測された認知構造（変容前）」にリセットして開く
+    const firstStep = data.time_steps[0] || 1;
+    const firstChat = data.chat_steps.find(s => s.time_step === firstStep && s.phase === 1);
+    inspectGraph(firstStep, "before", firstChat ? firstChat.meta_info : "");
+
+    // 解放状態を維持したまま、チャット画面の最上部（t=1）へ移動
+    const container = document.getElementById("chatMessages");
+    container.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function appendMidSurveyCard() {
+    if (document.getElementById("midSurveyCard")) return;
+    const container = document.getElementById("chatMessages");
+    const card = document.createElement("div");
+    card.id = "midSurveyCard";
+    card.className = "survey-card";
+    card.innerHTML = `
+      <h3>📋 ステップ1完了：中間アンケートのお願い</h3>
+      <p>
+        ここまで対話をご覧いただきありがとうございます。<br>
+        まず「中間アンケート」へご回答ください。回答が終わりましたら、右のボタンを押して認知構造の可視化画面へお進みください。
+      </p>
+      <div class="survey-actions">
+        <a class="survey-link-btn" href="${data.mid_survey_url}" target="_blank" rel="noopener noreferrer">
+          📝 中間アンケートを開く ↗
+        </a>
+        <button id="unlockStage2Btn" class="unlock-stage2-btn" onclick="completeMidSurveyAndUnlockStructure()">
+          ✅ 回答完了（認知構造を見る）
+        </button>
+      </div>
+    `;
+    container.appendChild(card);
+    container.scrollTop = container.scrollHeight;
+  }
+
+  function appendFinalSurveyCard() {
+    if (document.getElementById("finalSurveyCard")) return;
+    const container = document.getElementById("chatMessages");
+    const card = document.createElement("div");
+    card.id = "finalSurveyCard";
+    card.className = "survey-card final";
+    card.innerHTML = `
+      <h3>📋 ステップ2完了：確認アンケートのお願い</h3>
+      <p>
+        画面右側のパネル（または各発話下のボタン）から、変容前後の認知構造や <strong>u_th</strong> の作用プロセスを確認したうえで、最後に「確認アンケート」へご回答ください。
+      </p>
+      <div class="survey-actions">
+        <a class="survey-link-btn final" href="${data.final_survey_url}" target="_blank" rel="noopener noreferrer">
+          📝 確認アンケートを開く ↗
+        </a>
+      </div>
+    `;
+
+    // ステップ1のアンケートカード（midSurveyCard）の上に挿入する
+    const midCard = document.getElementById("midSurveyCard");
+    if (midCard) {
+      container.insertBefore(card, midCard);
+    } else {
+      container.appendChild(card);
+    }
+  }
+
+  function nextTurn() {
+    if (currentIndex + 1 >= data.chat_steps.length) {
+      stopAutoPlay();
+      return;
+    }
+    currentIndex++;
+    const step = data.chat_steps[currentIndex];
+    const container = document.getElementById("chatMessages");
+
+    if (step.phase !== lastPhase) {
+      lastPhase = step.phase;
+      const div = document.createElement("div");
+      div.className = `phase-divider phase-${step.phase}`;
+      const span = document.createElement("span");
+      span.textContent = step.phase_label;
+      div.appendChild(span);
+      container.appendChild(div);
+    }
+
+    if (step.phase >= 2) {
+      unlockPhase2Tabs();
+    }
+    if (step.phase >= 3) {
+      unlockPhase3Tabs();
+    }
+
+    const row = document.createElement("div");
+    const isAlt = (step.phase === 3 && step.speaker === "patient");
+    row.className = `msg-row ${step.speaker} ${isAlt ? "alt-story" : ""}`;
+
+    const sender = document.createElement("div");
+    sender.className = "sender-name";
+    sender.textContent = step.speaker === "patient" ? "患者" : "エージェント";
+
+    const bubble = document.createElement("div");
+    bubble.className = "bubble";
+    bubble.textContent = step.text;
+
+    row.appendChild(sender);
+    row.appendChild(bubble);
+
+    if (step.speaker === "agent") {
+      const chip = document.createElement("button");
+      const hiddenClass = structureUnlocked ? "" : " hidden";
+      if (step.phase === 1) {
+        chip.className = "inspect-chip" + hiddenClass;
+        chip.textContent = `🔍 t=${step.time_step} の推測認知構造を見る`;
+        chip.onclick = () => inspectGraph(step.time_step, "before", step.meta_info);
+        row.appendChild(chip);
+      } else if (step.phase === 2) {
+        chip.className = "inspect-chip uth-chip" + hiddenClass;
+        chip.textContent = `⚡ この働きかけの u_th 作用・認知構造への影響を見る`;
+        chip.onclick = () => inspectGraph(step.time_step, "uth_process", step.meta_info);
+        row.appendChild(chip);
+      } else if (step.phase === 3) {
+        chip.className = "inspect-chip" + hiddenClass;
+        chip.textContent = `🔍 t=${step.time_step} の再構築された認知構造を見る`;
+        chip.onclick = () => inspectGraph(step.time_step, "after", step.meta_info);
+        row.appendChild(chip);
+      }
+    }
+
+    container.appendChild(row);
+    container.scrollTop = container.scrollHeight;
+
+    document.getElementById("phaseBadge").textContent = step.phase_label;
+    document.getElementById("visMeta").textContent = step.meta_info;
+    currentTimeStep = step.time_step;
+    document.getElementById("stepSelector").value = currentTimeStep;
+
+    switchVisTab(step.graph_tab || "before");
+    updateProgress();
+
+    // 最終ターンに到達したら中間アンケートカードを提示
+    if (currentIndex + 1 >= data.chat_steps.length) {
+      stopAutoPlay();
+      appendMidSurveyCard();
+      if (structureUnlocked) {
+        appendFinalSurveyCard();
+      }
+    }
+  }
+
+  function inspectGraph(timeStep, mode, metaText) {
+    if (!structureUnlocked) return;
+    currentTimeStep = timeStep;
+    document.getElementById("stepSelector").value = timeStep;
+    if (metaText) {
+      document.getElementById("visMeta").textContent = metaText;
+    }
+    switchVisTab(mode);
+    openDrawer();
+  }
+
+  function switchVisTab(mode) {
+    if (mode === "uth_process" && !phase2Unlocked) {
+      alert("u_th の作用・介入プロセスは、フェーズ2（視点の転換対話）に入ると閲覧できます。");
+      return;
+    }
+    if ((mode === "after" || mode === "uth") && !phase3Unlocked) {
+      alert("変容後の認知構造および全体比較は、フェーズ3（オルタナティブ・ストーリーの対話）に入ると閲覧できます。");
+      return;
+    }
+    currentVisMode = mode;
+    document.querySelectorAll(".vis-tab").forEach(b => b.classList.remove("active"));
+    document.getElementById(`tab-${mode}`).classList.add("active");
+
+    let targetFile = `cognitive_vis_t${currentTimeStep}.html`;
+    let title = `t=${currentTimeStep} 推測された認知構造（変容前）`;
+
+    if (mode === "uth_process") {
+      targetFile = `uth_process_t${currentTimeStep}.html`;
+      title = `t=${currentTimeStep} u_th の抽出意図と対話による作用プロセス`;
+    } else if (mode === "after") {
+      targetFile = `cognitive_after_t${currentTimeStep}.html`;
+      title = `t=${currentTimeStep} 再構築された認知構造（変容後）`;
+    } else if (mode === "uth") {
+      targetFile = `intervention_comparison.html?t=${currentTimeStep}`;
+      title = `全時系列 u_th 変容前後の全体比較（t=${currentTimeStep} 表示中）`;
+    }
+
+    document.getElementById("graphTitle").textContent = title;
+    document.getElementById("graphFrame").src = targetFile;
+    document.getElementById("openNewTabLink").href = targetFile;
+  }
+
+  function onSelectTimeStep() {
+    currentTimeStep = parseInt(document.getElementById("stepSelector").value, 10);
+    switchVisTab(currentVisMode);
+  }
+
+  function openDrawer() {
+    if (!structureUnlocked) return;
+    document.getElementById("visDrawer").classList.add("open");
+    document.getElementById("dragResizer").classList.add("visible");
+    document.getElementById("drawerToggleBtn").textContent = "✕ 認知構造を閉じる";
+  }
+
+  function closeDrawer() {
+    document.getElementById("visDrawer").classList.remove("open");
+    document.getElementById("dragResizer").classList.remove("visible");
+    document.getElementById("drawerToggleBtn").textContent = "🔍 認知構造を表示";
+  }
+
+  function toggleDrawer() {
+    const drawer = document.getElementById("visDrawer");
+    if (drawer.classList.contains("open")) {
+      closeDrawer();
+    } else {
+      openDrawer();
+    }
+  }
+
+  function updateProgress() {
+    const total = data.chat_steps.length;
+    const shown = currentIndex + 1;
+    document.getElementById("progressText").textContent = `${shown} / ${total} ターン`;
+    document.getElementById("nextBtn").disabled = shown >= total;
+  }
+
+  function resetChat() {
+    stopAutoPlay();
+    currentIndex = -1;
+    lastPhase = 0;
+    structureUnlocked = false;
+    lockAllProgressiveTabs();
+
+    const stageBadge = document.getElementById("stageBadge");
+    stageBadge.textContent = "実験段階 1：対話の閲覧";
+    stageBadge.classList.remove("stage-2");
+    document.getElementById("drawerToggleBtn").classList.add("hidden");
+
+    switchVisTab("before");
+    closeDrawer();
+    document.getElementById("chatMessages").innerHTML = "";
+    updateProgress();
+    nextTurn();
+  }
+
+  function toggleAutoPlay() {
+    if (autoTimer) {
+      stopAutoPlay();
+    } else {
+      document.getElementById("autoBtn").textContent = "停止 ❚❚";
+      autoTimer = setInterval(() => {
+        if (currentIndex + 1 >= data.chat_steps.length) {
+          stopAutoPlay();
+        } else {
+          nextTurn();
+        }
+      }, 2200);
+    }
+  }
+
+  function stopAutoPlay() {
+    if (autoTimer) {
+      clearInterval(autoTimer);
+      autoTimer = null;
+    }
+    document.getElementById("autoBtn").textContent = "自動再生";
+  }
+
+  window.onload = init;
+</script>
+</body>
+</html>

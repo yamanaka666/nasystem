@@ -1,0 +1,160 @@
+{
+  "time_step": 6,
+  "narrative": "毎日少しずつ機能を追加していくうちに、最初は白紙だった画面がどんどん自分好みのデザインに育っていきました。振り返ると、最初の頃につまずいていた基礎が当たり前のように使えるようになっていて成長を感じました。",
+  "environment": "毎日少しずつ機能を追加していくうちに、最初は白紙だった画面がどんどん自分好みのデザインに育っていきました。",
+  "action": "振り返ると、最初の頃につまずいていた基礎が当たり前のように使えるようになっていて成長を感じました。",
+  "impact": {
+    "毎日少しずつ機能を追加していく": 0.0,
+    "振り返ると": -1.0,
+    "振り返ると最初の頃につまずいていた": 0.0,
+    "すごい、使いやすいね！": 1.0,
+    "ついに自分だけのスケジュール管理アプリが完成しました": 1.0,
+    "友人に見せたら": 1.0
+  },
+  "is_final_step": false,
+  "nodes": {
+    "C_6_1": {
+      "id": "C_6_1",
+      "label": "毎日少しずつ機能を追加していく",
+      "wrime_emotions": {
+        "joy": 0.984,
+        "sadness": 0.003,
+        "anticipation": 0.005,
+        "surprise": 0.005,
+        "anger": 0.002,
+        "fear": 0.002,
+        "disgust": 0.003,
+        "trust": 0.003
+      },
+      "activation": 1.0
+    },
+    "C_6_2": {
+      "id": "C_6_2",
+      "label": "振り返ると",
+      "wrime_emotions": {
+        "joy": 0.985,
+        "sadness": 0.003,
+        "anticipation": 0.004,
+        "surprise": 0.006,
+        "anger": 0.002,
+        "fear": 0.003,
+        "disgust": 0.003,
+        "trust": 0.003
+      },
+      "activation": 1.0
+    },
+    "C_6_3": {
+      "id": "C_6_3",
+      "label": "振り返ると最初の頃につまずいていた",
+      "wrime_emotions": {
+        "joy": 0.984,
+        "sadness": 0.003,
+        "anticipation": 0.004,
+        "surprise": 0.007,
+        "anger": 0.002,
+        "fear": 0.003,
+        "disgust": 0.003,
+        "trust": 0.004
+      },
+      "activation": 1.0
+    }
+  },
+  "edges": [
+    {
+      "source_id": "C_6_1",
+      "target_id": "C_6_3",
+      "weight": 0.7,
+      "layer": "FCM",
+      "reasoning": "毎日少しずつ機能を追加していくことが、振り返ったときに最初の頃につまずいていたことを克服する要因となった。"
+    },
+    {
+      "source_id": "C_6_3",
+      "target_id": "C_6_2",
+      "weight": -0.5,
+      "layer": "FCM",
+      "reasoning": "振り返ると最初の頃につまずいていたことが、振り返る行為自体を弱化させた。"
+    },
+    {
+      "source_id": "EF_joy",
+      "target_id": "C_6_1",
+      "weight": 0.8,
+      "layer": "EF",
+      "reasoning": "喜びの感情が、毎日少しずつ機能を追加していくことのポジティブな受け止め方を強化した。"
+    },
+    {
+      "source_id": "EF_joy",
+      "target_id": "C_6_2",
+      "weight": 0.6,
+      "layer": "EF",
+      "reasoning": "喜びの感情が、振り返る行為のポジティブな受け止め方を強化した。"
+    }
+  ],
+  "intervention": {
+    "target_time_step": 6,
+    "detected_loops": [],
+    "edge_perturbations": [
+      {
+        "source_id": "EF_joy",
+        "target_id": "C_6_1",
+        "layer": "EF",
+        "old_weight": 0.8,
+        "new_weight": 0.624,
+        "delta_weight": -0.176,
+        "reason": "【偏り検知】感情フィルター（EF_joy）による「毎日少しずつ機能を追加していく」への過剰バイアス緩和",
+        "is_seed": true,
+        "hop_distance": 0
+      },
+      {
+        "source_id": "EF_joy",
+        "target_id": "C_6_2",
+        "layer": "EF",
+        "old_weight": 0.6,
+        "new_weight": 0.468,
+        "delta_weight": -0.132,
+        "reason": "【偏り検知】感情フィルター（EF_joy）による「振り返ると」への過剰バイアス緩和",
+        "is_seed": true,
+        "hop_distance": 0
+      },
+      {
+        "source_id": "C_6_3",
+        "target_id": "C_6_2",
+        "layer": "FCM",
+        "old_weight": -0.5,
+        "new_weight": -0.39,
+        "delta_weight": 0.11,
+        "reason": "【偏り検知】感情フィルター（EF_joy）による「振り返ると」への過剰バイアス緩和",
+        "is_seed": false,
+        "hop_distance": 1
+      },
+      {
+        "source_id": "C_6_1",
+        "target_id": "C_6_3",
+        "layer": "FCM",
+        "old_weight": 0.7,
+        "new_weight": 0.592,
+        "delta_weight": -0.108,
+        "reason": "シード「毎日少しずつ機能を追加していく」の緩和に伴う波及（距離1）",
+        "is_seed": false,
+        "hop_distance": 1
+      }
+    ],
+    "node_activation_before": {
+      "C_6_1": 0.5543,
+      "C_6_2": 0.2853,
+      "C_6_3": 0.3538
+    },
+    "node_activation_after": {
+      "C_6_1": 0.4595,
+      "C_6_2": 0.2508,
+      "C_6_3": 0.2787
+    },
+    "activation_diff": {
+      "C_6_1": -0.0948,
+      "C_6_2": -0.0345,
+      "C_6_3": -0.0751
+    },
+    "reconstructed_narrative": "毎日少しずつ機能を追加していくことで、画面が自分好みのデザインに育っていくのを楽しんでいます。振り返ると、最初の頃は基礎でつまずいていたこともありましたが、それが今では自然に使えるようになっていることに気づきました。これからも他の人の作品を参考にしつつ、自分のスタイルを磨いていきたいと思います。",
+    "intervention_summary": "感情フィルターの過剰バイアスが緩和されたことで、過去のつまずきも成長の一部として捉えられるようになり、他者のアイデアを取り入れる柔軟性が増した視点が反映されています。",
+    "bias_severity_score": 0.0
+  }
+}

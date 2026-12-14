@@ -1,0 +1,198 @@
+{
+  "time_step": 7,
+  "narrative": "よく考えれば、以前も誰かに期待して裏切られたことがあったと思い出しました。私が一生懸命に計画を立てたり気を遣ったりするほど、相手はそれに甘えて私を雑に扱うのだと感じるようになりました。",
+  "environment": "よく考えれば、以前も誰かに期待して裏切られたことがあったと思い出しました。",
+  "action": "私が一生懸命に計画を立てたり気を遣ったりするほど、相手はそれに甘えて私を雑に扱うのだと感じるようになりました。",
+  "impact": {
+    "よく考えれば": 0.0,
+    "誰かに期待して": 0.0,
+    "よく考えれば以前も誰かに期待して裏切られたことがあったと": 0.0,
+    "一生懸命に計画を立てたり": 0.0,
+    "気を遣ったり": 0.0,
+    "人を信じて期待するから": 1.0,
+    "結局人を信じて期待するから傷つくんです": 1.0,
+    "これからは誰とも深く": 1.0
+  },
+  "is_final_step": false,
+  "nodes": {
+    "C_7_1": {
+      "id": "C_7_1",
+      "label": "よく考えれば",
+      "wrime_emotions": {
+        "joy": 0.004,
+        "sadness": 0.901,
+        "anticipation": 0.003,
+        "surprise": 0.003,
+        "anger": 0.003,
+        "fear": 0.024,
+        "disgust": 0.064,
+        "trust": 0.001
+      },
+      "activation": 1.0
+    },
+    "C_7_2": {
+      "id": "C_7_2",
+      "label": "誰かに期待して",
+      "wrime_emotions": {
+        "joy": 0.005,
+        "sadness": 0.938,
+        "anticipation": 0.003,
+        "surprise": 0.003,
+        "anger": 0.003,
+        "fear": 0.015,
+        "disgust": 0.044,
+        "trust": 0.001
+      },
+      "activation": 1.0
+    },
+    "C_7_3": {
+      "id": "C_7_3",
+      "label": "よく考えれば以前も誰かに期待して裏切られたことがあったと",
+      "wrime_emotions": {
+        "joy": 0.005,
+        "sadness": 0.932,
+        "anticipation": 0.003,
+        "surprise": 0.004,
+        "anger": 0.004,
+        "fear": 0.016,
+        "disgust": 0.054,
+        "trust": 0.001
+      },
+      "activation": 1.0
+    },
+    "C_7_4": {
+      "id": "C_7_4",
+      "label": "一生懸命に計画を立てたり",
+      "wrime_emotions": {
+        "joy": 0.005,
+        "sadness": 0.922,
+        "anticipation": 0.003,
+        "surprise": 0.003,
+        "anger": 0.002,
+        "fear": 0.026,
+        "disgust": 0.036,
+        "trust": 0.001
+      },
+      "activation": 1.0
+    },
+    "C_7_5": {
+      "id": "C_7_5",
+      "label": "気を遣ったり",
+      "wrime_emotions": {
+        "joy": 0.005,
+        "sadness": 0.912,
+        "anticipation": 0.003,
+        "surprise": 0.002,
+        "anger": 0.003,
+        "fear": 0.02,
+        "disgust": 0.053,
+        "trust": 0.001
+      },
+      "activation": 1.0
+    }
+  },
+  "edges": [
+    {
+      "source_id": "C_7_2",
+      "target_id": "C_7_3",
+      "weight": 0.8,
+      "layer": "FCM",
+      "reasoning": "過去の期待が裏切られた経験が、現在の期待に対する認識を強化している。"
+    },
+    {
+      "source_id": "C_7_4",
+      "target_id": "C_7_5",
+      "weight": 0.7,
+      "layer": "FCM",
+      "reasoning": "計画を立てることが気を遣う行動に繋がっている。"
+    },
+    {
+      "source_id": "EF_sadness",
+      "target_id": "C_7_3",
+      "weight": 0.9,
+      "layer": "EF",
+      "reasoning": "悲しみの感情が過去の裏切りの記憶を強く活性化させている。"
+    },
+    {
+      "source_id": "EF_sadness",
+      "target_id": "C_7_5",
+      "weight": 0.85,
+      "layer": "EF",
+      "reasoning": "悲しみの感情が気を遣う行動を強化している。"
+    }
+  ],
+  "intervention": {
+    "target_time_step": 7,
+    "detected_loops": [],
+    "edge_perturbations": [
+      {
+        "source_id": "EF_sadness",
+        "target_id": "C_7_3",
+        "layer": "EF",
+        "old_weight": 0.9,
+        "new_weight": 0.702,
+        "delta_weight": -0.198,
+        "reason": "【偏り検知】感情フィルター（EF_sadness）による「よく考えれば以前も誰かに期待して裏切られたことがあったと」への過剰バイアス緩和",
+        "is_seed": true,
+        "hop_distance": 0
+      },
+      {
+        "source_id": "EF_sadness",
+        "target_id": "C_7_5",
+        "layer": "EF",
+        "old_weight": 0.85,
+        "new_weight": 0.663,
+        "delta_weight": -0.187,
+        "reason": "【偏り検知】感情フィルター（EF_sadness）による「気を遣ったり」への過剰バイアス緩和",
+        "is_seed": true,
+        "hop_distance": 0
+      },
+      {
+        "source_id": "C_7_2",
+        "target_id": "C_7_3",
+        "layer": "FCM",
+        "old_weight": 0.8,
+        "new_weight": 0.624,
+        "delta_weight": -0.176,
+        "reason": "【偏り検知】感情フィルター（EF_sadness）による「よく考えれば以前も誰かに期待して裏切られたことがあったと」への過剰バイアス緩和",
+        "is_seed": false,
+        "hop_distance": 1
+      },
+      {
+        "source_id": "C_7_4",
+        "target_id": "C_7_5",
+        "layer": "FCM",
+        "old_weight": 0.7,
+        "new_weight": 0.546,
+        "delta_weight": -0.154,
+        "reason": "【偏り検知】感情フィルター（EF_sadness）による「気を遣ったり」への過剰バイアス緩和",
+        "is_seed": false,
+        "hop_distance": 1
+      }
+    ],
+    "node_activation_before": {
+      "C_7_1": 0.0503,
+      "C_7_2": 0.0503,
+      "C_7_3": 0.6556,
+      "C_7_4": 0.0503,
+      "C_7_5": 0.6271
+    },
+    "node_activation_after": {
+      "C_7_1": 0.0503,
+      "C_7_2": 0.0503,
+      "C_7_3": 0.5537,
+      "C_7_4": 0.0503,
+      "C_7_5": 0.5267
+    },
+    "activation_diff": {
+      "C_7_1": 0.0,
+      "C_7_2": 0.0,
+      "C_7_3": -0.1019,
+      "C_7_4": 0.0,
+      "C_7_5": -0.1004
+    },
+    "reconstructed_narrative": "過去に期待して裏切られた経験は確かにあったけれど、それが今の関係に必ずしも影響を与えるわけではないと感じています。友人とのやり取りが途絶えたことは残念ですが、彼も私の冷たい返信に戸惑っていたのかもしれません。これからは、お互いに忙しい時期もあることを理解し、次に会う時にはもっと素直に話せるように心がけたいです。",
+    "intervention_summary": "感情フィルター（EF_sadness）による過去の裏切りへの過剰なバイアスが緩和されたことで、現在の関係に対する悲観的な見方が和らぎ、友人との関係を改善する意欲が自然に湧き上がるようになりました。",
+    "bias_severity_score": 0.0
+  }
+}

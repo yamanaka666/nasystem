@@ -1,0 +1,279 @@
+{
+  "time_step": 8,
+  "narrative": "今回の経験を通して、最初はわからないことだらけでも、一つずつ試していけば必ず形にできると確信しました。失敗やエラーも成長のヒントだと思えるようになったので、次はもっと大きなシステム作りにも挑戦してみたいです。",
+  "environment": "今回の経験を通して、最初はわからないことだらけでも、一つずつ試していけば必ず形にできると確信しました。",
+  "action": "失敗やエラーも成長のヒントだと思えるようになったので、次はもっと大きなシステム作りにも挑戦してみたいです。",
+  "impact": {},
+  "is_final_step": true,
+  "nodes": {
+    "C_8_1": {
+      "id": "C_8_1",
+      "label": "今回の経験を通して",
+      "wrime_emotions": {
+        "joy": 0.024,
+        "sadness": 0.007,
+        "anticipation": 0.971,
+        "surprise": 0.004,
+        "anger": 0.002,
+        "fear": 0.003,
+        "disgust": 0.002,
+        "trust": 0.002
+      },
+      "activation": 1.0
+    },
+    "C_8_2": {
+      "id": "C_8_2",
+      "label": "最初はわからない",
+      "wrime_emotions": {
+        "joy": 0.021,
+        "sadness": 0.007,
+        "anticipation": 0.974,
+        "surprise": 0.004,
+        "anger": 0.002,
+        "fear": 0.003,
+        "disgust": 0.002,
+        "trust": 0.002
+      },
+      "activation": 1.0
+    },
+    "C_8_3": {
+      "id": "C_8_3",
+      "label": "一つずつ試して",
+      "wrime_emotions": {
+        "joy": 0.019,
+        "sadness": 0.007,
+        "anticipation": 0.976,
+        "surprise": 0.004,
+        "anger": 0.003,
+        "fear": 0.003,
+        "disgust": 0.002,
+        "trust": 0.002
+      },
+      "activation": 1.0
+    },
+    "C_8_4": {
+      "id": "C_8_4",
+      "label": "一つずつ試していけば",
+      "wrime_emotions": {
+        "joy": 0.02,
+        "sadness": 0.007,
+        "anticipation": 0.974,
+        "surprise": 0.004,
+        "anger": 0.002,
+        "fear": 0.003,
+        "disgust": 0.002,
+        "trust": 0.002
+      },
+      "activation": 1.0
+    },
+    "C_8_5": {
+      "id": "C_8_5",
+      "label": "必ず形にできると",
+      "wrime_emotions": {
+        "joy": 0.018,
+        "sadness": 0.007,
+        "anticipation": 0.975,
+        "surprise": 0.004,
+        "anger": 0.003,
+        "fear": 0.003,
+        "disgust": 0.002,
+        "trust": 0.003
+      },
+      "activation": 1.0
+    }
+  },
+  "edges": [
+    {
+      "source_id": "C_8_1",
+      "target_id": "C_8_2",
+      "weight": 0.9,
+      "layer": "FCM",
+      "reasoning": "経験を通して最初はわからないことが多いという認識が強化されている。"
+    },
+    {
+      "source_id": "C_8_2",
+      "target_id": "C_8_3",
+      "weight": 0.8,
+      "layer": "FCM",
+      "reasoning": "わからないことがあっても一つずつ試していくという行動への移行が促進されている。"
+    },
+    {
+      "source_id": "C_8_3",
+      "target_id": "C_8_4",
+      "weight": 0.85,
+      "layer": "FCM",
+      "reasoning": "試行を続けることで、試行の継続が確信に変わるプロセスが強化されている。"
+    },
+    {
+      "source_id": "C_8_4",
+      "target_id": "C_8_5",
+      "weight": 0.9,
+      "layer": "FCM",
+      "reasoning": "試行を続ければ必ず形にできるという確信が強化されている。"
+    },
+    {
+      "source_id": "EF_anticipation",
+      "target_id": "C_8_1",
+      "weight": 0.95,
+      "layer": "EF",
+      "reasoning": "経験を通して未来への期待感が強く影響している。"
+    },
+    {
+      "source_id": "EF_anticipation",
+      "target_id": "C_8_2",
+      "weight": 0.9,
+      "layer": "EF",
+      "reasoning": "わからないことがあっても期待感がそれを乗り越える力を与えている。"
+    },
+    {
+      "source_id": "EF_anticipation",
+      "target_id": "C_8_3",
+      "weight": 0.92,
+      "layer": "EF",
+      "reasoning": "試行のプロセスに対する期待感が強く影響している。"
+    },
+    {
+      "source_id": "EF_anticipation",
+      "target_id": "C_8_4",
+      "weight": 0.93,
+      "layer": "EF",
+      "reasoning": "試行を続けることへの期待感が強化されている。"
+    },
+    {
+      "source_id": "EF_anticipation",
+      "target_id": "C_8_5",
+      "weight": 0.94,
+      "layer": "EF",
+      "reasoning": "最終的に形にできるという期待感が確信を支えている。"
+    }
+  ],
+  "intervention": {
+    "target_time_step": 8,
+    "detected_loops": [],
+    "edge_perturbations": [
+      {
+        "source_id": "EF_anticipation",
+        "target_id": "C_8_1",
+        "layer": "EF",
+        "old_weight": 0.95,
+        "new_weight": 0.741,
+        "delta_weight": -0.209,
+        "reason": "【偏り検知】感情フィルター（EF_anticipation）による「今回の経験を通して」への過剰バイアス緩和",
+        "is_seed": true,
+        "hop_distance": 0
+      },
+      {
+        "source_id": "EF_anticipation",
+        "target_id": "C_8_5",
+        "layer": "EF",
+        "old_weight": 0.94,
+        "new_weight": 0.733,
+        "delta_weight": -0.207,
+        "reason": "【偏り検知】感情フィルター（EF_anticipation）による「必ず形にできると」への過剰バイアス緩和",
+        "is_seed": true,
+        "hop_distance": 0
+      },
+      {
+        "source_id": "EF_anticipation",
+        "target_id": "C_8_4",
+        "layer": "EF",
+        "old_weight": 0.93,
+        "new_weight": 0.725,
+        "delta_weight": -0.205,
+        "reason": "【偏り検知】感情フィルター（EF_anticipation）による「一つずつ試していけば」への過剰バイアス緩和",
+        "is_seed": true,
+        "hop_distance": 0
+      },
+      {
+        "source_id": "C_8_4",
+        "target_id": "C_8_5",
+        "layer": "FCM",
+        "old_weight": 0.9,
+        "new_weight": 0.702,
+        "delta_weight": -0.198,
+        "reason": "【偏り検知】感情フィルター（EF_anticipation）による「必ず形にできると」への過剰バイアス緩和",
+        "is_seed": false,
+        "hop_distance": 1
+      },
+      {
+        "source_id": "C_8_3",
+        "target_id": "C_8_4",
+        "layer": "FCM",
+        "old_weight": 0.85,
+        "new_weight": 0.663,
+        "delta_weight": -0.187,
+        "reason": "【偏り検知】感情フィルター（EF_anticipation）による「一つずつ試していけば」への過剰バイアス緩和",
+        "is_seed": false,
+        "hop_distance": 1
+      },
+      {
+        "source_id": "C_8_1",
+        "target_id": "C_8_2",
+        "layer": "FCM",
+        "old_weight": 0.9,
+        "new_weight": 0.761,
+        "delta_weight": -0.139,
+        "reason": "シード「今回の経験を通して」の緩和に伴う波及（距離1）",
+        "is_seed": false,
+        "hop_distance": 1
+      },
+      {
+        "source_id": "EF_anticipation",
+        "target_id": "C_8_3",
+        "layer": "EF",
+        "old_weight": 0.92,
+        "new_weight": 0.809,
+        "delta_weight": -0.111,
+        "reason": "シード「一つずつ試していけば」の緩和に伴う波及（距離1）",
+        "is_seed": false,
+        "hop_distance": 1
+      },
+      {
+        "source_id": "EF_anticipation",
+        "target_id": "C_8_2",
+        "layer": "EF",
+        "old_weight": 0.9,
+        "new_weight": 0.791,
+        "delta_weight": -0.109,
+        "reason": "シード「今回の経験を通して」の緩和に伴う波及（距離1）",
+        "is_seed": false,
+        "hop_distance": 1
+      },
+      {
+        "source_id": "C_8_2",
+        "target_id": "C_8_3",
+        "layer": "FCM",
+        "old_weight": 0.8,
+        "new_weight": 0.703,
+        "delta_weight": -0.097,
+        "reason": "シード「一つずつ試していけば」の緩和に伴う波及（距離1）",
+        "is_seed": false,
+        "hop_distance": 1
+      }
+    ],
+    "node_activation_before": {
+      "C_8_1": 0.6215,
+      "C_8_2": 0.8175,
+      "C_8_3": 0.8397,
+      "C_8_4": 0.8527,
+      "C_8_5": 0.8648
+    },
+    "node_activation_after": {
+      "C_8_1": 0.5203,
+      "C_8_2": 0.7403,
+      "C_8_3": 0.7806,
+      "C_8_4": 0.75,
+      "C_8_5": 0.7567
+    },
+    "activation_diff": {
+      "C_8_1": -0.1012,
+      "C_8_2": -0.0772,
+      "C_8_3": -0.0591,
+      "C_8_4": -0.1027,
+      "C_8_5": -0.1081
+    },
+    "reconstructed_narrative": "今回の経験を通して、最初はわからないことが多かったですが、少しずつ試していくことで形にすることができました。失敗やエラーも成長の一部と捉えられるようになり、次はもっと大きなシステム作りに挑戦してみたいです。これからも柔軟に学び続けていこうと思います。",
+    "intervention_summary": "感情フィルター（EF_anticipation）による過剰な期待や確信が緩和され、柔軟な視点が生まれました。これにより、失敗やエラーを受け入れつつ、次の挑戦に向けて前向きに取り組む姿勢が強調されました。認知構造全体のバランスが取れ、過度なプレッシャーや期待から解放された語りになっています。",
+    "bias_severity_score": 0.0
+  }
+}

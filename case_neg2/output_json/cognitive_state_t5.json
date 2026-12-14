@@ -1,0 +1,196 @@
+{
+  "time_step": 5,
+  "narrative": "2日後に友人から『ごめん、バタバタしてて遅くなった！旅館どこも良さそうだね』と連絡が来ました。でも、怒りが収まらず、『今さら謝られても遅い』と感じて、『別に無理して行かなくていいよ』と冷たく返してしまいました。",
+  "environment": "2日後に友人から『ごめん、バタバタしてて遅くなった！",
+  "action": "でも、怒りが収まらず、『今さら謝られても遅い』と感じて、『別に無理して行かなくていいよ』と冷たく返してしまいました。",
+  "impact": {
+    "ごめん、バタバタしてて遅くなった！旅館どこも良さそうだね": 0.0,
+    "今さら謝られても遅い": 0.0,
+    "別に無理して行かなくていいよ": 0.0,
+    "ごめんバタバタしてて遅く": 0.0,
+    "2日後に友人からごめんバタバタしてて遅くなった": 0.0,
+    "そういう": 1.0
+  },
+  "is_final_step": false,
+  "nodes": {
+    "C_5_1": {
+      "id": "C_5_1",
+      "label": "ごめん、バタバタしてて遅くなった！旅館どこも良さそうだね",
+      "wrime_emotions": {
+        "joy": 0.005,
+        "sadness": 0.276,
+        "anticipation": 0.003,
+        "surprise": 0.039,
+        "anger": 0.459,
+        "fear": 0.036,
+        "disgust": 0.177,
+        "trust": 0.004
+      },
+      "activation": 1.0
+    },
+    "C_5_2": {
+      "id": "C_5_2",
+      "label": "今さら謝られても遅い",
+      "wrime_emotions": {
+        "joy": 0.004,
+        "sadness": 0.18,
+        "anticipation": 0.004,
+        "surprise": 0.028,
+        "anger": 0.535,
+        "fear": 0.026,
+        "disgust": 0.198,
+        "trust": 0.004
+      },
+      "activation": 1.0
+    },
+    "C_5_3": {
+      "id": "C_5_3",
+      "label": "別に無理して行かなくていいよ",
+      "wrime_emotions": {
+        "joy": 0.005,
+        "sadness": 0.135,
+        "anticipation": 0.004,
+        "surprise": 0.039,
+        "anger": 0.52,
+        "fear": 0.029,
+        "disgust": 0.249,
+        "trust": 0.004
+      },
+      "activation": 1.0
+    },
+    "C_5_4": {
+      "id": "C_5_4",
+      "label": "ごめんバタバタしてて遅く",
+      "wrime_emotions": {
+        "joy": 0.003,
+        "sadness": 0.634,
+        "anticipation": 0.002,
+        "surprise": 0.015,
+        "anger": 0.16,
+        "fear": 0.02,
+        "disgust": 0.136,
+        "trust": 0.002
+      },
+      "activation": 1.0
+    },
+    "C_5_5": {
+      "id": "C_5_5",
+      "label": "2日後に友人からごめんバタバタしてて遅くなった",
+      "wrime_emotions": {
+        "joy": 0.004,
+        "sadness": 0.227,
+        "anticipation": 0.003,
+        "surprise": 0.031,
+        "anger": 0.468,
+        "fear": 0.034,
+        "disgust": 0.213,
+        "trust": 0.004
+      },
+      "activation": 1.0
+    }
+  },
+  "edges": [
+    {
+      "source_id": "C_5_1",
+      "target_id": "C_5_2",
+      "weight": 0.6,
+      "layer": "FCM",
+      "reasoning": "友人からの謝罪が遅れたことに対する不満が、謝罪を受け入れられない感情に繋がっている。"
+    },
+    {
+      "source_id": "C_5_2",
+      "target_id": "C_5_3",
+      "weight": 0.7,
+      "layer": "FCM",
+      "reasoning": "謝罪を受け入れられない感情が、友人との旅行を断る行動に繋がっている。"
+    },
+    {
+      "source_id": "EF_anger",
+      "target_id": "C_5_2",
+      "weight": 0.8,
+      "layer": "EF",
+      "reasoning": "怒りの感情が、謝罪を受け入れられないという認知を強化している。"
+    },
+    {
+      "source_id": "EF_anger",
+      "target_id": "C_5_3",
+      "weight": 0.75,
+      "layer": "EF",
+      "reasoning": "怒りの感情が、友人との旅行を断るという認知を強化している。"
+    }
+  ],
+  "intervention": {
+    "target_time_step": 5,
+    "detected_loops": [],
+    "edge_perturbations": [
+      {
+        "source_id": "EF_anger",
+        "target_id": "C_5_2",
+        "layer": "EF",
+        "old_weight": 0.8,
+        "new_weight": 0.624,
+        "delta_weight": -0.176,
+        "reason": "【偏り検知】感情フィルター（EF_anger）による「今さら謝られても遅い」への過剰バイアス緩和",
+        "is_seed": true,
+        "hop_distance": 0
+      },
+      {
+        "source_id": "EF_anger",
+        "target_id": "C_5_3",
+        "layer": "EF",
+        "old_weight": 0.75,
+        "new_weight": 0.585,
+        "delta_weight": -0.165,
+        "reason": "【偏り検知】感情フィルター（EF_anger）による「別に無理して行かなくていいよ」への過剰バイアス緩和",
+        "is_seed": true,
+        "hop_distance": 0
+      },
+      {
+        "source_id": "C_5_2",
+        "target_id": "C_5_3",
+        "layer": "FCM",
+        "old_weight": 0.7,
+        "new_weight": 0.546,
+        "delta_weight": -0.154,
+        "reason": "【偏り検知】感情フィルター（EF_anger）による「別に無理して行かなくていいよ」への過剰バイアス緩和",
+        "is_seed": false,
+        "hop_distance": 1
+      },
+      {
+        "source_id": "C_5_1",
+        "target_id": "C_5_2",
+        "layer": "FCM",
+        "old_weight": 0.6,
+        "new_weight": 0.468,
+        "delta_weight": -0.132,
+        "reason": "【偏り検知】感情フィルター（EF_anger）による「今さら謝られても遅い」への過剰バイアス緩和",
+        "is_seed": false,
+        "hop_distance": 1
+      }
+    ],
+    "node_activation_before": {
+      "C_5_1": 0.0503,
+      "C_5_2": 0.4231,
+      "C_5_3": 0.5652,
+      "C_5_4": 0.0503,
+      "C_5_5": 0.0503
+    },
+    "node_activation_after": {
+      "C_5_1": 0.0503,
+      "C_5_2": 0.3482,
+      "C_5_3": 0.4472,
+      "C_5_4": 0.0503,
+      "C_5_5": 0.0503
+    },
+    "activation_diff": {
+      "C_5_1": 0.0,
+      "C_5_2": -0.0749,
+      "C_5_3": -0.118,
+      "C_5_4": 0.0,
+      "C_5_5": 0.0
+    },
+    "reconstructed_narrative": "友人からの連絡が来たとき、以前は怒りが湧いてきていましたが、今は彼も忙しかったんだろうなと思えるようになりました。彼が謝ってくれたことを素直に受け止めて、次の機会に一緒に楽しめるようにしたいです。",
+    "intervention_summary": "感情フィルター（EF_anger）が緩和され、『今さら謝られても遅い』や『別に無理して行かなくていいよ』への過剰なバイアスが低下したことで、友人の謝罪を素直に受け入れ、次の機会を楽しむ選択肢が自然に浮かび上がりました。",
+    "bias_severity_score": 0.0
+  }
+}

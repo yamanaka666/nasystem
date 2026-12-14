@@ -1,0 +1,199 @@
+{
+  "time_step": 3,
+  "narrative": "ところが、丸一日経ってもメッセージに既読すらつきませんでした。普段はすぐ返事をくれるのにと気になり始め、『もしかして旅行に行くのが面倒になったのかな』と急に寂しくなりました。",
+  "environment": "ところが、丸一日経ってもメッセージに既読すらつきませんでした。",
+  "action": "普段はすぐ返事をくれるのにと気になり始め、『もしかして旅行に行くのが面倒になったのかな』と急に寂しくなりました。",
+  "impact": {
+    "もしかして旅行に行くのが面倒になったのかな": 0.0,
+    "丸一日経っても": -1.0,
+    "普段はすぐ返事をくれるのにと": 0.0,
+    "普段はすぐ返事をくれるのにと気になり始め": 0.0,
+    "もしかして": 0.0,
+    "SNSを開いたら": 1.0,
+    "友人が別の友達とカフェに行っている": 1.0,
+    "それを見た": 1.0,
+    "私への返信は後回しにして": 1.0
+  },
+  "is_final_step": false,
+  "nodes": {
+    "C_3_1": {
+      "id": "C_3_1",
+      "label": "もしかして旅行に行くのが面倒になったのかな",
+      "wrime_emotions": {
+        "joy": 0.01,
+        "sadness": 0.978,
+        "anticipation": 0.006,
+        "surprise": 0.005,
+        "anger": 0.002,
+        "fear": 0.009,
+        "disgust": 0.01,
+        "trust": 0.001
+      },
+      "activation": 1.0
+    },
+    "C_3_2": {
+      "id": "C_3_2",
+      "label": "丸一日経っても",
+      "wrime_emotions": {
+        "joy": 0.01,
+        "sadness": 0.979,
+        "anticipation": 0.006,
+        "surprise": 0.006,
+        "anger": 0.002,
+        "fear": 0.008,
+        "disgust": 0.009,
+        "trust": 0.001
+      },
+      "activation": 1.0
+    },
+    "C_3_3": {
+      "id": "C_3_3",
+      "label": "普段はすぐ返事をくれるのにと",
+      "wrime_emotions": {
+        "joy": 0.009,
+        "sadness": 0.979,
+        "anticipation": 0.006,
+        "surprise": 0.006,
+        "anger": 0.002,
+        "fear": 0.008,
+        "disgust": 0.009,
+        "trust": 0.001
+      },
+      "activation": 1.0
+    },
+    "C_3_4": {
+      "id": "C_3_4",
+      "label": "普段はすぐ返事をくれるのにと気になり始め",
+      "wrime_emotions": {
+        "joy": 0.01,
+        "sadness": 0.979,
+        "anticipation": 0.006,
+        "surprise": 0.006,
+        "anger": 0.002,
+        "fear": 0.008,
+        "disgust": 0.009,
+        "trust": 0.001
+      },
+      "activation": 1.0
+    },
+    "C_3_5": {
+      "id": "C_3_5",
+      "label": "もしかして",
+      "wrime_emotions": {
+        "joy": 0.01,
+        "sadness": 0.968,
+        "anticipation": 0.006,
+        "surprise": 0.007,
+        "anger": 0.001,
+        "fear": 0.022,
+        "disgust": 0.006,
+        "trust": 0.001
+      },
+      "activation": 1.0
+    }
+  },
+  "edges": [
+    {
+      "source_id": "C_3_2",
+      "target_id": "C_3_4",
+      "weight": 0.7,
+      "layer": "FCM",
+      "reasoning": "『丸一日経っても』という状況が『普段はすぐ返事をくれるのにと気になり始め』る認知を強化している。"
+    },
+    {
+      "source_id": "C_3_4",
+      "target_id": "C_3_1",
+      "weight": 0.8,
+      "layer": "FCM",
+      "reasoning": "『普段はすぐ返事をくれるのにと気になり始め』たことが、『もしかして旅行に行くのが面倒になったのかな』という考えを強化している。"
+    },
+    {
+      "source_id": "EF_sadness",
+      "target_id": "C_3_1",
+      "weight": 0.9,
+      "layer": "EF",
+      "reasoning": "『もしかして旅行に行くのが面倒になったのかな』という認知が悲しみの感情によって強く歪められている。"
+    },
+    {
+      "source_id": "EF_sadness",
+      "target_id": "C_3_2",
+      "weight": 0.85,
+      "layer": "EF",
+      "reasoning": "『丸一日経っても』という認知が悲しみの感情によって強く歪められている。"
+    }
+  ],
+  "intervention": {
+    "target_time_step": 3,
+    "detected_loops": [],
+    "edge_perturbations": [
+      {
+        "source_id": "EF_sadness",
+        "target_id": "C_3_1",
+        "layer": "EF",
+        "old_weight": 0.9,
+        "new_weight": 0.702,
+        "delta_weight": -0.198,
+        "reason": "【偏り検知】感情フィルター（EF_sadness）による「もしかして旅行に行くのが面倒になったのかな」への過剰バイアス緩和",
+        "is_seed": true,
+        "hop_distance": 0
+      },
+      {
+        "source_id": "EF_sadness",
+        "target_id": "C_3_2",
+        "layer": "EF",
+        "old_weight": 0.85,
+        "new_weight": 0.663,
+        "delta_weight": -0.187,
+        "reason": "【偏り検知】感情フィルター（EF_sadness）による「丸一日経っても」への過剰バイアス緩和",
+        "is_seed": true,
+        "hop_distance": 0
+      },
+      {
+        "source_id": "C_3_4",
+        "target_id": "C_3_1",
+        "layer": "FCM",
+        "old_weight": 0.8,
+        "new_weight": 0.624,
+        "delta_weight": -0.176,
+        "reason": "【偏り検知】感情フィルター（EF_sadness）による「もしかして旅行に行くのが面倒になったのかな」への過剰バイアス緩和",
+        "is_seed": false,
+        "hop_distance": 1
+      },
+      {
+        "source_id": "C_3_2",
+        "target_id": "C_3_4",
+        "layer": "FCM",
+        "old_weight": 0.7,
+        "new_weight": 0.592,
+        "delta_weight": -0.108,
+        "reason": "シード「もしかして旅行に行くのが面倒になったのかな」の緩和に伴う波及（距離1）",
+        "is_seed": false,
+        "hop_distance": 1
+      }
+    ],
+    "node_activation_before": {
+      "C_3_1": 0.758,
+      "C_3_2": 0.5764,
+      "C_3_3": 0.0503,
+      "C_3_4": 0.362,
+      "C_3_5": 0.0503
+    },
+    "node_activation_after": {
+      "C_3_1": 0.638,
+      "C_3_2": 0.4793,
+      "C_3_3": 0.0503,
+      "C_3_4": 0.2852,
+      "C_3_5": 0.0503
+    },
+    "activation_diff": {
+      "C_3_1": -0.12,
+      "C_3_2": -0.0971,
+      "C_3_3": 0.0,
+      "C_3_4": -0.0768,
+      "C_3_5": 0.0
+    },
+    "reconstructed_narrative": "メッセージに既読がつかないことに少し気になりましたが、友人が忙しいのかもしれないと思うようになりました。旅行の提案については、彼が時間を見つけて考えてくれるのを待つことにしました。どんな結果になっても、次の休みは楽しめるように計画を立てようと思います。",
+    "intervention_summary": "感情フィルターの過剰な悲しみのバイアスが緩和されたことで、友人の反応を待つ間の不安が和らぎ、友人の事情を考慮した柔軟な解釈が可能になりました。これにより、旅行の提案に対する期待が過度に悲観的にならず、前向きな選択肢を考える余裕が生まれました。",
+    "bias_severity_score": 0.0
+  }
+}

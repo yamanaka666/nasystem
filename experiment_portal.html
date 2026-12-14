@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ナラティブ認知構造システム 評価実験ポータル</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: "Hiragino Sans", "Meiryo", sans-serif;
+    background: #f1f5f9; color: #1e293b; line-height: 1.65;
+  }
+  header {
+    background: #0f172a; color: #fff; padding: 16px 28px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  header h1 { margin: 0; font-size: 18px; }
+  .container {
+    max-width: 900px; margin: 28px auto; padding: 0 20px 60px;
+  }
+  .card {
+    background: #fff; border-radius: 12px; padding: 22px 26px;
+    margin-bottom: 20px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    border: 1px solid #e2e8f0;
+    transition: opacity 0.2s, background-color 0.2s;
+  }
+  .card h2 {
+    margin: 0 0 10px; font-size: 16px; color: #0f172a;
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  .step-badge {
+    background: #2563eb; color: #fff; font-size: 12px; font-weight: bold;
+    padding: 3px 10px; border-radius: 999px;
+  }
+  .step-badge.ref { background: #0d9488; }
+  .step-badge.final { background: #059669; }
+  .case-subtag {
+    font-size: 12px; font-weight: normal; color: #64748b;
+    background: #f1f5f9; padding: 2px 8px; border-radius: 6px;
+  }
+  .group-selector {
+    display: flex; gap: 12px; margin-top: 12px; flex-wrap: wrap;
+  }
+  .group-btn {
+    padding: 10px 20px; border-radius: 8px; border: 2px solid #cbd5e1;
+    background: #f8fafc; font-weight: bold; font-size: 14px; cursor: pointer;
+  }
+  .group-btn.active {
+    border-color: #2563eb; background: #eff6ff; color: #1d4ed8;
+  }
+  .action-row {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 12px;
+  }
+  .btn-link {
+    display: inline-block; padding: 10px 18px; border-radius: 8px;
+    text-decoration: none; font-weight: bold; font-size: 13.5px;
+    background: #2563eb; color: #fff;
+  }
+  .btn-link:hover { background: #1d4ed8; }
+  .btn-link.teal { background: #0d9488; }
+  .btn-link.teal:hover { background: #0f766e; }
+  .btn-link.green { background: #059669; }
+  .btn-link.green:hover { background: #047857; }
+
+  /* 完了ボタン */
+  .complete-btn {
+    padding: 10px 18px; border-radius: 8px; border: none;
+    background: #f59e0b; color: #fff; font-weight: bold; font-size: 13.5px;
+    cursor: pointer;
+  }
+  .complete-btn:hover { background: #d97706; }
+  .complete-btn.completed {
+    background: #64748b; cursor: default;
+  }
+
+  /* ロック状態のカードとリンク */
+  .card.locked {
+    background: #f8fafc;
+    border: 1.5px dashed #cbd5e1;
+    opacity: 0.65;
+  }
+  .card.locked .btn-link {
+    background: #94a3b8;
+    pointer-events: none;
+    cursor: not-allowed;
+  }
+  .card.locked .complete-btn {
+    background: #cbd5e1;
+    color: #64748b;
+    pointer-events: none;
+    cursor: not-allowed;
+  }
+  .lock-notice {
+    display: inline-block; font-size: 12px; font-weight: bold;
+    color: #64748b; background: #e2e8f0; padding: 3px 10px;
+    border-radius: 6px; margin-bottom: 8px;
+  }
+
+  /* 完了済みのカード */
+  .card.done {
+    background: #f8fafc; border-color: #cbd5e1;
+  }
+  .note {
+    font-size: 12.5px; color: #64748b; margin-top: 6px; margin-bottom: 0;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>ナラティブ・セラピー対話＆認知構造可視化 評価実験</h1>
+  <span id="currentGroupLabel" style="font-size:13px; color:#93c5fd; font-weight:bold;"></span>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h2><span class="step-badge">事前設定</span> グループの選択</h2>
+    <p style="margin:0; font-size:13.5px;">実験担当者から案内されたグループ（A / B / C）を選択してください。</p>
+    <div class="group-selector" id="groupSelector"></div>
+  </div>
+
+  <!-- STEP 1: サンプル対話 -->
+  <div class="card" id="step-card-1">
+    <h2><span class="step-badge ref">STEP 1</span> ナラティブ・アプローチのサンプル対話（事前確認）</h2>
+    <p style="margin:0 0 10px; font-size:13.5px;">
+      評価を始める前に、ナラティブ・アプローチにおける対話の基本的な流れ（サンプル対話）をご確認ください。
+    </p>
+    <div class="action-row">
+      <a class="btn-link teal" id="refLink" href="#" target="_blank" rel="noopener noreferrer" onclick="return handleStepLinkClick(1)">
+        📖 サンプル対話（reference_therapy.html）を開く ↗
+      </a>
+      <button class="complete-btn" id="complete-btn-1" onclick="completeStep(1)">
+        ✅ STEP 1 完了（STEP 2 を解放）
+      </button>
+    </div>
+  </div>
+
+  <!-- STEP 2〜4: 観察ケース一覧（動的生成） -->
+  <div id="scenarioList"></div>
+
+  <!-- STEP 5: 最終評価アンケート -->
+  <div class="card locked" id="step-card-5">
+    <div class="lock-notice" id="lock-notice-5">🔒 STEP 4 の完了ボタンを押すと開けるようになります</div>
+    <h2><span class="step-badge final">STEP 5</span> 最終的な評価アンケート（全3ケース完了後）</h2>
+    <p style="margin:0 0 10px; font-size:13.5px;">
+      3つのケースすべての観察および各ケース内の中間・確認アンケートが完了しましたら、最後にシステム全体に関する最終評価アンケートへご回答ください。
+    </p>
+    <div class="action-row">
+      <a class="btn-link green" id="overallFinalLink" href="#" target="_blank" rel="noopener noreferrer" onclick="return handleStepLinkClick(5)">
+        📝 最終的な評価アンケートを開く ↗
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const PORTAL_DATA = {
+  "reference_html": "reference_therapy.html",
+  "mid_survey_url": "https://forms.gle/sARsF6L1Qtm5ir7Y7",
+  "confirm_survey_url": "https://forms.gle/KLZhUtB9QWMkMtU79",
+  "overall_final_survey_url": "https://forms.gle/aabLLYs2Eqc3nQuu6",
+  "scenarios": {
+    "NEG_1": {
+      "case_id": "case1",
+      "valence": "negative",
+      "title": "プレゼン準備",
+      "vis_dir": "case_neg1/output_vis",
+      "json_dir": "case_neg1/output_json",
+      "entry_html": "case_neg1/output_vis/chat_dialogue.html"
+    },
+    "NEG_2": {
+      "case_id": "case2",
+      "valence": "negative",
+      "title": "旅行計画",
+      "vis_dir": "case_neg2/output_vis",
+      "json_dir": "case_neg2/output_json",
+      "entry_html": "case_neg2/output_vis/chat_dialogue.html"
+    },
+    "POS_1": {
+      "case_id": "case3",
+      "valence": "positive",
+      "title": "システム開発",
+      "vis_dir": "case_pos1/output_vis",
+      "json_dir": "case_pos1/output_json",
+      "entry_html": "case_pos1/output_vis/chat_dialogue.html"
+    }
+  },
+  "groups": {
+    "A": {
+      "label": "グループ A",
+      "order": [
+        "NEG_1",
+        "NEG_2",
+        "POS_1"
+      ]
+    },
+    "B": {
+      "label": "グループ B",
+      "order": [
+        "NEG_2",
+        "POS_1",
+        "NEG_1"
+      ]
+    },
+    "C": {
+      "label": "グループ C",
+      "order": [
+        "POS_1",
+        "NEG_1",
+        "NEG_2"
+      ]
+    }
+  }
+};
+  let selectedGroup = "A";
+  let unlockedStep = 1; // 初期状態では STEP 1 のみ解放
+
+  function init() {
+    const params = new URLSearchParams(window.location.search);
+    const qGroup = params.get("group");
+    if (qGroup && PORTAL_DATA.groups[qGroup.toUpperCase()]) {
+      selectedGroup = qGroup.toUpperCase();
+    }
+
+    document.getElementById("refLink").href = PORTAL_DATA.reference_html;
+    document.getElementById("overallFinalLink").href = PORTAL_DATA.overall_final_survey_url;
+
+    const selector = document.getElementById("groupSelector");
+    Object.keys(PORTAL_DATA.groups).forEach(gKey => {
+      const btn = document.createElement("button");
+      btn.className = "group-btn";
+      btn.id = `group-btn-${gKey}`;
+      btn.textContent = PORTAL_DATA.groups[gKey].label;
+      btn.onclick = () => selectGroup(gKey);
+      selector.appendChild(btn);
+    });
+
+    selectGroup(selectedGroup);
+  }
+
+  function selectGroup(gKey) {
+    selectedGroup = gKey;
+    unlockedStep = 1; // グループ変更時は STEP 1 からにリセット
+
+    document.querySelectorAll(".group-btn").forEach(b => b.classList.remove("active"));
+    const activeBtn = document.getElementById(`group-btn-${gKey}`);
+    if (activeBtn) activeBtn.classList.add("active");
+
+    const groupObj = PORTAL_DATA.groups[gKey];
+    document.getElementById("currentGroupLabel").textContent = `選択中: ${groupObj.label}`;
+
+    // STEP 1 のボタン状態をリセット
+    const step1Card = document.getElementById("step-card-1");
+    const step1Btn = document.getElementById("complete-btn-1");
+    step1Card.classList.remove("done");
+    step1Btn.classList.remove("completed");
+    step1Btn.disabled = false;
+    step1Btn.textContent = "✅ STEP 1 完了（STEP 2 を解放）";
+
+    // STEP 5 のロック状態をリセット
+    const step5Card = document.getElementById("step-card-5");
+    const step5Notice = document.getElementById("lock-notice-5");
+    step5Card.classList.add("locked");
+    step5Notice.style.display = "inline-block";
+
+    // STEP 2〜4 を生成（初期状態はすべて locked）
+    const list = document.getElementById("scenarioList");
+    list.innerHTML = "";
+
+    groupObj.order.forEach((scKey, idx) => {
+      const sc = PORTAL_DATA.scenarios[scKey];
+      const stepNum = idx + 2;
+      const nextStepNum = stepNum + 1;
+      const cardId = `step-card-${stepNum}`;
+
+      const card = document.createElement("div");
+      card.className = "card locked";
+      card.id = cardId;
+      card.innerHTML = `
+        <div class="lock-notice" id="lock-notice-${stepNum}">🔒 STEP ${stepNum - 1} の完了ボタンを押すと開けるようになります</div>
+        <h2>
+          <span class="step-badge">STEP ${stepNum}</span>
+          <span>観察ケース （${idx + 1} / 3）：${sc.title}</span>
+          <span class="case-subtag">${sc.case_id}</span>
+        </h2>
+        <p style="margin:4px 0 8px; font-size:13.5px;">${sc.description}</p>
+        <p class="note">
+          ※ リンク先の画面内で「① 対話のみ閲覧 → 中間アンケート回答」「② 認知構造の閲覧 → 確認アンケート回答」の順に進めてください。<br>
+          ※ アンケート上のケース番号は自動で選択されます（未選択の場合のみ「${sc.case_id}」をお選びください）。
+        </p>
+        <div class="action-row">
+          <a class="btn-link" href="${sc.entry_html}" target="_blank" rel="noopener noreferrer" onclick="return handleStepLinkClick(${stepNum})">
+            💬 このケースの対話・認知構造画面を開く ↗
+          </a>
+          <button class="complete-btn" id="complete-btn-${stepNum}" onclick="completeStep(${stepNum})">
+            ✅ STEP ${stepNum} 完了（STEP ${nextStepNum} を解放）
+          </button>
+        </div>
+      `;
+      list.appendChild(card);
+    });
+  }
+
+  function handleStepLinkClick(stepNum) {
+    if (stepNum > unlockedStep) {
+      alert(`先に STEP ${stepNum - 1} の作業を終えて完了ボタンを押してください。`);
+      return false;
+    }
+    return true;
+  }
+
+  function completeStep(stepNum) {
+    if (stepNum > unlockedStep) return;
+
+    // 現在のステップを完了状態にする
+    const currentCard = document.getElementById(`step-card-${stepNum}`);
+    const currentBtn = document.getElementById(`complete-btn-${stepNum}`);
+    if (currentCard) currentCard.classList.add("done");
+    if (currentBtn) {
+      currentBtn.classList.add("completed");
+      currentBtn.disabled = true;
+      currentBtn.textContent = `✅ STEP ${stepNum} 完了済み`;
+    }
+
+    // 次のステップを解放する
+    const nextStep = stepNum + 1;
+    if (nextStep > unlockedStep) {
+      unlockedStep = nextStep;
+    }
+
+    const nextCard = document.getElementById(`step-card-${nextStep}`);
+    const nextNotice = document.getElementById(`lock-notice-${nextStep}`);
+    if (nextCard) {
+      nextCard.classList.remove("locked");
+    }
+    if (nextNotice) {
+      nextNotice.style.display = "none";
+    }
+  }
+
+  window.onload = init;
+</script>
+</body>
+</html>

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ナラティブ・アプローチ 想定対話サンプル</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+    background: #eef2f6;
+    color: #1e293b;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  header {
+    background: #0f172a;
+    color: #ffffff;
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  }
+  header h1 {
+    font-size: 15.5px;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ref-badge {
+    background: #f59e0b;
+    color: #0f172a;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  .main-wrap {
+    flex: 1;
+    max-width: 920px;
+    width: 100%;
+    margin: 16px auto;
+    padding: 0 16px 16px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .chat-window {
+    flex: 1;
+    background: #dce6f2;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #cbd5e1;
+  }
+  .chat-topbar {
+    background: #f8fafc;
+    padding: 11px 18px;
+    border-bottom: 1px solid #cbd5e1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .scenario-title {
+    font-size: 13px;
+    font-weight: bold;
+    color: #1e293b;
+  }
+  .view-controls {
+    display: flex;
+    gap: 8px;
+  }
+  button.ctrl {
+    padding: 6px 13px;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn-primary { background: #2563eb; color: #ffffff; }
+  .btn-primary:hover { background: #1d4ed8; }
+  .btn-secondary { background: #e2e8f0; color: #1e293b; }
+  .btn-secondary:hover { background: #cbd5e1; }
+  .btn-all { background: #0d9488; color: #ffffff; }
+  .btn-all:hover { background: #0f766e; }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .chat-messages {
+    flex: 1;
+    padding: 22px 6%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    overflow-y: auto;
+  }
+
+  .phase-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 14px 0 6px;
+    width: 100%;
+  }
+  .phase-divider::before, .phase-divider::after {
+    content: "";
+    flex: 1;
+    height: 2px;
+    border-radius: 2px;
+  }
+  .phase-divider span {
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: bold;
+    text-align: center;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .phase-divider.p1::before, .phase-divider.p1::after { background: #64748b; }
+  .phase-divider.p1 span { background: #334155; color: #ffffff; }
+
+  .phase-divider.p2::before, .phase-divider.p2::after { background: #d97706; }
+  .phase-divider.p2 span { background: #fef3c7; color: #92400e; border: 1.5px solid #f59e0b; }
+
+  .phase-divider.p3::before, .phase-divider.p3::after { background: #059669; }
+  .phase-divider.p3 span { background: #d1fae5; color: #065f46; border: 1.5px solid #10b981; }
+
+  .msg-row {
+    display: flex;
+    flex-direction: column;
+    max-width: 82%;
+  }
+  .msg-row.therapist {
+    align-self: flex-start;
+    align-items: flex-start;
+  }
+  .msg-row.patient {
+    align-self: flex-end;
+    align-items: flex-end;
+  }
+  .sender-name {
+    font-size: 11.5px;
+    font-weight: bold;
+    color: #475569;
+    margin-bottom: 4px;
+  }
+
+  .bubble {
+    padding: 12px 16px;
+    border-radius: 14px;
+    font-size: 14px;
+    line-height: 1.7;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    word-break: break-word;
+  }
+  .therapist .bubble {
+    background: #ffffff;
+    color: #1e293b;
+    border-top-left-radius: 3px;
+  }
+  .patient .bubble {
+    background: #2563eb;
+    color: #ffffff;
+    border-top-right-radius: 3px;
+  }
+  .patient.alt-story .bubble {
+    background: #059669;
+  }
+
+  .chat-footer {
+    background: #ffffff;
+    padding: 12px 18px;
+    border-top: 1px solid #cbd5e1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .progress-info {
+    font-size: 12.5px;
+    color: #475569;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>
+    <span>ナラティブ・アプローチ 想定対話サンプル</span>
+    <span class="ref-badge">参考事例</span>
+  </h1>
+  <span style="font-size: 12px; color: #cbd5e1;">※セラピストと相談者のやりとりの実例です</span>
+</header>
+
+<div class="main-wrap">
+  <section class="chat-window">
+    <div class="chat-topbar">
+      <span class="scenario-title">事例：新しい部署への異動後、「自分は要領が悪く周囲に迷惑をかける存在だ」と思い詰めている相談者</span>
+      <div class="view-controls">
+        <button class="ctrl btn-secondary" onclick="resetTurns()">最初から</button>
+        <button class="ctrl btn-all" onclick="showAllTurns()">すべて一括表示</button>
+      </div>
+    </div>
+
+    <div id="chatMessages" class="chat-messages"></div>
+
+    <div class="chat-footer">
+      <span id="progressText" class="progress-info">1 / 18 ターン表示中</span>
+      <div style="display: flex; gap: 8px;">
+        <button class="ctrl btn-primary" id="nextBtn" onclick="nextTurn()">次のやりとりを見る ▶</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  const REFERENCE_DIALOGUE = [
+    // フェーズ1：これまでの物語の傾聴（6ターン）
+    {
+      phase: 1,
+      phaseLabel: "段階1：これまでの出来事と気持ちの傾聴",
+      speaker: "patient",
+      text: "先月、念願だった企画部門に異動したのですが、最初は『早く一人前になってチームの役に立ちたい』とすごく張り切っていました。一日でも早く仕事を覚えようと、マニュアルを読み込んで自分なりに準備をしていたんです。"
+    },
+    {
+      phase: 1,
+      phaseLabel: "段階1：これまでの出来事と気持ちの傾聴",
+      speaker: "therapist",
+      text: "新しい部署で力を発揮したいという前向きな気持ちでスタートされたのですね。まずはご自身でしっかり準備を進めようとされていたのですね。"
+    },
+    {
+      phase: 1,
+      phaseLabel: "段階1：これまでの出来事と気持ちの傾聴",
+      speaker: "patient",
+      text: "はい。でも実際に業務が始まると、部署独自のルールや専門用語が多くて、何をするにも時間がかかってしまって。周りのメンバーはみんな忙しそうに画面に向かっているので、『今質問したら手を止めさせて迷惑になる』と思うと、なかなか声をかけられませんでした。"
+    },
+    {
+      phase: 1,
+      phaseLabel: "段階1：これまでの出来事と気持ちの傾聴",
+      speaker: "therapist",
+      text: "周りの忙しさを気遣うあまり、分からないことがあっても一人で抱え込むしかない状況になっていったのですね。それはとても心細い時間だったと思います。"
+    },
+    {
+      phase: 1,
+      phaseLabel: "段階1：これまでの出来事と気持ちの傾聴",
+      speaker: "patient",
+      text: "昨日も、自分なりに調べて作った企画書のフォーマットが違っていて、指導役の先輩に一から直してもらいました。その瞬間、情けなさと申し訳なさで頭がいっぱいになって、『やっぱり自分は要領が悪くて、この部署には向いていない人間なんだ』と思い知りました。もう自分から意見を出したり提案したりするのはやめようと思います。"
+    },
+    {
+      phase: 1,
+      phaseLabel: "段階1：これまでの出来事と気持ちの傾聴",
+      speaker: "therapist",
+      text: "企画書の修正をきっかけに、「自分はこの部署に向いていない人間だ」という強い結論にまで結びついてしまったのですね。ここまでのお気持ちを丁寧に話してくださりありがとうございます。"
+    },
+
+    // フェーズ2：思い込みの外在化と新しい視点の発見（6ターン）
+    {
+      phase: 2,
+      phaseLabel: "段階2：思い込みの切り離しと別の視点の発見",
+      speaker: "therapist",
+      text: "ここまでのお話を伺っていて、あなたご自身の能力が低いというよりも、『最初から一人で完璧にこなさなければならない』という厳しい声が心の中にあって、その声が『質問＝迷惑だ』という眼鏡をかけさせているように見えました。その厳しい声は、いつ頃からあなたを追い詰めるようになったのでしょうか？"
+    },
+    {
+      phase: 2,
+      phaseLabel: "段階2：思い込みの切り離しと別の視点の発見",
+      speaker: "patient",
+      text: "確かに……異動初日に『中途半端なものは見せられない』と思った頃から、ずっと頭の中でその声が鳴っていた気がします。ミスをするたびに『ほら、やっぱりダメだ』と責められて、どんどん誰にも相談できなくなっていました。"
+    },
+    {
+      phase: 2,
+      phaseLabel: "段階2：思い込みの切り離しと別の視点の発見",
+      speaker: "therapist",
+      text: "その『完璧にやらなければという声』がずっと隣でささやいていたのですね。では少し視点を変えて、この1ヶ月の中で、その声が言っていることとは違う出来事や、先輩や同僚の反応が『思っていたのと違った瞬間』は何か思い当たりますか？"
+    },
+    {
+      phase: 2,
+      phaseLabel: "段階2：思い込みの切り離しと別の視点の発見",
+      speaker: "patient",
+      text: "あ……そう言われてみると、昨日企画書を直してくれた先輩は、別に怒っていたわけではなくて、『最初はみんなここでつまずくから大丈夫だよ。今度からは3割くらい書いた段階で見せてくれたら一緒に確認するよ』と言ってくれていました。私が申し訳なさでいっぱいになって、その言葉を聞き流していた気がします。"
+    },
+    {
+      phase: 2,
+      phaseLabel: "段階2：思い込みの切り離しと別の視点の発見",
+      speaker: "therapist",
+      text: "『最初はみんなつまずくから、3割の段階で見せてほしい』と先輩が声をかけてくれていたのですね。他にも、周囲のメンバーと関わる中で少しでも安心できた場面はありましたか？"
+    },
+    {
+      phase: 2,
+      phaseLabel: "段階2：思い込みの切り離しと別の視点の発見",
+      speaker: "patient",
+      text: "先週、用語の意味を思い切って隣の席の同僚に聞いたときも、『そこ分かりにくいですよね、私も最初は迷いました』と笑顔で資料を共有してくれました。私が勝手に『質問したら迷惑がられる』と決めつけていただけなのかもしれません。"
+    },
+
+    // フェーズ3：オルタナティブ・ストーリーの再構築と未来への広がり（6ターン）
+    {
+      phase: 3,
+      phaseLabel: "段階3：新しい物語（オルタナティブ・ストーリー）の構築",
+      speaker: "therapist",
+      text: "先輩や同僚の温かな反応に気づいた今、異動してからのこの1ヶ月間の出来事をもう一度新しい視点から振り返ってみると、どんな物語として語り直せそうでしょうか？"
+    },
+    {
+      phase: 3,
+      phaseLabel: "段階3：新しい物語（オルタナティブ・ストーリー）の構築",
+      speaker: "patient",
+      text: "振り返ってみると、私は『要領が悪くて向いていないダメな人間』だったのではなく、新しい環境で早くチームの力になりたいと一生懸命だったからこそ、一人で抱え込んで空回りしていただけなんだと思えます。フォーマットの間違いも、仕事を覚えるための大切な通過点でした。"
+    },
+    {
+      phase: 3,
+      phaseLabel: "段階3：新しい物語（オルタナティブ・ストーリー）の構築",
+      speaker: "therapist",
+      text: "『力になりたいと一生懸命だったからこそ空回りしていただけ』という捉え直しは、とても誠実で温かいですね。その新しい視点に立ったとき、明日からの職場での行動や周囲との関わり方はどのように変わりそうですか？"
+    },
+    {
+      phase: 3,
+      phaseLabel: "段階3：新しい物語（オルタナティブ・ストーリー）の構築",
+      speaker: "patient",
+      text: "これからは『完璧にやらなきゃという声』に振り回されて黙り込むのではなく、先輩が言ってくれたように3割くらい形になった段階で『方向性は合っていますか？』と相談してみようと思います。分からないことを早めに聞くことも、チームで仕事を進める大事な役割なんだと思えるようになりました。"
+    },
+    {
+      phase: 3,
+      phaseLabel: "段階3：新しい物語（オルタナティブ・ストーリー）の構築",
+      speaker: "therapist",
+      text: "一人で抱え込むスタイルから、周囲とすり合わせながら進めるスタイルへと大きな一歩を踏み出されましたね。さらにその先、半年後や1年後のご自身についてはどんな姿が思い浮かびますか？"
+    },
+    {
+      phase: 3,
+      phaseLabel: "段階3：新しい物語（オルタナティブ・ストーリー）の構築",
+      speaker: "patient",
+      text: "まずは周りの力を借りながら一つずつ企画を形にしていって、半年後には自分らしい提案もどんどん出せるようになっていたいです。そして将来新しいメンバーが異動してきたときには、今の先輩や同僚が私にしてくれたように、『最初はみんな迷うから大丈夫だよ』と自然に声をかけられる存在になりたいと思います。"
+    }
+  ];
+
+  let currentIdx = -1;
+  let lastPhase = 0;
+
+  function renderTurn(idx) {
+    const step = REFERENCE_DIALOGUE[idx];
+    const container = document.getElementById("chatMessages");
+
+    if (step.phase !== lastPhase) {
+      lastPhase = step.phase;
+      const div = document.createElement("div");
+      div.className = `phase-divider p${step.phase}`;
+      const span = document.createElement("span");
+      span.textContent = step.phaseLabel;
+      div.appendChild(span);
+      container.appendChild(div);
+    }
+
+    const row = document.createElement("div");
+    const isAltPatient = (step.phase === 3 && step.speaker === "patient");
+    row.className = `msg-row ${step.speaker} ${isAltPatient ? "alt-story" : ""}`;
+
+    const sender = document.createElement("div");
+    sender.className = "sender-name";
+    sender.textContent = step.speaker === "therapist" ? "セラピスト" : "相談者";
+
+    const bubble = document.createElement("div");
+    bubble.className = "bubble";
+    bubble.textContent = step.text;
+
+    row.appendChild(sender);
+    row.appendChild(bubble);
+
+    container.appendChild(row);
+    container.scrollTop = container.scrollHeight;
+  }
+
+  function updateUI() {
+    const total = REFERENCE_DIALOGUE.length;
+    const shown = currentIdx + 1;
+    document.getElementById("progressText").textContent = `${shown} / ${total} ターン表示中`;
+    document.getElementById("nextBtn").disabled = shown >= total;
+  }
+
+  function nextTurn() {
+    if (currentIdx + 1 >= REFERENCE_DIALOGUE.length) return;
+    currentIdx++;
+    renderTurn(currentIdx);
+    updateUI();
+  }
+
+  function showAllTurns() {
+    while (currentIdx + 1 < REFERENCE_DIALOGUE.length) {
+      currentIdx++;
+      renderTurn(currentIdx);
+    }
+    updateUI();
+  }
+
+  function resetTurns() {
+    currentIdx = -1;
+    lastPhase = 0;
+    document.getElementById("chatMessages").innerHTML = "";
+    nextTurn();
+  }
+
+  window.onload = () => {
+    resetTurns();
+  };
+</script>
+</body>
+</html>

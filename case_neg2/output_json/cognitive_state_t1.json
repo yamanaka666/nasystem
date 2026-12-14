@@ -1,0 +1,216 @@
+{
+  "time_step": 1,
+  "narrative": "ずっと行きたかった温泉旅行に、一番仲の良い友人を誘いました。『ぜひ行こう！』と返事が来て、二人で最高の思い出を作れるとすごく楽しみにしていたんです。",
+  "environment": "ずっと行きたかった温泉旅行に、一番仲の良い友人を誘いました。",
+  "action": "『ぜひ行こう！』と返事が来て、二人で最高の思い出を作れるとすごく楽しみにしていたんです。",
+  "impact": {
+    "ぜひ行こう！": -1.0,
+    "ずっと行きたかった": -1.0,
+    "一番仲の良い": -1.0,
+    "ずっと行きたかった温泉旅行に一番仲の良い友人を誘いました": 0.0,
+    "ぜひ行こうと": 0.0,
+    "休日の午後を使って": 1.0,
+    "おすすめの旅館や観光スポットをいくつか調べて": 1.0,
+    "喜んでもらえると思って": 1.0
+  },
+  "is_final_step": false,
+  "nodes": {
+    "C_1_1": {
+      "id": "C_1_1",
+      "label": "ぜひ行こう！",
+      "wrime_emotions": {
+        "joy": 0.04,
+        "sadness": 0.006,
+        "anticipation": 0.952,
+        "surprise": 0.003,
+        "anger": 0.002,
+        "fear": 0.002,
+        "disgust": 0.001,
+        "trust": 0.002
+      },
+      "activation": 1.0
+    },
+    "C_1_2": {
+      "id": "C_1_2",
+      "label": "ずっと行きたかった",
+      "wrime_emotions": {
+        "joy": 0.617,
+        "sadness": 0.014,
+        "anticipation": 0.348,
+        "surprise": 0.001,
+        "anger": 0.001,
+        "fear": 0.001,
+        "disgust": 0.001,
+        "trust": 0.001
+      },
+      "activation": 1.0
+    },
+    "C_1_3": {
+      "id": "C_1_3",
+      "label": "一番仲の良い",
+      "wrime_emotions": {
+        "joy": 0.84,
+        "sadness": 0.005,
+        "anticipation": 0.155,
+        "surprise": 0.001,
+        "anger": 0.001,
+        "fear": 0.001,
+        "disgust": 0.001,
+        "trust": 0.001
+      },
+      "activation": 1.0
+    },
+    "C_1_4": {
+      "id": "C_1_4",
+      "label": "ずっと行きたかった温泉旅行に一番仲の良い友人を誘いました",
+      "wrime_emotions": {
+        "joy": 0.849,
+        "sadness": 0.004,
+        "anticipation": 0.162,
+        "surprise": 0.001,
+        "anger": 0.001,
+        "fear": 0.001,
+        "disgust": 0.001,
+        "trust": 0.001
+      },
+      "activation": 1.0
+    },
+    "C_1_5": {
+      "id": "C_1_5",
+      "label": "ぜひ行こうと",
+      "wrime_emotions": {
+        "joy": 0.222,
+        "sadness": 0.005,
+        "anticipation": 0.776,
+        "surprise": 0.001,
+        "anger": 0.001,
+        "fear": 0.001,
+        "disgust": 0.001,
+        "trust": 0.001
+      },
+      "activation": 1.0
+    }
+  },
+  "edges": [
+    {
+      "source_id": "C_1_1",
+      "target_id": "C_1_5",
+      "weight": 0.8,
+      "layer": "FCM",
+      "reasoning": "『ぜひ行こう！』という返事が『ぜひ行こうと』という行動の意図を強化した。"
+    },
+    {
+      "source_id": "C_1_2",
+      "target_id": "C_1_4",
+      "weight": 0.7,
+      "layer": "FCM",
+      "reasoning": "『ずっと行きたかった』という感情が温泉旅行の誘いに対する期待を強化した。"
+    },
+    {
+      "source_id": "C_1_3",
+      "target_id": "C_1_4",
+      "weight": 0.6,
+      "layer": "FCM",
+      "reasoning": "『一番仲の良い』友人との関係が旅行の計画に対するポジティブな期待を強化した。"
+    },
+    {
+      "source_id": "EF_anticipation",
+      "target_id": "C_1_5",
+      "weight": 0.85,
+      "layer": "EF",
+      "reasoning": "旅行への期待感が『ぜひ行こうと』という行動の意図を強化した。"
+    },
+    {
+      "source_id": "EF_joy",
+      "target_id": "C_1_4",
+      "weight": 0.75,
+      "layer": "EF",
+      "reasoning": "喜びの感情が温泉旅行の計画に対するポジティブな評価を強化した。"
+    }
+  ],
+  "intervention": {
+    "target_time_step": 1,
+    "detected_loops": [],
+    "edge_perturbations": [
+      {
+        "source_id": "EF_anticipation",
+        "target_id": "C_1_5",
+        "layer": "EF",
+        "old_weight": 0.85,
+        "new_weight": 0.663,
+        "delta_weight": -0.187,
+        "reason": "【偏り検知】感情フィルター（EF_anticipation）による「ぜひ行こうと」への過剰バイアス緩和",
+        "is_seed": true,
+        "hop_distance": 0
+      },
+      {
+        "source_id": "EF_joy",
+        "target_id": "C_1_4",
+        "layer": "EF",
+        "old_weight": 0.75,
+        "new_weight": 0.585,
+        "delta_weight": -0.165,
+        "reason": "【偏り検知】感情フィルター（EF_joy）による「ずっと行きたかった温泉旅行に一番仲の良い友人を誘いました」への過剰バイアス緩和",
+        "is_seed": true,
+        "hop_distance": 0
+      },
+      {
+        "source_id": "C_1_1",
+        "target_id": "C_1_5",
+        "layer": "FCM",
+        "old_weight": 0.8,
+        "new_weight": 0.624,
+        "delta_weight": -0.176,
+        "reason": "【偏り検知】感情フィルター（EF_anticipation）による「ぜひ行こうと」への過剰バイアス緩和",
+        "is_seed": false,
+        "hop_distance": 1
+      },
+      {
+        "source_id": "C_1_2",
+        "target_id": "C_1_4",
+        "layer": "FCM",
+        "old_weight": 0.7,
+        "new_weight": 0.546,
+        "delta_weight": -0.154,
+        "reason": "【偏り検知】感情フィルター（EF_joy）による「ずっと行きたかった温泉旅行に一番仲の良い友人を誘いました」への過剰バイアス緩和",
+        "is_seed": false,
+        "hop_distance": 1
+      },
+      {
+        "source_id": "C_1_3",
+        "target_id": "C_1_4",
+        "layer": "FCM",
+        "old_weight": 0.6,
+        "new_weight": 0.468,
+        "delta_weight": -0.132,
+        "reason": "【偏り検知】感情フィルター（EF_joy）による「ずっと行きたかった温泉旅行に一番仲の良い友人を誘いました」への過剰バイアス緩和",
+        "is_seed": false,
+        "hop_distance": 1
+      }
+    ],
+    "node_activation_before": {
+      "C_1_1": 0.0503,
+      "C_1_2": 0.0503,
+      "C_1_3": 0.0503,
+      "C_1_4": 0.6036,
+      "C_1_5": 0.6406
+    },
+    "node_activation_after": {
+      "C_1_1": 0.0503,
+      "C_1_2": 0.0503,
+      "C_1_3": 0.0503,
+      "C_1_4": 0.5076,
+      "C_1_5": 0.5396
+    },
+    "activation_diff": {
+      "C_1_1": 0.0,
+      "C_1_2": 0.0,
+      "C_1_3": 0.0,
+      "C_1_4": -0.096,
+      "C_1_5": -0.101
+    },
+    "reconstructed_narrative": "ずっと行きたかった温泉旅行に、一番仲の良い友人を誘いました。彼が『ぜひ行こう！』と言ってくれて嬉しかったです。もちろん、旅行が楽しみなのは変わらないですが、友人との時間を大切にしながら、どんな思い出ができるかを自然に楽しみにしています。",
+    "intervention_summary": "感情フィルターのバイアスが緩和されたことで、過度な期待や興奮が和らぎ、旅行に対する自然な楽しみと友人との関係を大切にする視点が強調されました。これにより、出来事に対する柔軟で現実的な期待が形成され、過剰な感情の高まりが抑えられています。",
+    "bias_severity_score": 0.0
+  }
+}

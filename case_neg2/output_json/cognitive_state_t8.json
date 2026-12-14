@@ -1,0 +1,207 @@
+{
+  "time_step": 8,
+  "narrative": "結局、人を信じて期待するから傷つくんです。これからは誰とも深く関わらず、一人で行動する方がずっと楽だし安全だと思いました。",
+  "environment": "結局、人を信じて期待するから傷つくんです。",
+  "action": "これからは誰とも深く関わらず、一人で行動する方がずっと楽だし安全だと思いました。",
+  "impact": {},
+  "is_final_step": true,
+  "nodes": {
+    "C_8_1": {
+      "id": "C_8_1",
+      "label": "人を信じて",
+      "wrime_emotions": {
+        "joy": 0.013,
+        "sadness": 0.035,
+        "anticipation": 0.962,
+        "surprise": 0.002,
+        "anger": 0.001,
+        "fear": 0.008,
+        "disgust": 0.005,
+        "trust": 0.003
+      },
+      "activation": 1.0
+    },
+    "C_8_2": {
+      "id": "C_8_2",
+      "label": "人を信じて期待するから",
+      "wrime_emotions": {
+        "joy": 0.008,
+        "sadness": 0.899,
+        "anticipation": 0.05,
+        "surprise": 0.002,
+        "anger": 0.001,
+        "fear": 0.03,
+        "disgust": 0.023,
+        "trust": 0.001
+      },
+      "activation": 1.0
+    },
+    "C_8_3": {
+      "id": "C_8_3",
+      "label": "結局人を信じて期待するから傷つくんです",
+      "wrime_emotions": {
+        "joy": 0.009,
+        "sadness": 0.896,
+        "anticipation": 0.071,
+        "surprise": 0.001,
+        "anger": 0.001,
+        "fear": 0.023,
+        "disgust": 0.017,
+        "trust": 0.002
+      },
+      "activation": 1.0
+    },
+    "C_8_4": {
+      "id": "C_8_4",
+      "label": "これからは誰とも深く",
+      "wrime_emotions": {
+        "joy": 0.014,
+        "sadness": 0.06,
+        "anticipation": 0.925,
+        "surprise": 0.001,
+        "anger": 0.001,
+        "fear": 0.016,
+        "disgust": 0.012,
+        "trust": 0.003
+      },
+      "activation": 1.0
+    },
+    "C_8_5": {
+      "id": "C_8_5",
+      "label": "これからは誰とも深く関わらず",
+      "wrime_emotions": {
+        "joy": 0.012,
+        "sadness": 0.068,
+        "anticipation": 0.92,
+        "surprise": 0.001,
+        "anger": 0.001,
+        "fear": 0.013,
+        "disgust": 0.011,
+        "trust": 0.003
+      },
+      "activation": 1.0
+    }
+  },
+  "edges": [
+    {
+      "source_id": "C_8_1",
+      "target_id": "C_8_2",
+      "weight": 0.9,
+      "layer": "FCM",
+      "reasoning": "人を信じることが期待を生み、それが次の認知ノードに強く影響しているため"
+    },
+    {
+      "source_id": "C_8_2",
+      "target_id": "C_8_3",
+      "weight": 0.95,
+      "layer": "FCM",
+      "reasoning": "期待が裏切られることで傷つくという因果関係が強く結びついているため"
+    },
+    {
+      "source_id": "C_8_4",
+      "target_id": "C_8_5",
+      "weight": 0.85,
+      "layer": "FCM",
+      "reasoning": "深く関わらないという決意が次の行動の選択に強く影響しているため"
+    },
+    {
+      "source_id": "EF_sadness",
+      "target_id": "C_8_3",
+      "weight": 0.9,
+      "layer": "EF",
+      "reasoning": "悲しみの感情が人を信じて期待することが傷つく原因であるという認知を強化しているため"
+    },
+    {
+      "source_id": "EF_anticipation",
+      "target_id": "C_8_5",
+      "weight": 0.8,
+      "layer": "EF",
+      "reasoning": "期待の感情が新しい行動方針を前向きに捉えることを助けているため"
+    }
+  ],
+  "intervention": {
+    "target_time_step": 8,
+    "detected_loops": [],
+    "edge_perturbations": [
+      {
+        "source_id": "EF_sadness",
+        "target_id": "C_8_3",
+        "layer": "EF",
+        "old_weight": 0.9,
+        "new_weight": 0.702,
+        "delta_weight": -0.198,
+        "reason": "【偏り検知】感情フィルター（EF_sadness）による「結局人を信じて期待するから傷つくんです」への過剰バイアス緩和",
+        "is_seed": true,
+        "hop_distance": 0
+      },
+      {
+        "source_id": "EF_anticipation",
+        "target_id": "C_8_5",
+        "layer": "EF",
+        "old_weight": 0.8,
+        "new_weight": 0.624,
+        "delta_weight": -0.176,
+        "reason": "【偏り検知】感情フィルター（EF_anticipation）による「これからは誰とも深く関わらず」への過剰バイアス緩和",
+        "is_seed": true,
+        "hop_distance": 0
+      },
+      {
+        "source_id": "C_8_2",
+        "target_id": "C_8_3",
+        "layer": "FCM",
+        "old_weight": 0.95,
+        "new_weight": 0.741,
+        "delta_weight": -0.209,
+        "reason": "【偏り検知】感情フィルター（EF_sadness）による「結局人を信じて期待するから傷つくんです」への過剰バイアス緩和",
+        "is_seed": false,
+        "hop_distance": 1
+      },
+      {
+        "source_id": "C_8_4",
+        "target_id": "C_8_5",
+        "layer": "FCM",
+        "old_weight": 0.85,
+        "new_weight": 0.663,
+        "delta_weight": -0.187,
+        "reason": "【偏り検知】感情フィルター（EF_anticipation）による「これからは誰とも深く関わらず」への過剰バイアス緩和",
+        "is_seed": false,
+        "hop_distance": 1
+      },
+      {
+        "source_id": "C_8_1",
+        "target_id": "C_8_2",
+        "layer": "FCM",
+        "old_weight": 0.9,
+        "new_weight": 0.791,
+        "delta_weight": -0.109,
+        "reason": "シード「結局人を信じて期待するから傷つくんです」の緩和に伴う波及（距離1）",
+        "is_seed": false,
+        "hop_distance": 1
+      }
+    ],
+    "node_activation_before": {
+      "C_8_1": 0.0503,
+      "C_8_2": 0.184,
+      "C_8_3": 0.7336,
+      "C_8_4": 0.0503,
+      "C_8_5": 0.6273
+    },
+    "node_activation_after": {
+      "C_8_1": 0.0503,
+      "C_8_2": 0.1688,
+      "C_8_3": 0.6225,
+      "C_8_4": 0.0503,
+      "C_8_5": 0.5274
+    },
+    "activation_diff": {
+      "C_8_1": 0.0,
+      "C_8_2": -0.0152,
+      "C_8_3": -0.1111,
+      "C_8_4": 0.0,
+      "C_8_5": -0.0999
+    },
+    "reconstructed_narrative": "過去に期待して裏切られた経験は確かにあったけれど、それが今の関係に必ずしも影響を与えるわけではないと感じています。友人とのやり取りが途絶えたことは残念ですが、彼も私の冷たい返信に戸惑っていたのかもしれません。これからは、お互いに忙しい時期もあることを理解し、次に会う時にはもっと素直に話せるように心がけたいです。",
+    "intervention_summary": "感情フィルターの悲しみや期待に関する過剰なバイアスが緩和されたことで、過去の経験が現在の関係に与える影響を柔軟に捉えることができるようになりました。これにより、友人との関係を再構築する意欲が自然に湧き上がり、次回の対話に向けて前向きな姿勢を持つことができています。",
+    "bias_severity_score": 0.0
+  }
+}
