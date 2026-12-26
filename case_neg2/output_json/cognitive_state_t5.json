@@ -1,90 +1,93 @@
 {
   "time_step": 5,
-  "narrative": "2日後に友人から『ごめん、バタバタしてて遅くなった！旅館どこも良さそうだね』と連絡が来ました。でも、怒りが収まらず、『今さら謝られても遅い』と感じて、『別に無理して行かなくていいよ』と冷たく返してしまいました。",
-  "environment": "2日後に友人から『ごめん、バタバタしてて遅くなった！",
-  "action": "でも、怒りが収まらず、『今さら謝られても遅い』と感じて、『別に無理して行かなくていいよ』と冷たく返してしまいました。",
+  "narrative": "これ以上チームに迷惑をかけたくなくて、連係のコツをメンバーに聞くことができませんでした。代わりに練習後も一人で残って遅くまで自主練をしましたが、疲労が溜まって翌日の動きはさらに悪くなってしまいました。",
+  "environment": "これ以上チームに迷惑をかけたくなくて、連係のコツをメンバーに聞くことができませんでした。",
+  "action": "代わりに練習後も一人で残って遅くまで自主練をしましたが、疲労が溜まって翌日の動きはさらに悪くなってしまいました。",
   "impact": {
-    "ごめん、バタバタしてて遅くなった！旅館どこも良さそうだね": 0.0,
-    "今さら謝られても遅い": 0.0,
-    "別に無理して行かなくていいよ": 0.0,
-    "ごめんバタバタしてて遅く": 0.0,
-    "2日後に友人からごめんバタバタしてて遅くなった": 0.0,
-    "そういう": 1.0
+    "これ以上チームに迷惑をかけたく": -1.0,
+    "一人で残って": 0.0,
+    "遅くまで": -1.0,
+    "疲労が溜まって": -1.0,
+    "さらに悪く": -1.0,
+    "またミスをして": 1.0,
+    "ボールが来ても": 1.0,
+    "消極的な": 1.0,
+    "その結果チーム全体の動きが噛み合わなく": 1.0
   },
   "is_final_step": false,
   "nodes": {
     "C_5_1": {
       "id": "C_5_1",
-      "label": "ごめん、バタバタしてて遅くなった！旅館どこも良さそうだね",
+      "label": "これ以上チームに迷惑をかけたく",
       "wrime_emotions": {
         "joy": 0.005,
-        "sadness": 0.276,
+        "sadness": 0.839,
         "anticipation": 0.003,
-        "surprise": 0.039,
-        "anger": 0.459,
-        "fear": 0.036,
-        "disgust": 0.177,
-        "trust": 0.004
+        "surprise": 0.003,
+        "anger": 0.003,
+        "fear": 0.161,
+        "disgust": 0.006,
+        "trust": 0.001
       },
       "activation": 1.0
     },
     "C_5_2": {
       "id": "C_5_2",
-      "label": "今さら謝られても遅い",
+      "label": "一人で残って",
       "wrime_emotions": {
-        "joy": 0.004,
-        "sadness": 0.18,
+        "joy": 0.007,
+        "sadness": 0.96,
         "anticipation": 0.004,
-        "surprise": 0.028,
-        "anger": 0.535,
-        "fear": 0.026,
-        "disgust": 0.198,
-        "trust": 0.004
+        "surprise": 0.004,
+        "anger": 0.002,
+        "fear": 0.025,
+        "disgust": 0.005,
+        "trust": 0.001
       },
       "activation": 1.0
     },
     "C_5_3": {
       "id": "C_5_3",
-      "label": "別に無理して行かなくていいよ",
+      "label": "遅くまで",
       "wrime_emotions": {
-        "joy": 0.005,
-        "sadness": 0.135,
+        "joy": 0.007,
+        "sadness": 0.96,
         "anticipation": 0.004,
-        "surprise": 0.039,
-        "anger": 0.52,
-        "fear": 0.029,
-        "disgust": 0.249,
-        "trust": 0.004
+        "surprise": 0.004,
+        "anger": 0.002,
+        "fear": 0.024,
+        "disgust": 0.005,
+        "trust": 0.001
       },
       "activation": 1.0
     },
     "C_5_4": {
       "id": "C_5_4",
-      "label": "ごめんバタバタしてて遅く",
+      "label": "疲労が溜まって",
       "wrime_emotions": {
-        "joy": 0.003,
-        "sadness": 0.634,
-        "anticipation": 0.002,
-        "surprise": 0.015,
-        "anger": 0.16,
-        "fear": 0.02,
-        "disgust": 0.136,
-        "trust": 0.002
+        "joy": 0.006,
+        "sadness": 0.964,
+        "anticipation": 0.004,
+        "surprise": 0.004,
+        "anger": 0.003,
+        "fear": 0.021,
+        "disgust": 0.007,
+        "trust": 0.001
       },
       "activation": 1.0
     },
     "C_5_5": {
       "id": "C_5_5",
-      "label": "2日後に友人からごめんバタバタしてて遅くなった",
+      "label": "さらに悪く",
       "wrime_emotions": {
-        "joy": 0.004,
-        "sadness": 0.227,
-        "anticipation": 0.003,
-        "surprise": 0.031,
-        "anger": 0.468,
-        "fear": 0.034,
-        "disgust": 0.213,
-        "trust": 0.004
+        "joy": 0.006,
+        "sadness": 0.967,
+        "anticipation": 0.004,
+        "surprise": 0.004,
+        "anger": 0.003,
+        "fear": 0.017,
+        "disgust": 0.007,
+        "trust": 0.001
       },
       "activation": 1.0
     }
@@ -92,31 +95,31 @@
   "edges": [
     {
       "source_id": "C_5_1",
-      "target_id": "C_5_2",
-      "weight": 0.6,
-      "layer": "FCM",
-      "reasoning": "友人からの謝罪が遅れたことに対する不満が、謝罪を受け入れられない感情に繋がっている。"
-    },
-    {
-      "source_id": "C_5_2",
-      "target_id": "C_5_3",
+      "target_id": "C_5_4",
       "weight": 0.7,
       "layer": "FCM",
-      "reasoning": "謝罪を受け入れられない感情が、友人との旅行を断る行動に繋がっている。"
+      "reasoning": "チームに迷惑をかけたくないという思いが、一人での練習を選択し、結果的に疲労を溜めることに繋がった。"
     },
     {
-      "source_id": "EF_anger",
-      "target_id": "C_5_2",
+      "source_id": "C_5_4",
+      "target_id": "C_5_5",
+      "weight": 0.8,
+      "layer": "FCM",
+      "reasoning": "疲労が溜まることで、翌日の動きがさらに悪くなるという因果関係がある。"
+    },
+    {
+      "source_id": "EF_sadness",
+      "target_id": "C_5_1",
       "weight": 0.8,
       "layer": "EF",
-      "reasoning": "怒りの感情が、謝罪を受け入れられないという認知を強化している。"
+      "reasoning": "悲しみの感情が、チームに迷惑をかけたくないという認知を強化し、行動を制限する方向に働いた。"
     },
     {
-      "source_id": "EF_anger",
-      "target_id": "C_5_3",
-      "weight": 0.75,
+      "source_id": "EF_sadness",
+      "target_id": "C_5_4",
+      "weight": 0.7,
       "layer": "EF",
-      "reasoning": "怒りの感情が、友人との旅行を断るという認知を強化している。"
+      "reasoning": "悲しみの感情が、疲労の蓄積をより強く意識させる方向に働いた。"
     }
   ],
   "intervention": {
@@ -124,73 +127,73 @@
     "detected_loops": [],
     "edge_perturbations": [
       {
-        "source_id": "EF_anger",
-        "target_id": "C_5_2",
+        "source_id": "EF_sadness",
+        "target_id": "C_5_1",
         "layer": "EF",
         "old_weight": 0.8,
         "new_weight": 0.624,
         "delta_weight": -0.176,
-        "reason": "【偏り検知】感情フィルター（EF_anger）による「今さら謝られても遅い」への過剰バイアス緩和",
+        "reason": "【偏り検知】感情フィルター（EF_sadness）による「これ以上チームに迷惑をかけたく」への過剰バイアス緩和",
         "is_seed": true,
         "hop_distance": 0
       },
       {
-        "source_id": "EF_anger",
-        "target_id": "C_5_3",
+        "source_id": "EF_sadness",
+        "target_id": "C_5_4",
         "layer": "EF",
-        "old_weight": 0.75,
-        "new_weight": 0.585,
-        "delta_weight": -0.165,
-        "reason": "【偏り検知】感情フィルター（EF_anger）による「別に無理して行かなくていいよ」への過剰バイアス緩和",
+        "old_weight": 0.7,
+        "new_weight": 0.546,
+        "delta_weight": -0.154,
+        "reason": "【偏り検知】感情フィルター（EF_sadness）による「疲労が溜まって」への過剰バイアス緩和",
         "is_seed": true,
         "hop_distance": 0
       },
       {
-        "source_id": "C_5_2",
-        "target_id": "C_5_3",
+        "source_id": "C_5_1",
+        "target_id": "C_5_4",
         "layer": "FCM",
         "old_weight": 0.7,
         "new_weight": 0.546,
         "delta_weight": -0.154,
-        "reason": "【偏り検知】感情フィルター（EF_anger）による「別に無理して行かなくていいよ」への過剰バイアス緩和",
+        "reason": "【偏り検知】感情フィルター（EF_sadness）による「疲労が溜まって」への過剰バイアス緩和",
         "is_seed": false,
         "hop_distance": 1
       },
       {
-        "source_id": "C_5_1",
-        "target_id": "C_5_2",
+        "source_id": "C_5_4",
+        "target_id": "C_5_5",
         "layer": "FCM",
-        "old_weight": 0.6,
-        "new_weight": 0.468,
-        "delta_weight": -0.132,
-        "reason": "【偏り検知】感情フィルター（EF_anger）による「今さら謝られても遅い」への過剰バイアス緩和",
+        "old_weight": 0.8,
+        "new_weight": 0.677,
+        "delta_weight": -0.123,
+        "reason": "シード「疲労が溜まって」の緩和に伴う波及（距離1）",
         "is_seed": false,
         "hop_distance": 1
       }
     ],
     "node_activation_before": {
-      "C_5_1": 0.0503,
-      "C_5_2": 0.4231,
-      "C_5_3": 0.5652,
-      "C_5_4": 0.0503,
-      "C_5_5": 0.0503
+      "C_5_1": 0.5468,
+      "C_5_2": 0.0503,
+      "C_5_3": 0.0503,
+      "C_5_4": 0.6989,
+      "C_5_5": 0.4619
     },
     "node_activation_after": {
-      "C_5_1": 0.0503,
-      "C_5_2": 0.3482,
-      "C_5_3": 0.4472,
-      "C_5_4": 0.0503,
-      "C_5_5": 0.0503
+      "C_5_1": 0.453,
+      "C_5_2": 0.0503,
+      "C_5_3": 0.0503,
+      "C_5_4": 0.5733,
+      "C_5_5": 0.3637
     },
     "activation_diff": {
-      "C_5_1": 0.0,
-      "C_5_2": -0.0749,
-      "C_5_3": -0.118,
-      "C_5_4": 0.0,
-      "C_5_5": 0.0
+      "C_5_1": -0.0938,
+      "C_5_2": 0.0,
+      "C_5_3": 0.0,
+      "C_5_4": -0.1256,
+      "C_5_5": -0.0982
     },
-    "reconstructed_narrative": "友人からの連絡が来たとき、以前は怒りが湧いてきていましたが、今は彼も忙しかったんだろうなと思えるようになりました。彼が謝ってくれたことを素直に受け止めて、次の機会に一緒に楽しめるようにしたいです。",
-    "intervention_summary": "感情フィルター（EF_anger）が緩和され、『今さら謝られても遅い』や『別に無理して行かなくていいよ』への過剰なバイアスが低下したことで、友人の謝罪を素直に受け入れ、次の機会を楽しむ選択肢が自然に浮かび上がりました。",
+    "reconstructed_narrative": "練習中に失点したときは少し焦りましたが、キャプテンが声をかけてくれて、チームとして改善するチャンスを感じました。ミスを恐れるよりも、次にどう活かせるかを考えながら、チームの流れに乗ってプレーしていこうと思います。これからは仲間と連携を深めるために、もっと積極的にコミュニケーションを取っていきたいです。",
+    "intervention_summary": "感情フィルターによる過剰な悲しみのバイアスが緩和され、チームに迷惑をかけることへの恐れが減少しました。それにより、ミスを恐れずに次のステップを考える余裕が生まれ、チームとのコミュニケーションを積極的に取る選択肢が自然に浮かび上がりました。",
     "bias_severity_score": 0.0
   }
 }

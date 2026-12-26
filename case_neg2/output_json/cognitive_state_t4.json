@@ -1,131 +1,125 @@
 {
   "time_step": 4,
-  "narrative": "その夜、SNSを開いたら友人が別の友達とカフェに行っている写真を投稿していたんです。それを見た瞬間、『私への返信は後回しにして他の人と遊んでいる、私は軽く見られているんだ』と強い怒りと裏切られた気持ちになりました。",
-  "environment": "その夜、SNSを開いたら友人が別の友達とカフェに行っている写真を投稿していたんです。",
-  "action": "それを見た瞬間、『私への返信は後回しにして他の人と遊んでいる、私は軽く見られているんだ』と強い怒りと裏切られた気持ちになりました。",
+  "narrative": "キャプテンの声は落ち着いていましたが、他のメンバーがため息をついたように見えて、『みんな私にイライラしているんだ』と痛感しました。こんな簡単な連係もできない自分に腹が立ち、焦りで頭が真っ白になりました。",
+  "environment": "キャプテンの声は落ち着いていましたが、他のメンバーがため息をついたように見えて、『みんな私にイライラしているんだ』と痛感しました。",
+  "action": "こんな簡単な連係もできない自分に腹が立ち、焦りで頭が真っ白になりました。",
   "impact": {
-    "私への返信は後回しにして他の人と遊んでいる、私は軽く見られているんだ": 0.0,
-    "SNSを開いたら": -1.0,
-    "友人が別の友達とカフェに行っている": 0.0,
-    "それを見た": 0.0,
-    "私への返信は後回しにして": 0.0,
-    "ごめん、バタバタしてて遅くなった！旅館どこも良さそうだね": 1.0,
-    "今さら謝られても遅い": 1.0,
-    "ごめんバタバタしてて遅く": 1.0
+    "みんな私にイライラしているんだ": -1.0,
+    "キャプテンの声は落ち着いていましたが": 0.0,
+    "ため息をついたように": 0.0,
+    "こんな簡単な連係もできない": -1.0,
+    "真っ白に": -1.0,
+    "これ以上チームに迷惑をかけたく": 1.0,
+    "遅くまで": 1.0,
+    "疲労が溜まって": 1.0,
+    "さらに悪く": 1.0
   },
   "is_final_step": false,
   "nodes": {
     "C_4_1": {
       "id": "C_4_1",
-      "label": "私への返信は後回しにして他の人と遊んでいる、私は軽く見られているんだ",
+      "label": "みんな私にイライラしているんだ",
       "wrime_emotions": {
-        "joy": 0.004,
-        "sadness": 0.698,
-        "anticipation": 0.005,
-        "surprise": 0.007,
-        "anger": 0.164,
-        "fear": 0.006,
-        "disgust": 0.138,
-        "trust": 0.002
+        "joy": 0.002,
+        "sadness": 0.852,
+        "anticipation": 0.002,
+        "surprise": 0.009,
+        "anger": 0.042,
+        "fear": 0.03,
+        "disgust": 0.039,
+        "trust": 0.001
       },
       "activation": 1.0
     },
     "C_4_2": {
       "id": "C_4_2",
-      "label": "SNSを開いたら",
+      "label": "キャプテンの声は落ち着いていましたが",
       "wrime_emotions": {
-        "joy": 0.004,
-        "sadness": 0.719,
-        "anticipation": 0.004,
-        "surprise": 0.009,
-        "anger": 0.145,
-        "fear": 0.006,
-        "disgust": 0.136,
-        "trust": 0.002
+        "joy": 0.002,
+        "sadness": 0.843,
+        "anticipation": 0.003,
+        "surprise": 0.008,
+        "anger": 0.057,
+        "fear": 0.023,
+        "disgust": 0.044,
+        "trust": 0.001
       },
       "activation": 1.0
     },
     "C_4_3": {
       "id": "C_4_3",
-      "label": "友人が別の友達とカフェに行っている",
+      "label": "ため息をついたように",
       "wrime_emotions": {
-        "joy": 0.004,
-        "sadness": 0.401,
-        "anticipation": 0.005,
-        "surprise": 0.011,
-        "anger": 0.32,
-        "fear": 0.007,
-        "disgust": 0.207,
-        "trust": 0.002
+        "joy": 0.002,
+        "sadness": 0.893,
+        "anticipation": 0.002,
+        "surprise": 0.009,
+        "anger": 0.03,
+        "fear": 0.027,
+        "disgust": 0.029,
+        "trust": 0.001
       },
       "activation": 1.0
     },
     "C_4_4": {
       "id": "C_4_4",
-      "label": "それを見た",
+      "label": "こんな簡単な連係もできない",
       "wrime_emotions": {
-        "joy": 0.004,
-        "sadness": 0.517,
-        "anticipation": 0.005,
-        "surprise": 0.01,
-        "anger": 0.298,
-        "fear": 0.007,
-        "disgust": 0.155,
-        "trust": 0.002
+        "joy": 0.002,
+        "sadness": 0.858,
+        "anticipation": 0.002,
+        "surprise": 0.008,
+        "anger": 0.037,
+        "fear": 0.034,
+        "disgust": 0.032,
+        "trust": 0.001
       },
       "activation": 1.0
     },
     "C_4_5": {
       "id": "C_4_5",
-      "label": "私への返信は後回しにして",
+      "label": "真っ白に",
       "wrime_emotions": {
-        "joy": 0.004,
-        "sadness": 0.601,
-        "anticipation": 0.005,
-        "surprise": 0.008,
-        "anger": 0.212,
-        "fear": 0.007,
-        "disgust": 0.165,
-        "trust": 0.002
+        "joy": 0.002,
+        "sadness": 0.88,
+        "anticipation": 0.002,
+        "surprise": 0.009,
+        "anger": 0.014,
+        "fear": 0.059,
+        "disgust": 0.017,
+        "trust": 0.001
       },
       "activation": 1.0
     }
   },
   "edges": [
     {
-      "source_id": "C_4_2",
-      "target_id": "C_4_1",
-      "weight": -0.8,
+      "source_id": "C_4_1",
+      "target_id": "C_4_4",
+      "weight": -0.9,
       "layer": "FCM",
-      "reasoning": "SNSを開いたことで、友人が他の人と遊んでいることに気づき、軽く見られているという認知が弱化した。"
-    },
-    {
-      "source_id": "C_4_3",
-      "target_id": "C_4_1",
-      "weight": 0.7,
-      "layer": "FCM",
-      "reasoning": "友人が別の友達とカフェに行っていることが、私への返信が後回しにされているという認知を強化した。"
+      "reasoning": "『みんな私にイライラしているんだ』という認知が『こんな簡単な連係もできない』という自己評価を弱めた。"
     },
     {
       "source_id": "C_4_4",
-      "target_id": "C_4_1",
-      "weight": 0.6,
+      "target_id": "C_4_5",
+      "weight": -0.8,
       "layer": "FCM",
-      "reasoning": "それを見たことで、軽く見られているという認知が強化された。"
+      "reasoning": "『こんな簡単な連係もできない』という認知が『真っ白に』という状態を弱めた。"
     },
     {
       "source_id": "EF_sadness",
       "target_id": "C_4_1",
-      "weight": 0.7,
+      "weight": 0.85,
       "layer": "EF",
-      "reasoning": "悲しみの感情が、軽く見られているという認知を強化した。"
+      "reasoning": "悲しみの感情が『みんな私にイライラしているんだ』という認知を強く受け止めさせた。"
     },
     {
-      "source_id": "EF_anger",
-      "target_id": "C_4_1",
-      "weight": 0.5,
+      "source_id": "EF_sadness",
+      "target_id": "C_4_4",
+      "weight": 0.8,
       "layer": "EF",
-      "reasoning": "怒りの感情が、軽く見られているという認知を強化した。"
+      "reasoning": "悲しみの感情が『こんな簡単な連係もできない』という認知を強く受け止めさせた。"
     }
   ],
   "intervention": {
@@ -136,81 +130,70 @@
         "source_id": "EF_sadness",
         "target_id": "C_4_1",
         "layer": "EF",
-        "old_weight": 0.7,
-        "new_weight": 0.546,
-        "delta_weight": -0.154,
-        "reason": "【偏り検知】感情フィルター（EF_sadness）による「私への返信は後回しにして他の人と遊んでいる、私は軽く見られているんだ」への過剰バイアス緩和",
+        "old_weight": 0.85,
+        "new_weight": 0.663,
+        "delta_weight": -0.187,
+        "reason": "【偏り検知】感情フィルター（EF_sadness）による「みんな私にイライラしているんだ」への過剰バイアス緩和",
         "is_seed": true,
         "hop_distance": 0
       },
       {
-        "source_id": "C_4_2",
-        "target_id": "C_4_1",
-        "layer": "FCM",
-        "old_weight": -0.8,
-        "new_weight": -0.624,
-        "delta_weight": 0.176,
-        "reason": "【偏り検知】感情フィルター（EF_sadness）による「私への返信は後回しにして他の人と遊んでいる、私は軽く見られているんだ」への過剰バイアス緩和",
-        "is_seed": false,
-        "hop_distance": 1
+        "source_id": "EF_sadness",
+        "target_id": "C_4_4",
+        "layer": "EF",
+        "old_weight": 0.8,
+        "new_weight": 0.624,
+        "delta_weight": -0.176,
+        "reason": "【偏り検知】感情フィルター（EF_sadness）による「こんな簡単な連係もできない」への過剰バイアス緩和",
+        "is_seed": true,
+        "hop_distance": 0
       },
       {
-        "source_id": "C_4_3",
-        "target_id": "C_4_1",
+        "source_id": "C_4_1",
+        "target_id": "C_4_4",
         "layer": "FCM",
-        "old_weight": 0.7,
-        "new_weight": 0.546,
-        "delta_weight": -0.154,
-        "reason": "【偏り検知】感情フィルター（EF_sadness）による「私への返信は後回しにして他の人と遊んでいる、私は軽く見られているんだ」への過剰バイアス緩和",
+        "old_weight": -0.9,
+        "new_weight": -0.702,
+        "delta_weight": 0.198,
+        "reason": "【偏り検知】感情フィルター（EF_sadness）による「こんな簡単な連係もできない」への過剰バイアス緩和",
         "is_seed": false,
         "hop_distance": 1
       },
       {
         "source_id": "C_4_4",
-        "target_id": "C_4_1",
+        "target_id": "C_4_5",
         "layer": "FCM",
-        "old_weight": 0.6,
-        "new_weight": 0.468,
-        "delta_weight": -0.132,
-        "reason": "【偏り検知】感情フィルター（EF_sadness）による「私への返信は後回しにして他の人と遊んでいる、私は軽く見られているんだ」への過剰バイアス緩和",
-        "is_seed": false,
-        "hop_distance": 1
-      },
-      {
-        "source_id": "EF_anger",
-        "target_id": "C_4_1",
-        "layer": "EF",
-        "old_weight": 0.5,
-        "new_weight": 0.39,
-        "delta_weight": -0.11,
-        "reason": "【偏り検知】感情フィルター（EF_sadness）による「私への返信は後回しにして他の人と遊んでいる、私は軽く見られているんだ」への過剰バイアス緩和",
+        "old_weight": -0.8,
+        "new_weight": -0.677,
+        "delta_weight": 0.123,
+        "reason": "シード「こんな簡単な連係もできない」の緩和に伴う波及（距離1）",
         "is_seed": false,
         "hop_distance": 1
       }
     ],
     "node_activation_before": {
-      "C_4_1": 0.5436,
+      "C_4_1": 0.5393,
       "C_4_2": 0.0503,
       "C_4_3": 0.0503,
-      "C_4_4": 0.0503,
+      "C_4_4": 0.1666,
       "C_4_5": 0.0503
     },
     "node_activation_after": {
-      "C_4_1": 0.4508,
+      "C_4_1": 0.4463,
       "C_4_2": 0.0503,
       "C_4_3": 0.0503,
-      "C_4_4": 0.0503,
+      "C_4_4": 0.179,
       "C_4_5": 0.0503
     },
     "activation_diff": {
-      "C_4_1": -0.0928,
+      "C_4_1": -0.093,
       "C_4_2": 0.0,
       "C_4_3": 0.0,
-      "C_4_4": 0.0,
+      "C_4_4": 0.0124,
       "C_4_5": 0.0
     },
-    "reconstructed_narrative": "その夜、SNSを見て友人が別の友達とカフェに行っている写真を見ました。以前はそれを見て自分が軽く見られているのではと感じていましたが、今は彼がただ忙しいだけかもしれないと思えるようになりました。私も自分の時間を楽しむことに集中しようと思います。",
-    "intervention_summary": "認知構造全体の変容により、友人の行動を自分への軽視と結びつける過剰なバイアスが緩和され、彼の行動をより中立的に捉えられるようになりました。これにより、自己価値の否定が和らぎ、自分自身の時間を楽しむという選択肢が自然に浮かび上がりました。",
+    "reconstructed_narrative": "練習中に失点してしまった時、少し焦りを感じましたが、キャプテンが落ち着いて声をかけてくれたことで、チームとして改善するチャンスを得られたと感じました。ミスを恐れるよりも、次にどう活かせるかを考えながら、チームの流れに乗ってプレーしていこうと思います。",
+    "intervention_summary": "感情フィルターによる過剰な悲しみのバイアスが緩和されたことで、他者の反応に対する過度な自己否定感が和らぎ、キャプテンの声に対するポジティブな捉え方が強まりました。これにより、失敗を次に活かすという建設的な視点が自然に湧き上がりました。",
     "bias_severity_score": 0.0
   }
 }

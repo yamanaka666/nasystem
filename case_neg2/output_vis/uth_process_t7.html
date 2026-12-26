@@ -67,41 +67,9 @@
           <th>介入後の実変化 (Δw)</th>
         </tr>
       </thead>
-      <tbody>
-            <tr>
-              <td><span class="badge-seed">EF</span></td>
-              <td><strong>EF_sadness</strong> → <strong>よく考えれば以前も誰かに期待して裏切られたことがあったと</strong><div class="reason-sub">【偏り検知】感情フィルター（EF_sadness）による「よく考えれば以前も誰かに期待して裏切られたことがあったと」への過剰バイアス緩和</div></td>
-              <td class="num-cell">+0.90</td>
-              <td class="num-cell arrow-cell">→</td>
-              <td class="num-cell after-seed">+0.70 <span class="delta-seed">(-0.20)</span></td>
-            </tr>
-            
-            <tr>
-              <td><span class="badge-seed">EF</span></td>
-              <td><strong>EF_sadness</strong> → <strong>気を遣ったり</strong><div class="reason-sub">【偏り検知】感情フィルター（EF_sadness）による「気を遣ったり」への過剰バイアス緩和</div></td>
-              <td class="num-cell">+0.85</td>
-              <td class="num-cell arrow-cell">→</td>
-              <td class="num-cell after-seed">+0.66 <span class="delta-seed">(-0.19)</span></td>
-            </tr>
-            </tbody>
+      <tbody><tr><td colspan='5'>この時刻で直接検知された偏りエッジはありません（他時刻からの波及のみ）</td></tr></tbody>
     </table>
-    <div class="seed-nodes-grid">
-            <div class="seed-node-box">
-              <div class="sn-title">★ 偏り検知ノード：気を遣ったり</div>
-              <div class="sn-metrics">
-                介入前活性度: <strong>0.63</strong> → 介入後活性度: <strong>0.53</strong>
-                <span class="delta-seed">実変化 Δc = -0.10</span>
-              </div>
-            </div>
-            
-            <div class="seed-node-box">
-              <div class="sn-title">★ 偏り検知ノード：よく考えれば以前も誰かに期待して裏切られたことがあったと</div>
-              <div class="sn-metrics">
-                介入前活性度: <strong>0.66</strong> → 介入後活性度: <strong>0.55</strong>
-                <span class="delta-seed">実変化 Δc = -0.10</span>
-              </div>
-            </div>
-            </div>
+    <div class="seed-nodes-grid"></div>
     <div class="legend-inline">
       <span><span class="dot-seed"></span> オレンジ太枠：偏り検知シード</span>
       <span><span class="line-seed"></span> オレンジ太線：u_th 算出元の直接緩和エッジ</span>
@@ -119,8 +87,8 @@
                 <span class='badge-other-t'>時刻 t=4 の偏りへの働きかけ（波及連動）</span>
               </div>
               <div class="turn-focus-line">狙いとする偏り箇所：<strong>感情フィルター（EF_sadness）による過剰な悲しみ</strong></div>
-              <div class="turn-speech">「友人が他の人と過ごしているのを見て、あなたが軽く見られていると感じたのですね。でも、もしかしたら彼には何か事情があったのかもしれません。どんな風に考えられると、気持ちが楽になるでしょうか？」</div>
-              <div class="turn-effect"><strong>▶ 意図された構造変容：</strong> 友人の行動を中立的に捉えることで、自己価値の否定を和らげる</div>
+              <div class="turn-speech">「キャプテンが落ち着いて声をかけてくれた時、どんな気持ちが湧いてきましたか？」</div>
+              <div class="turn-effect"><strong>▶ 意図された構造変容：</strong> キャプテンの声をポジティブに捉えることで、チームのサポートを受け入れる視点を促す</div>
             </div>
             
             <div class="turn-card active-turn">
@@ -128,9 +96,9 @@
                 <span class="turn-step">働きかけ #2</span>
                 <span class='badge-this-t'>★ この時刻 (t=7) の偏りへの直接働きかけ</span>
               </div>
-              <div class="turn-focus-line">狙いとする偏り箇所：<strong>過去の裏切りへの過剰なバイアス</strong></div>
-              <div class="turn-speech">「自分の時間を楽しむことは大切ですね。友人との関係を見直すことで、新しい視点が生まれるかもしれません。」</div>
-              <div class="turn-effect"><strong>▶ 意図された構造変容：</strong> 過去の経験が現在の関係に必ずしも影響を与えるわけではないという視点を持つ</div>
+              <div class="turn-focus-line">狙いとする偏り箇所：<strong>自己否定的な解釈</strong></div>
+              <div class="turn-speech">「試合後のミーティングで意見を言えなかったことを失敗と感じることが少なくなったとおっしゃいましたが、どんな変化がありましたか？」</div>
+              <div class="turn-effect"><strong>▶ 意図された構造変容：</strong> ミーティングを学びの機会と捉える視点を強める</div>
             </div>
             
   </div>
@@ -139,12 +107,12 @@
     <div class="section-title green">③ シードから周辺構造への波及結果（二次的変化）</div>
     <details open>
       <summary style="cursor:pointer; font-weight:bold; color:#047857; margin-bottom:6px;">
-        波及したエッジ一覧（2 本）と周辺ノードの活性度変化
+        波及したエッジ一覧（0 本）と周辺ノードの活性度変化
       </summary>
       <ul style="margin:4px 0 10px; padding-left:18px; font-size:12px;">
-        <li><span class='badge-prop'>FCM / 距離1</span> 誰かに期待して → よく考えれば以前も誰かに期待して裏切られたことがあったと : +0.80 → <span class='delta-prop'>+0.62 (-0.18)</span></li><li><span class='badge-prop'>FCM / 距離1</span> 一生懸命に計画を立てたり → 気を遣ったり : +0.70 → <span class='delta-prop'>+0.55 (-0.15)</span></li>
+        <li>周辺エッジへの波及なし</li>
       </ul>
-      <div class='node-row'><span>よく考えれば</span><span>0.05 → <b>0.05</b> <span class='delta-prop'>(Δc=+0.00)</span></span></div><div class='node-row'><span>誰かに期待して</span><span>0.05 → <b>0.05</b> <span class='delta-prop'>(Δc=+0.00)</span></span></div><div class='node-row'><span>一生懸命に計画を立てたり</span><span>0.05 → <b>0.05</b> <span class='delta-prop'>(Δc=+0.00)</span></span></div>
+      <div class='node-row'><span>試合後のミーティングでもみんなが作戦を話し合っているのに</span><span>0.05 → <b>0.05</b> <span class='delta-prop'>(Δc=+0.00)</span></span></div>
     </details>
   </div>
 </body>
