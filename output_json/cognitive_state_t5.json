@@ -1,0 +1,176 @@
+{
+  "time_step": 5,
+  "narrative": "机の上に置いてあるテキストやノートを見るたびに、あの不合格の画面を思い出して胸が苦しくなりました。半年間あんなに時間を費やしたのに結果が出なかったのだから、あの時間は全部無駄だったんだと感じて、教材をすべて段ボールにしまいました。",
+  "environment": "机の上に置いてあるテキストやノートを見るたびに、あの不合格の画面を思い出して胸が苦しくなりました。",
+  "action": "半年間あんなに時間を費やしたのに結果が出なかったのだから、あの時間は全部無駄だったんだと感じて、教材をすべて段ボールにしまいました。",
+  "impact": {
+    "机の上に置いてある": 0.0,
+    "あの不合格の画面を思い出して": 0.0,
+    "半年間あんなに時間を費やしたのに": 0.0,
+    "おめでとうと言う": 1.0
+  },
+  "is_final_step": false,
+  "nodes": {
+    "C_5_1": {
+      "id": "C_5_1",
+      "label": "机の上に置いてある",
+      "wrime_emotions": {
+        "joy": 0.007,
+        "sadness": 0.969,
+        "anticipation": 0.005,
+        "surprise": 0.003,
+        "anger": 0.002,
+        "fear": 0.021,
+        "disgust": 0.01,
+        "trust": 0.001
+      },
+      "activation": 1.0
+    },
+    "C_5_2": {
+      "id": "C_5_2",
+      "label": "あの不合格の画面を思い出して",
+      "wrime_emotions": {
+        "joy": 0.007,
+        "sadness": 0.975,
+        "anticipation": 0.005,
+        "surprise": 0.004,
+        "anger": 0.003,
+        "fear": 0.014,
+        "disgust": 0.01,
+        "trust": 0.001
+      },
+      "activation": 1.0
+    },
+    "C_5_3": {
+      "id": "C_5_3",
+      "label": "半年間あんなに時間を費やしたのに",
+      "wrime_emotions": {
+        "joy": 0.007,
+        "sadness": 0.974,
+        "anticipation": 0.006,
+        "surprise": 0.003,
+        "anger": 0.002,
+        "fear": 0.014,
+        "disgust": 0.01,
+        "trust": 0.001
+      },
+      "activation": 1.0
+    }
+  },
+  "edges": [
+    {
+      "source_id": "C_5_2",
+      "target_id": "C_5_1",
+      "weight": 0.8,
+      "layer": "FCM",
+      "reasoning": "不合格の画面を思い出すことが、机の上に置いてあるものに対する認識を強化する可能性があるため。"
+    },
+    {
+      "source_id": "C_5_3",
+      "target_id": "C_5_2",
+      "weight": 0.7,
+      "layer": "FCM",
+      "reasoning": "時間を費やしたことが不合格の記憶を強くするため。"
+    },
+    {
+      "source_id": "EF_sadness",
+      "target_id": "C_5_1",
+      "weight": 0.9,
+      "layer": "EF",
+      "reasoning": "悲しみの感情が、机の上に置いてあるものに対する認識を強く歪めているため。"
+    },
+    {
+      "source_id": "EF_sadness",
+      "target_id": "C_5_2",
+      "weight": 0.95,
+      "layer": "EF",
+      "reasoning": "悲しみの感情が、不合格の画面を思い出すことに対する認識を強く歪めているため。"
+    },
+    {
+      "source_id": "EF_sadness",
+      "target_id": "C_5_3",
+      "weight": 0.92,
+      "layer": "EF",
+      "reasoning": "悲しみの感情が、時間を費やしたことに対する認識を強く歪めているため。"
+    }
+  ],
+  "intervention": {
+    "target_time_step": 5,
+    "detected_loops": [],
+    "edge_perturbations": [
+      {
+        "source_id": "EF_sadness",
+        "target_id": "C_5_2",
+        "layer": "EF",
+        "old_weight": 0.95,
+        "new_weight": 0.741,
+        "delta_weight": -0.209,
+        "reason": "【偏り検知】感情フィルター（EF_sadness）による「あの不合格の画面を思い出して」への過剰バイアス緩和",
+        "is_seed": true,
+        "hop_distance": 0
+      },
+      {
+        "source_id": "EF_sadness",
+        "target_id": "C_5_3",
+        "layer": "EF",
+        "old_weight": 0.92,
+        "new_weight": 0.718,
+        "delta_weight": -0.202,
+        "reason": "【偏り検知】感情フィルター（EF_sadness）による「半年間あんなに時間を費やしたのに」への過剰バイアス緩和",
+        "is_seed": true,
+        "hop_distance": 0
+      },
+      {
+        "source_id": "EF_sadness",
+        "target_id": "C_5_1",
+        "layer": "EF",
+        "old_weight": 0.9,
+        "new_weight": 0.702,
+        "delta_weight": -0.198,
+        "reason": "【偏り検知】感情フィルター（EF_sadness）による「机の上に置いてある」への過剰バイアス緩和",
+        "is_seed": true,
+        "hop_distance": 0
+      },
+      {
+        "source_id": "C_5_2",
+        "target_id": "C_5_1",
+        "layer": "FCM",
+        "old_weight": 0.8,
+        "new_weight": 0.624,
+        "delta_weight": -0.176,
+        "reason": "【偏り検知】感情フィルター（EF_sadness）による「机の上に置いてある」への過剰バイアス緩和",
+        "is_seed": false,
+        "hop_distance": 1
+      },
+      {
+        "source_id": "C_5_3",
+        "target_id": "C_5_2",
+        "layer": "FCM",
+        "old_weight": 0.7,
+        "new_weight": 0.546,
+        "delta_weight": -0.154,
+        "reason": "【偏り検知】感情フィルター（EF_sadness）による「あの不合格の画面を思い出して」への過剰バイアス緩和",
+        "is_seed": false,
+        "hop_distance": 1
+      }
+    ],
+    "node_activation_before": {
+      "C_5_1": 0.8311,
+      "C_5_2": 0.7921,
+      "C_5_3": 0.6076
+    },
+    "node_activation_after": {
+      "C_5_1": 0.7134,
+      "C_5_2": 0.6723,
+      "C_5_3": 0.5077
+    },
+    "activation_diff": {
+      "C_5_1": -0.1177,
+      "C_5_2": -0.1198,
+      "C_5_3": -0.0999
+    },
+    "reconstructed_narrative": "不合格の結果を見た時は本当に辛かったですが、今はその経験を通じて学んだことがたくさんあると感じています。半年間の努力は無駄ではなく、自分を成長させるための大切な時間だったと思います。机の上の教材を見るたびに、次のステップに進むための準備ができていると感じるようになりました。",
+    "intervention_summary": "感情フィルターの悲しみが和らいだことで、過去の出来事に対する過剰なネガティブな結びつきが緩和され、努力の価値を再評価し、未来に向けた準備の視点が自然に生まれた。",
+    "bias_severity_score": 0.0
+  }
+}

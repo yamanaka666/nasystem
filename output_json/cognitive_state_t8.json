@@ -1,0 +1,117 @@
+{
+  "time_step": 8,
+  "narrative": "私はどれだけ努力してもここ一番で結果を出せない人間なんです。これからは高い目標を持ったり、自分の限界に挑戦したりするのはやめて、無難に過ごそうと思います。",
+  "environment": "私はどれだけ努力してもここ一番で結果を出せない人間なんです。",
+  "action": "これからは高い目標を持ったり、自分の限界に挑戦したりするのはやめて、無難に過ごそうと思います。",
+  "impact": {},
+  "is_final_step": true,
+  "nodes": {
+    "C_8_1": {
+      "id": "C_8_1",
+      "label": "ここ一番で結果を出せない",
+      "wrime_emotions": {
+        "joy": 0.008,
+        "sadness": 0.964,
+        "anticipation": 0.024,
+        "surprise": 0.003,
+        "anger": 0.001,
+        "fear": 0.009,
+        "disgust": 0.008,
+        "trust": 0.001
+      },
+      "activation": 1.0
+    },
+    "C_8_2": {
+      "id": "C_8_2",
+      "label": "高い目標を持ったり",
+      "wrime_emotions": {
+        "joy": 0.017,
+        "sadness": 0.119,
+        "anticipation": 0.875,
+        "surprise": 0.001,
+        "anger": 0.001,
+        "fear": 0.013,
+        "disgust": 0.006,
+        "trust": 0.002
+      },
+      "activation": 1.0
+    }
+  },
+  "edges": [
+    {
+      "source_id": "C_8_1",
+      "target_id": "C_8_2",
+      "weight": -0.7,
+      "layer": "FCM",
+      "reasoning": "『ここ一番で結果を出せない』という認知が『高い目標を持ったり』することへの意欲を減少させる因果関係がある。"
+    },
+    {
+      "source_id": "EF_sadness",
+      "target_id": "C_8_1",
+      "weight": 0.9,
+      "layer": "EF",
+      "reasoning": "悲しみの感情が『ここ一番で結果を出せない』という認知を強化し、その認知が固定化されている。"
+    },
+    {
+      "source_id": "EF_sadness",
+      "target_id": "C_8_2",
+      "weight": -0.5,
+      "layer": "EF",
+      "reasoning": "悲しみの感情が『高い目標を持ったり』することへの意欲を減少させる方向に働いている。"
+    }
+  ],
+  "intervention": {
+    "target_time_step": 8,
+    "detected_loops": [],
+    "edge_perturbations": [
+      {
+        "source_id": "EF_sadness",
+        "target_id": "C_8_1",
+        "layer": "EF",
+        "old_weight": 0.9,
+        "new_weight": 0.702,
+        "delta_weight": -0.198,
+        "reason": "【偏り検知】感情フィルター（EF_sadness）による「ここ一番で結果を出せない」への過剰バイアス緩和",
+        "is_seed": true,
+        "hop_distance": 0
+      },
+      {
+        "source_id": "C_8_1",
+        "target_id": "C_8_2",
+        "layer": "FCM",
+        "old_weight": -0.7,
+        "new_weight": -0.592,
+        "delta_weight": 0.108,
+        "reason": "シード「ここ一番で結果を出せない」の緩和に伴う波及（距離1）",
+        "is_seed": false,
+        "hop_distance": 1
+      },
+      {
+        "source_id": "EF_sadness",
+        "target_id": "C_8_2",
+        "layer": "EF",
+        "old_weight": -0.5,
+        "new_weight": -0.44,
+        "delta_weight": 0.06,
+        "reason": "シード「ここ一番で結果を出せない」の緩和に伴う波及（距離1）",
+        "is_seed": false,
+        "hop_distance": 1
+      }
+    ],
+    "node_activation_before": {
+      "C_8_1": 0.5937,
+      "C_8_2": 0.0503
+    },
+    "node_activation_after": {
+      "C_8_1": 0.4948,
+      "C_8_2": 0.0503
+    },
+    "activation_diff": {
+      "C_8_1": -0.0989,
+      "C_8_2": 0.0
+    },
+    "reconstructed_narrative": "試験の案内メールを開くときに少し不安を感じることはありますが、それは自然なことだと思います。以前の失敗は私の成長の一部であり、今はその経験を活かして準備を進めています。結果がどうであれ、自分の努力を誇りに思えるようにしたいです。",
+    "intervention_summary": "感情フィルターの悲しみが緩和され、過去の失敗を成長の一部として捉えられるようになりました。これにより、試験に向けて準備を進めることに対する不安が減り、結果に関係なく自分を誇るという柔軟な視点が生まれました。",
+    "bias_severity_score": 0.0
+  }
+}

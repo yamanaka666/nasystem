@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><title>認知構造時系列</title>
+<style>
+  body { font-family: sans-serif; margin: 20px; background: #f5f7fa; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .tab-btn { padding: 8px 16px; border: none; background: #dce3ec; border-radius: 6px; cursor: pointer; font-weight: bold; }
+  .tab-btn.active { background: #1e88e5; color: #fff; }
+  .narrative { background: #fff; padding: 12px 16px; border-left: 4px solid #1e88e5; margin-bottom: 10px; border-radius: 4px; }
+</style></head><body>
+  <h2>ナラティブ認知構造（FCM + EF）時系列可視化</h2>
+  <div class="tabs"><button class="tab-btn active" onclick="openTab(1, this)">t=1</button><button class="tab-btn " onclick="openTab(2, this)">t=2</button><button class="tab-btn " onclick="openTab(3, this)">t=3</button><button class="tab-btn " onclick="openTab(4, this)">t=4</button><button class="tab-btn " onclick="openTab(5, this)">t=5</button><button class="tab-btn " onclick="openTab(6, this)">t=6</button><button class="tab-btn " onclick="openTab(7, this)">t=7</button><button class="tab-btn " onclick="openTab(8, this)">t=8</button></div>
+            <div id="panel-1" class="panel" style="display:block;">
+              <div class="narrative"><strong>t=1 ナラティブ:</strong> ずっと取りたかった専門資格の試験に向けて、半年間、仕事やプライベートの時間を削って毎日勉強を続けました。大変でしたが、合格してキャリアを広げたいと思って必死に頑張っていたんです。</div>
+              <iframe class="tl-frame" src="cognitive_vis_t1.html" width="100%" height="650px" frameborder="0"></iframe>
+            </div>
+            <div id="panel-2" class="panel" style="display:none;">
+              <div class="narrative"><strong>t=2 ナラティブ:</strong> 試験当日は時間ギリギリまで解ききり、見直しも終えました。難しい問題もありましたが、やりきった感覚があったので、結果を待つ間は『きっと合格できているはず』と期待していました。</div>
+              <iframe class="tl-frame" data-src="cognitive_vis_t2.html" width="100%" height="650px" frameborder="0"></iframe>
+            </div>
+            <div id="panel-3" class="panel" style="display:none;">
+              <div class="narrative"><strong>t=3 ナラティブ:</strong> 合格発表の日、画面を開くと『不合格』の文字がありました。点数を見ると、合格ラインまであと3点だけ足りませんでした。あと1問合っていれば受かったのにと思うと、頭が真っ白になって悔しさとショックで動けなくなりました。</div>
+              <iframe class="tl-frame" data-src="cognitive_vis_t3.html" width="100%" height="650px" frameborder="0"></iframe>
+            </div>
+            <div id="panel-4" class="panel" style="display:none;">
+              <div class="narrative"><strong>t=4 ナラティブ:</strong> 時間が経つにつれて、『あの時もっと別の参考書をやっていれば』『あの日休まずに勉強していれば』と後悔ばかりが頭をぐるぐる回り始めました。結局、自分の詰めが甘かったせいだと思うと、自分が情けなくて嫌悪感でいっぱいになりました。</div>
+              <iframe class="tl-frame" data-src="cognitive_vis_t4.html" width="100%" height="650px" frameborder="0"></iframe>
+            </div>
+            <div id="panel-5" class="panel" style="display:none;">
+              <div class="narrative"><strong>t=5 ナラティブ:</strong> 机の上に置いてあるテキストやノートを見るたびに、あの不合格の画面を思い出して胸が苦しくなりました。半年間あんなに時間を費やしたのに結果が出なかったのだから、あの時間は全部無駄だったんだと感じて、教材をすべて段ボールにしまいました。</div>
+              <iframe class="tl-frame" data-src="cognitive_vis_t5.html" width="100%" height="650px" frameborder="0"></iframe>
+            </div>
+            <div id="panel-6" class="panel" style="display:none;">
+              <div class="narrative"><strong>t=6 ナラティブ:</strong> 数日後、同じ試験を受けていた知人が『無事に合格しました』と話しているのを聞きました。おめでとうと言う気にもなれず、『同じように勉強したのに受かった人と落ちた自分で何が違うんだろう、やっぱり私には才能がないんだ』と深く落ち込みました。</div>
+              <iframe class="tl-frame" data-src="cognitive_vis_t6.html" width="100%" height="650px" frameborder="0"></iframe>
+            </div>
+            <div id="panel-7" class="panel" style="display:none;">
+              <div class="narrative"><strong>t=7 ナラティブ:</strong> 来年の試験の案内メールが届きましたが、開く気力も起きませんでした。また半年間頑張ってもどうせ落ちるに決まっている、もう一度あの惨めな気持ちを味わうくらいなら最初から受けない方がいいと思うようになりました。</div>
+              <iframe class="tl-frame" data-src="cognitive_vis_t7.html" width="100%" height="650px" frameborder="0"></iframe>
+            </div>
+            <div id="panel-8" class="panel" style="display:none;">
+              <div class="narrative"><strong>t=8 ナラティブ:</strong> 私はどれだけ努力してもここ一番で結果を出せない人間なんです。これからは高い目標を持ったり、自分の限界に挑戦したりするのはやめて、無難に過ごそうと思います。</div>
+              <iframe class="tl-frame" data-src="cognitive_vis_t8.html" width="100%" height="650px" frameborder="0"></iframe>
+            </div>
+  <script>
+    function openTab(t,btn){
+      document.querySelectorAll('.panel').forEach(p=>p.style.display='none');
+      document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+      const p = document.getElementById('panel-'+t);
+      p.style.display='block';
+      btn.classList.add('active');
+      p.querySelectorAll('iframe.tl-frame').forEach(fr => {
+        const s = fr.getAttribute('data-src');
+        if (s && !fr.getAttribute('src')) fr.setAttribute('src', s);
+      });
+    }
+  </script>
+</body></html>

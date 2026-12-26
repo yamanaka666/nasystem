@@ -1,0 +1,235 @@
+{
+  "time_step": 3,
+  "narrative": "合格発表の日、画面を開くと『不合格』の文字がありました。点数を見ると、合格ラインまであと3点だけ足りませんでした。あと1問合っていれば受かったのにと思うと、頭が真っ白になって悔しさとショックで動けなくなりました。",
+  "environment": "合格発表の日、画面を開くと『不合格』の文字がありました。",
+  "action": "あと1問合っていれば受かったのにと思うと、頭が真っ白になって悔しさとショックで動けなくなりました。",
+  "impact": {
+    "不合格": -1.0,
+    "画面を開くと": -1.0,
+    "点数を見ると": 0.0,
+    "あと1問合っていれば": -1.0,
+    "真っ白に": -1.0,
+    "時間が経つにつれて": 1.0,
+    "あの日休まずに": 1.0,
+    "自分の詰めが甘かった": 1.0,
+    "いっぱいに": 1.0
+  },
+  "is_final_step": false,
+  "nodes": {
+    "C_3_1": {
+      "id": "C_3_1",
+      "label": "不合格",
+      "wrime_emotions": {
+        "joy": 0.007,
+        "sadness": 0.982,
+        "anticipation": 0.006,
+        "surprise": 0.007,
+        "anger": 0.004,
+        "fear": 0.008,
+        "disgust": 0.01,
+        "trust": 0.002
+      },
+      "activation": 1.0
+    },
+    "C_3_2": {
+      "id": "C_3_2",
+      "label": "画面を開くと",
+      "wrime_emotions": {
+        "joy": 0.007,
+        "sadness": 0.981,
+        "anticipation": 0.006,
+        "surprise": 0.007,
+        "anger": 0.003,
+        "fear": 0.009,
+        "disgust": 0.009,
+        "trust": 0.001
+      },
+      "activation": 1.0
+    },
+    "C_3_3": {
+      "id": "C_3_3",
+      "label": "点数を見ると",
+      "wrime_emotions": {
+        "joy": 0.007,
+        "sadness": 0.98,
+        "anticipation": 0.005,
+        "surprise": 0.008,
+        "anger": 0.004,
+        "fear": 0.01,
+        "disgust": 0.009,
+        "trust": 0.001
+      },
+      "activation": 1.0
+    },
+    "C_3_4": {
+      "id": "C_3_4",
+      "label": "あと1問合っていれば",
+      "wrime_emotions": {
+        "joy": 0.008,
+        "sadness": 0.981,
+        "anticipation": 0.006,
+        "surprise": 0.007,
+        "anger": 0.004,
+        "fear": 0.009,
+        "disgust": 0.009,
+        "trust": 0.001
+      },
+      "activation": 1.0
+    },
+    "C_3_5": {
+      "id": "C_3_5",
+      "label": "真っ白に",
+      "wrime_emotions": {
+        "joy": 0.007,
+        "sadness": 0.98,
+        "anticipation": 0.006,
+        "surprise": 0.007,
+        "anger": 0.003,
+        "fear": 0.009,
+        "disgust": 0.009,
+        "trust": 0.001
+      },
+      "activation": 1.0
+    }
+  },
+  "edges": [
+    {
+      "source_id": "C_3_1",
+      "target_id": "C_3_4",
+      "weight": 0.9,
+      "layer": "FCM",
+      "reasoning": "不合格の認知が、あと1問合っていればという考えを強化した。"
+    },
+    {
+      "source_id": "C_3_4",
+      "target_id": "C_3_5",
+      "weight": 0.8,
+      "layer": "FCM",
+      "reasoning": "あと1問合っていればという考えが、真っ白になるという感情反応を引き起こした。"
+    },
+    {
+      "source_id": "C_3_5",
+      "target_id": "C_3_1",
+      "weight": -0.7,
+      "layer": "FCM",
+      "reasoning": "真っ白になることで、不合格の認知が一時的に弱化した。"
+    },
+    {
+      "source_id": "EF_sadness",
+      "target_id": "C_3_1",
+      "weight": 0.95,
+      "layer": "EF",
+      "reasoning": "悲しみの感情が不合格の認知を強く受け止めさせた。"
+    },
+    {
+      "source_id": "EF_sadness",
+      "target_id": "C_3_4",
+      "weight": 0.85,
+      "layer": "EF",
+      "reasoning": "悲しみの感情が、あと1問合っていればという考えを強化した。"
+    },
+    {
+      "source_id": "EF_sadness",
+      "target_id": "C_3_5",
+      "weight": 0.9,
+      "layer": "EF",
+      "reasoning": "悲しみの感情が、真っ白になるという感情反応を強化した。"
+    }
+  ],
+  "intervention": {
+    "target_time_step": 3,
+    "detected_loops": [],
+    "edge_perturbations": [
+      {
+        "source_id": "EF_sadness",
+        "target_id": "C_3_1",
+        "layer": "EF",
+        "old_weight": 0.95,
+        "new_weight": 0.741,
+        "delta_weight": -0.209,
+        "reason": "【偏り検知】感情フィルター（EF_sadness）による「不合格」への過剰バイアス緩和",
+        "is_seed": true,
+        "hop_distance": 0
+      },
+      {
+        "source_id": "EF_sadness",
+        "target_id": "C_3_5",
+        "layer": "EF",
+        "old_weight": 0.9,
+        "new_weight": 0.702,
+        "delta_weight": -0.198,
+        "reason": "【偏り検知】感情フィルター（EF_sadness）による「真っ白に」への過剰バイアス緩和",
+        "is_seed": true,
+        "hop_distance": 0
+      },
+      {
+        "source_id": "EF_sadness",
+        "target_id": "C_3_4",
+        "layer": "EF",
+        "old_weight": 0.85,
+        "new_weight": 0.663,
+        "delta_weight": -0.187,
+        "reason": "【偏り検知】感情フィルター（EF_sadness）による「あと1問合っていれば」への過剰バイアス緩和",
+        "is_seed": true,
+        "hop_distance": 0
+      },
+      {
+        "source_id": "C_3_1",
+        "target_id": "C_3_4",
+        "layer": "FCM",
+        "old_weight": 0.9,
+        "new_weight": 0.702,
+        "delta_weight": -0.198,
+        "reason": "【偏り検知】感情フィルター（EF_sadness）による「あと1問合っていれば」への過剰バイアス緩和",
+        "is_seed": false,
+        "hop_distance": 1
+      },
+      {
+        "source_id": "C_3_4",
+        "target_id": "C_3_5",
+        "layer": "FCM",
+        "old_weight": 0.8,
+        "new_weight": 0.624,
+        "delta_weight": -0.176,
+        "reason": "【偏り検知】感情フィルター（EF_sadness）による「真っ白に」への過剰バイアス緩和",
+        "is_seed": false,
+        "hop_distance": 1
+      },
+      {
+        "source_id": "C_3_5",
+        "target_id": "C_3_1",
+        "layer": "FCM",
+        "old_weight": -0.7,
+        "new_weight": -0.546,
+        "delta_weight": 0.154,
+        "reason": "【偏り検知】感情フィルター（EF_sadness）による「不合格」への過剰バイアス緩和",
+        "is_seed": false,
+        "hop_distance": 1
+      }
+    ],
+    "node_activation_before": {
+      "C_3_1": 0.2771,
+      "C_3_2": 0.0503,
+      "C_3_3": 0.0503,
+      "C_3_4": 0.7208,
+      "C_3_5": 0.826
+    },
+    "node_activation_after": {
+      "C_3_1": 0.2616,
+      "C_3_2": 0.0503,
+      "C_3_3": 0.0503,
+      "C_3_4": 0.6106,
+      "C_3_5": 0.7082
+    },
+    "activation_diff": {
+      "C_3_1": -0.0155,
+      "C_3_2": 0.0,
+      "C_3_3": 0.0,
+      "C_3_4": -0.1102,
+      "C_3_5": -0.1178
+    },
+    "reconstructed_narrative": "合格発表の日に画面を開いて『不合格』の文字を見た時は、確かにショックでした。でも、あと少しで合格だったことを考えると、次に向けての希望が持てます。今回の試験で学んだことがたくさんあり、それを活かして次の挑戦に取り組むことができると思います。過去の努力は無駄ではなく、これからの成長の土台になると感じています。",
+    "intervention_summary": "感情フィルター（EF_sadness）による過剰なバイアスが緩和され、極端な悲しみや無力感が和らいだことで、次の挑戦への希望や努力の価値を自然に感じられる視点が立ち上がった。認知構造全体の偏りが減少し、柔軟な解釈が可能になった結果、過去の努力を前向きに捉えることができるようになった。",
+    "bias_severity_score": 0.0
+  }
+}

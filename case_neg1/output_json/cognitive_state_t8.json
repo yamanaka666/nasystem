@@ -1,129 +1,63 @@
 {
   "time_step": 8,
-  "narrative": "この経験で、私はチームで働く力がないし、頑張っても空回りして周りに迷惑をかけるだけの存在なんだと思い知りました。もう自分から提案したり役割を引き受けたりするのはやめようと思います。",
-  "environment": "この経験で、私はチームで働く力がないし、頑張っても空回りして周りに迷惑をかけるだけの存在なんだと思い知りました。",
-  "action": "もう自分から提案したり役割を引き受けたりするのはやめようと思います。",
+  "narrative": "私はどれだけ努力してもここ一番で結果を出せない人間なんです。これからは高い目標を持ったり、自分の限界に挑戦したりするのはやめて、無難に過ごそうと思います。",
+  "environment": "私はどれだけ努力してもここ一番で結果を出せない人間なんです。",
+  "action": "これからは高い目標を持ったり、自分の限界に挑戦したりするのはやめて、無難に過ごそうと思います。",
   "impact": {},
   "is_final_step": true,
   "nodes": {
     "C_8_1": {
       "id": "C_8_1",
-      "label": "チームで働く",
+      "label": "ここ一番で結果を出せない",
       "wrime_emotions": {
-        "joy": 0.007,
-        "sadness": 0.969,
-        "anticipation": 0.007,
+        "joy": 0.008,
+        "sadness": 0.964,
+        "anticipation": 0.024,
         "surprise": 0.003,
-        "anger": 0.002,
-        "fear": 0.014,
-        "disgust": 0.013,
+        "anger": 0.001,
+        "fear": 0.009,
+        "disgust": 0.008,
         "trust": 0.001
       },
       "activation": 1.0
     },
     "C_8_2": {
       "id": "C_8_2",
-      "label": "この経験で私はチームで働く力がないし",
+      "label": "高い目標を持ったり",
       "wrime_emotions": {
-        "joy": 0.006,
-        "sadness": 0.972,
-        "anticipation": 0.006,
-        "surprise": 0.003,
-        "anger": 0.003,
-        "fear": 0.012,
-        "disgust": 0.014,
-        "trust": 0.001
-      },
-      "activation": 1.0
-    },
-    "C_8_3": {
-      "id": "C_8_3",
-      "label": "頑張っても空回りして",
-      "wrime_emotions": {
-        "joy": 0.006,
-        "sadness": 0.974,
-        "anticipation": 0.006,
-        "surprise": 0.004,
-        "anger": 0.003,
-        "fear": 0.009,
-        "disgust": 0.014,
-        "trust": 0.001
-      },
-      "activation": 1.0
-    },
-    "C_8_4": {
-      "id": "C_8_4",
-      "label": "自分から提案したり",
-      "wrime_emotions": {
-        "joy": 0.004,
-        "sadness": 0.954,
-        "anticipation": 0.018,
-        "surprise": 0.002,
-        "anger": 0.002,
-        "fear": 0.014,
-        "disgust": 0.015,
-        "trust": 0.001
-      },
-      "activation": 1.0
-    },
-    "C_8_5": {
-      "id": "C_8_5",
-      "label": "自分から提案したり役割を引き受けたり",
-      "wrime_emotions": {
-        "joy": 0.006,
-        "sadness": 0.967,
-        "anticipation": 0.006,
-        "surprise": 0.003,
-        "anger": 0.002,
-        "fear": 0.014,
-        "disgust": 0.017,
-        "trust": 0.001
+        "joy": 0.017,
+        "sadness": 0.119,
+        "anticipation": 0.875,
+        "surprise": 0.001,
+        "anger": 0.001,
+        "fear": 0.013,
+        "disgust": 0.006,
+        "trust": 0.002
       },
       "activation": 1.0
     }
   },
   "edges": [
     {
-      "source_id": "C_8_2",
-      "target_id": "C_8_3",
+      "source_id": "C_8_1",
+      "target_id": "C_8_2",
+      "weight": -0.7,
+      "layer": "FCM",
+      "reasoning": "『ここ一番で結果を出せない』という認知が『高い目標を持ったり』することへの意欲を減少させる因果関係がある。"
+    },
+    {
+      "source_id": "EF_sadness",
+      "target_id": "C_8_1",
       "weight": 0.9,
-      "layer": "FCM",
-      "reasoning": "チームで働く力がないという認識が、頑張っても空回りするという認識を強化している。"
-    },
-    {
-      "source_id": "C_8_3",
-      "target_id": "C_8_5",
-      "weight": 0.8,
-      "layer": "FCM",
-      "reasoning": "空回りするという認識が、自分から提案したり役割を引き受けたりすることを避ける行動に繋がっている。"
-    },
-    {
-      "source_id": "C_8_5",
-      "target_id": "C_8_4",
-      "weight": 0.7,
-      "layer": "FCM",
-      "reasoning": "提案や役割を引き受けることを避けることで、さらに提案することへの恐れが強化される。"
+      "layer": "EF",
+      "reasoning": "悲しみの感情が『ここ一番で結果を出せない』という認知を強化し、その認知が固定化されている。"
     },
     {
       "source_id": "EF_sadness",
       "target_id": "C_8_2",
-      "weight": 0.95,
+      "weight": -0.5,
       "layer": "EF",
-      "reasoning": "悲しみの感情が、チームで働く力がないという認識を強く歪めている。"
-    },
-    {
-      "source_id": "EF_sadness",
-      "target_id": "C_8_3",
-      "weight": 0.92,
-      "layer": "EF",
-      "reasoning": "悲しみの感情が、頑張っても空回りするという認識を強化している。"
-    },
-    {
-      "source_id": "EF_sadness",
-      "target_id": "C_8_5",
-      "weight": 0.9,
-      "layer": "EF",
-      "reasoning": "悲しみの感情が、自分から提案したり役割を引き受けたりすることを避ける行動を強化している。"
+      "reasoning": "悲しみの感情が『高い目標を持ったり』することへの意欲を減少させる方向に働いている。"
     }
   ],
   "intervention": {
@@ -132,94 +66,52 @@
     "edge_perturbations": [
       {
         "source_id": "EF_sadness",
+        "target_id": "C_8_1",
+        "layer": "EF",
+        "old_weight": 0.9,
+        "new_weight": 0.702,
+        "delta_weight": -0.198,
+        "reason": "【偏り検知】感情フィルター（EF_sadness）による「ここ一番で結果を出せない」への過剰バイアス緩和",
+        "is_seed": true,
+        "hop_distance": 0
+      },
+      {
+        "source_id": "C_8_1",
+        "target_id": "C_8_2",
+        "layer": "FCM",
+        "old_weight": -0.7,
+        "new_weight": -0.592,
+        "delta_weight": 0.108,
+        "reason": "シード「ここ一番で結果を出せない」の緩和に伴う波及（距離1）",
+        "is_seed": false,
+        "hop_distance": 1
+      },
+      {
+        "source_id": "EF_sadness",
         "target_id": "C_8_2",
         "layer": "EF",
-        "old_weight": 0.95,
-        "new_weight": 0.741,
-        "delta_weight": -0.209,
-        "reason": "【偏り検知】感情フィルター（EF_sadness）による「この経験で私はチームで働く力がないし」への過剰バイアス緩和",
-        "is_seed": true,
-        "hop_distance": 0
-      },
-      {
-        "source_id": "EF_sadness",
-        "target_id": "C_8_3",
-        "layer": "EF",
-        "old_weight": 0.92,
-        "new_weight": 0.718,
-        "delta_weight": -0.202,
-        "reason": "【偏り検知】感情フィルター（EF_sadness）による「頑張っても空回りして」への過剰バイアス緩和",
-        "is_seed": true,
-        "hop_distance": 0
-      },
-      {
-        "source_id": "EF_sadness",
-        "target_id": "C_8_5",
-        "layer": "EF",
-        "old_weight": 0.9,
-        "new_weight": 0.702,
-        "delta_weight": -0.198,
-        "reason": "【偏り検知】感情フィルター（EF_sadness）による「自分から提案したり役割を引き受けたり」への過剰バイアス緩和",
-        "is_seed": true,
-        "hop_distance": 0
-      },
-      {
-        "source_id": "C_8_2",
-        "target_id": "C_8_3",
-        "layer": "FCM",
-        "old_weight": 0.9,
-        "new_weight": 0.702,
-        "delta_weight": -0.198,
-        "reason": "【偏り検知】感情フィルター（EF_sadness）による「頑張っても空回りして」への過剰バイアス緩和",
-        "is_seed": false,
-        "hop_distance": 1
-      },
-      {
-        "source_id": "C_8_3",
-        "target_id": "C_8_5",
-        "layer": "FCM",
-        "old_weight": 0.8,
-        "new_weight": 0.624,
-        "delta_weight": -0.176,
-        "reason": "【偏り検知】感情フィルター（EF_sadness）による「自分から提案したり役割を引き受けたり」への過剰バイアス緩和",
-        "is_seed": false,
-        "hop_distance": 1
-      },
-      {
-        "source_id": "C_8_5",
-        "target_id": "C_8_4",
-        "layer": "FCM",
-        "old_weight": 0.7,
-        "new_weight": 0.592,
-        "delta_weight": -0.108,
-        "reason": "シード「自分から提案したり役割を引き受けたり」の緩和に伴う波及（距離1）",
+        "old_weight": -0.5,
+        "new_weight": -0.44,
+        "delta_weight": 0.06,
+        "reason": "シード「ここ一番で結果を出せない」の緩和に伴う波及（距離1）",
         "is_seed": false,
         "hop_distance": 1
       }
     ],
     "node_activation_before": {
-      "C_8_1": 0.0503,
-      "C_8_2": 0.6206,
-      "C_8_3": 0.8216,
-      "C_8_4": 0.4567,
-      "C_8_5": 0.8355
+      "C_8_1": 0.5937,
+      "C_8_2": 0.0503
     },
     "node_activation_after": {
-      "C_8_1": 0.0503,
-      "C_8_2": 0.5195,
-      "C_8_3": 0.7017,
-      "C_8_4": 0.3677,
-      "C_8_5": 0.7194
+      "C_8_1": 0.4948,
+      "C_8_2": 0.0503
     },
     "activation_diff": {
-      "C_8_1": 0.0,
-      "C_8_2": -0.1011,
-      "C_8_3": -0.1199,
-      "C_8_4": -0.089,
-      "C_8_5": -0.1161
+      "C_8_1": -0.0989,
+      "C_8_2": 0.0
     },
-    "reconstructed_narrative": "資料が期限直前まで完成していなかったことは焦りましたが、正直にチームに状況を伝えて助けを求めることができました。みんなが協力してくれたおかげで、無事に資料を完成させることができたので、これからはもっとチームのサポートを頼りにしながら進めていこうと思います。自分一人で抱え込まず、提案や役割を引き受けることも恐れずにやってみようと思います。",
-    "intervention_summary": "感情フィルター（EF_sadness）の緩和により、過去の経験に対する自己否定的な認識が和らぎ、チームのサポートを受け入れることができたという新しい視点が生まれました。これにより、提案や役割を引き受けることへの恐れが減少し、柔軟な行動選択が可能になりました。",
+    "reconstructed_narrative": "試験の案内メールを開くときに少し不安を感じることはありますが、それは自然なことだと思います。以前の失敗は私の成長の一部であり、今はその経験を活かして準備を進めています。結果がどうであれ、自分の努力を誇りに思えるようにしたいです。",
+    "intervention_summary": "感情フィルターの悲しみが緩和され、過去の失敗を成長の一部として捉えられるようになりました。これにより、試験に向けて準備を進めることに対する不安が減り、結果に関係なく自分を誇るという柔軟な視点が生まれました。",
     "bias_severity_score": 0.0
   }
 }

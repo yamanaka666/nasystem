@@ -1,0 +1,200 @@
+{
+  "time_step": 2,
+  "narrative": "試験当日は時間ギリギリまで解ききり、見直しも終えました。難しい問題もありましたが、やりきった感覚があったので、結果を待つ間は『きっと合格できているはず』と期待していました。",
+  "environment": "試験当日は時間ギリギリまで解ききり、見直しも終えました。",
+  "action": "難しい問題もありましたが、やりきった感覚があったので、結果を待つ間は『きっと合格できているはず』と期待していました。",
+  "impact": {
+    "きっと合格できているはず": -1.0,
+    "試験当日は時間ギリギリまで解ききり": -1.0,
+    "難しい問題もありましたが": -1.0,
+    "やりきった": -1.0,
+    "結果を待つ": -1.0,
+    "不合格": 1.0,
+    "画面を開くと": 1.0,
+    "点数を見ると": 1.0,
+    "あと1問合っていれば": 1.0,
+    "真っ白に": 1.0
+  },
+  "is_final_step": false,
+  "nodes": {
+    "C_2_1": {
+      "id": "C_2_1",
+      "label": "きっと合格できているはず",
+      "wrime_emotions": {
+        "joy": 0.017,
+        "sadness": 0.01,
+        "anticipation": 0.974,
+        "surprise": 0.003,
+        "anger": 0.002,
+        "fear": 0.005,
+        "disgust": 0.002,
+        "trust": 0.003
+      },
+      "activation": 1.0
+    },
+    "C_2_2": {
+      "id": "C_2_2",
+      "label": "試験当日は時間ギリギリまで解ききり",
+      "wrime_emotions": {
+        "joy": 0.026,
+        "sadness": 0.009,
+        "anticipation": 0.967,
+        "surprise": 0.003,
+        "anger": 0.002,
+        "fear": 0.006,
+        "disgust": 0.002,
+        "trust": 0.003
+      },
+      "activation": 1.0
+    },
+    "C_2_3": {
+      "id": "C_2_3",
+      "label": "難しい問題もありましたが",
+      "wrime_emotions": {
+        "joy": 0.035,
+        "sadness": 0.015,
+        "anticipation": 0.953,
+        "surprise": 0.002,
+        "anger": 0.001,
+        "fear": 0.008,
+        "disgust": 0.002,
+        "trust": 0.003
+      },
+      "activation": 1.0
+    },
+    "C_2_4": {
+      "id": "C_2_4",
+      "label": "やりきった",
+      "wrime_emotions": {
+        "joy": 0.126,
+        "sadness": 0.009,
+        "anticipation": 0.842,
+        "surprise": 0.001,
+        "anger": 0.002,
+        "fear": 0.007,
+        "disgust": 0.004,
+        "trust": 0.007
+      },
+      "activation": 1.0
+    },
+    "C_2_5": {
+      "id": "C_2_5",
+      "label": "結果を待つ",
+      "wrime_emotions": {
+        "joy": 0.023,
+        "sadness": 0.013,
+        "anticipation": 0.964,
+        "surprise": 0.002,
+        "anger": 0.001,
+        "fear": 0.01,
+        "disgust": 0.002,
+        "trust": 0.002
+      },
+      "activation": 1.0
+    }
+  },
+  "edges": [
+    {
+      "source_id": "C_2_1",
+      "target_id": "C_2_5",
+      "weight": 0.7,
+      "layer": "FCM",
+      "reasoning": "『きっと合格できているはず』という期待が『結果を待つ』という行動に対してポジティブな影響を与えている。"
+    },
+    {
+      "source_id": "C_2_4",
+      "target_id": "C_2_1",
+      "weight": 0.6,
+      "layer": "FCM",
+      "reasoning": "『やりきった』という感覚が『きっと合格できているはず』という期待を強化している。"
+    },
+    {
+      "source_id": "EF_sadness",
+      "target_id": "C_2_1",
+      "weight": -0.8,
+      "layer": "EF",
+      "reasoning": "不合格という結果が『きっと合格できているはず』という期待を大きく歪め、悲しみを引き起こした。"
+    },
+    {
+      "source_id": "EF_surprise",
+      "target_id": "C_2_5",
+      "weight": -0.7,
+      "layer": "EF",
+      "reasoning": "予想外の結果により『結果を待つ』という期待が驚きによって歪められた。"
+    }
+  ],
+  "intervention": {
+    "target_time_step": 2,
+    "detected_loops": [],
+    "edge_perturbations": [
+      {
+        "source_id": "EF_sadness",
+        "target_id": "C_2_1",
+        "layer": "EF",
+        "old_weight": -0.8,
+        "new_weight": -0.624,
+        "delta_weight": 0.176,
+        "reason": "【偏り検知】感情フィルター（EF_sadness）による「きっと合格できているはず」への過剰バイアス緩和",
+        "is_seed": true,
+        "hop_distance": 0
+      },
+      {
+        "source_id": "EF_surprise",
+        "target_id": "C_2_5",
+        "layer": "EF",
+        "old_weight": -0.7,
+        "new_weight": -0.546,
+        "delta_weight": 0.154,
+        "reason": "【偏り検知】感情フィルター（EF_surprise）による「結果を待つ」への過剰バイアス緩和",
+        "is_seed": true,
+        "hop_distance": 0
+      },
+      {
+        "source_id": "C_2_1",
+        "target_id": "C_2_5",
+        "layer": "FCM",
+        "old_weight": 0.7,
+        "new_weight": 0.546,
+        "delta_weight": -0.154,
+        "reason": "【偏り検知】感情フィルター（EF_surprise）による「結果を待つ」への過剰バイアス緩和",
+        "is_seed": false,
+        "hop_distance": 1
+      },
+      {
+        "source_id": "C_2_4",
+        "target_id": "C_2_1",
+        "layer": "FCM",
+        "old_weight": 0.6,
+        "new_weight": 0.468,
+        "delta_weight": -0.132,
+        "reason": "【偏り検知】感情フィルター（EF_sadness）による「きっと合格できているはず」への過剰バイアス緩和",
+        "is_seed": false,
+        "hop_distance": 1
+      }
+    ],
+    "node_activation_before": {
+      "C_2_1": 0.1329,
+      "C_2_2": 0.0503,
+      "C_2_3": 0.0503,
+      "C_2_4": 0.0503,
+      "C_2_5": 0.226
+    },
+    "node_activation_after": {
+      "C_2_1": 0.1152,
+      "C_2_2": 0.0503,
+      "C_2_3": 0.0503,
+      "C_2_4": 0.0503,
+      "C_2_5": 0.1769
+    },
+    "activation_diff": {
+      "C_2_1": -0.0177,
+      "C_2_2": 0.0,
+      "C_2_3": 0.0,
+      "C_2_4": 0.0,
+      "C_2_5": -0.0491
+    },
+    "reconstructed_narrative": "試験当日は時間ギリギリまで解ききり、見直しも終えました。難しい問題もありましたが、やりきった感覚があったので、その結果がどうであれ、努力したこと自体に価値があると思います。結果を待つ間も、試験を通じて得た学びや成長を振り返ることができ、今後の挑戦に向けての自信につながっています。",
+    "intervention_summary": "感情フィルターによる過剰な期待や不安のバイアスが緩和され、結果に対する期待よりも過程の価値を認識する視点が強まりました。これにより、結果を待つ時間が不安ではなく、自己成長を振り返る機会として捉えられるようになっています。",
+    "bias_severity_score": 0.0
+  }
+}

@@ -70,35 +70,19 @@
       <tbody>
             <tr>
               <td><span class="badge-seed">EF</span></td>
-              <td><strong>EF_fear</strong> → <strong>本当は全く進んでいないのに弱みを見せたく</strong><div class="reason-sub">【偏り検知】感情フィルター（EF_fear）による「本当は全く進んでいないのに弱みを見せたく」への過剰バイアス緩和</div></td>
-              <td class="num-cell">+0.90</td>
+              <td><strong>EF_sadness</strong> → <strong>おめでとうと言う</strong><div class="reason-sub">【偏り検知】感情フィルター（EF_sadness）による「おめでとうと言う」への過剰バイアス緩和</div></td>
+              <td class="num-cell">-0.85</td>
               <td class="num-cell arrow-cell">→</td>
-              <td class="num-cell after-seed">+0.70 <span class="delta-seed">(-0.20)</span></td>
-            </tr>
-            
-            <tr>
-              <td><span class="badge-seed">EF</span></td>
-              <td><strong>EF_fear</strong> → <strong>大丈夫です、順調です</strong><div class="reason-sub">【偏り検知】感情フィルター（EF_fear）による「大丈夫です、順調です」への過剰バイアス緩和</div></td>
-              <td class="num-cell">+0.85</td>
-              <td class="num-cell arrow-cell">→</td>
-              <td class="num-cell after-seed">+0.66 <span class="delta-seed">(-0.19)</span></td>
+              <td class="num-cell after-seed">-0.66 <span class="delta-seed">(+0.19)</span></td>
             </tr>
             </tbody>
     </table>
     <div class="seed-nodes-grid">
             <div class="seed-node-box">
-              <div class="sn-title">★ 偏り検知ノード：大丈夫です、順調です</div>
+              <div class="sn-title">★ 偏り検知ノード：おめでとうと言う</div>
               <div class="sn-metrics">
-                介入前活性度: <strong>0.15</strong> → 介入後活性度: <strong>0.16</strong>
-                <span class="delta-seed">実変化 Δc = +0.01</span>
-              </div>
-            </div>
-            
-            <div class="seed-node-box">
-              <div class="sn-title">★ 偏り検知ノード：本当は全く進んでいないのに弱みを見せたく</div>
-              <div class="sn-metrics">
-                介入前活性度: <strong>0.67</strong> → 介入後活性度: <strong>0.57</strong>
-                <span class="delta-seed">実変化 Δc = -0.10</span>
+                介入前活性度: <strong>0.05</strong> → 介入後活性度: <strong>0.05</strong>
+                <span class="delta-seed">実変化 Δc = +0.00</span>
               </div>
             </div>
             </div>
@@ -118,19 +102,19 @@
                 <span class="turn-step">働きかけ #1</span>
                 <span class='badge-other-t'>時刻 t=4 の偏りへの働きかけ（波及連動）</span>
               </div>
-              <div class="turn-focus-line">狙いとする偏り箇所：<strong>自己否定の悪循環</strong></div>
-              <div class="turn-speech">「自分が無能だと感じてしまうのは、何かを失敗した時に強く思い込んでしまうからかもしれませんね。でも、失敗は成長の一部ですし、新しい視点を得るチャンスでもありますよ。」</div>
-              <div class="turn-effect"><strong>▶ 意図された構造変容：</strong> 失敗を自己否定ではなく、学びの機会として捉える視点転換を促す</div>
+              <div class="turn-focus-line">狙いとする偏り箇所：<strong>後悔のループ</strong></div>
+              <div class="turn-speech">「あなたが『あの時もっと…』と後悔していることは、過去の選択に対する厳しい見方をしているからかもしれませんね。でも、もしかしたら、その選択自体には意味があったのかもしれない、と考えたことはありますか？」</div>
+              <div class="turn-effect"><strong>▶ 意図された構造変容：</strong> 過去の選択に対する厳しい見方を和らげ、そこに意味や学びを見出す視点を促す</div>
             </div>
             
-            <div class="turn-card">
+            <div class="turn-card active-turn">
               <div class="turn-header">
                 <span class="turn-step">働きかけ #2</span>
-                <span class='badge-other-t'>時刻 t=5 の偏りへの働きかけ（波及連動）</span>
+                <span class='badge-this-t'>★ この時刻 (t=6) の偏りへの直接働きかけ</span>
               </div>
-              <div class="turn-focus-line">狙いとする偏り箇所：<strong>恐怖の過剰バイアス</strong></div>
-              <div class="turn-speech">「そうですね。恐れや不安を感じるのは自然ですが、それを少しずつ和らげて、安心してチームと協力できるようになるといいですね。」</div>
-              <div class="turn-effect"><strong>▶ 意図された構造変容：</strong> 恐怖を和らげて、相談や協力を求めることへの抵抗感を減らす</div>
+              <div class="turn-focus-line">狙いとする偏り箇所：<strong>自己評価の偏り</strong></div>
+              <div class="turn-speech">「知人の成功を聞いたとき、才能の差を考えてしまったようですが、もしかしたらそれはあなた自身の価値を見落としてしまう原因になっているかもしれません。あなた自身のペースや成長も大切にしてみませんか？」</div>
+              <div class="turn-effect"><strong>▶ 意図された構造変容：</strong> 他者との比較ではなく、自分自身の成長や価値に目を向ける視点を促す</div>
             </div>
             
   </div>
@@ -139,12 +123,12 @@
     <div class="section-title green">③ シードから周辺構造への波及結果（二次的変化）</div>
     <details open>
       <summary style="cursor:pointer; font-weight:bold; color:#047857; margin-bottom:6px;">
-        波及したエッジ一覧（3 本）と周辺ノードの活性度変化
+        波及したエッジ一覧（2 本）と周辺ノードの活性度変化
       </summary>
       <ul style="margin:4px 0 10px; padding-left:18px; font-size:12px;">
-        <li><span class='badge-prop'>FCM / 距離1</span> 本当は全く進んでいないのに → 本当は全く進んでいないのに弱みを見せたく : +0.90 → <span class='delta-prop'>+0.70 (-0.20)</span></li><li><span class='badge-prop'>FCM / 距離1</span> 進捗どうですか？手伝いましょうか？ → 大丈夫です、順調です : -0.80 → <span class='delta-prop'>-0.62 (+0.18)</span></li><li><span class='badge-prop'>FCM / 距離1</span> 本当は全く進んでいないのに弱みを見せたく → 大丈夫です、順調です : -0.70 → <span class='delta-prop'>-0.55 (+0.15)</span></li>
+        <li><span class='badge-prop'>FCM / 距離1</span> 無事に合格しました → おめでとうと言う : -0.90 → <span class='delta-prop'>-0.70 (+0.20)</span></li><li><span class='badge-prop'>FCM / 距離1</span> 同じように勉強したのに受かった人と落ちた自分で何が違うんだろう、やっぱり私には才能がないんだ → おめでとうと言う : -0.80 → <span class='delta-prop'>-0.62 (+0.18)</span></li>
       </ul>
-      <div class='node-row'><span>進捗どうですか？手伝いましょうか？</span><span>0.05 → <b>0.05</b> <span class='delta-prop'>(Δc=+0.00)</span></span></div><div class='node-row'><span>手伝いましょうかと連絡が来ました</span><span>0.05 → <b>0.05</b> <span class='delta-prop'>(Δc=+0.00)</span></span></div><div class='node-row'><span>本当は全く進んでいないのに</span><span>0.05 → <b>0.05</b> <span class='delta-prop'>(Δc=+0.00)</span></span></div>
+      <div class='node-row'><span>無事に合格しました</span><span>0.05 → <b>0.05</b> <span class='delta-prop'>(Δc=+0.00)</span></span></div><div class='node-row'><span>同じように勉強したのに受かった人と落ちた自分で何が違うんだろう、やっぱり私には才能がないんだ</span><span>0.05 → <b>0.05</b> <span class='delta-prop'>(Δc=+0.00)</span></span></div>
     </details>
   </div>
 </body>

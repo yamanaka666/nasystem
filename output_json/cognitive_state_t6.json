@@ -1,0 +1,140 @@
+{
+  "time_step": 6,
+  "narrative": "数日後、同じ試験を受けていた知人が『無事に合格しました』と話しているのを聞きました。おめでとうと言う気にもなれず、『同じように勉強したのに受かった人と落ちた自分で何が違うんだろう、やっぱり私には才能がないんだ』と深く落ち込みました。",
+  "environment": "数日後、同じ試験を受けていた知人が『無事に合格しました』と話しているのを聞きました。",
+  "action": "おめでとうと言う気にもなれず、『同じように勉強したのに受かった人と落ちた自分で何が違うんだろう、やっぱり私には才能がないんだ』と深く落ち込みました。",
+  "impact": {
+    "無事に合格しました": 0.0,
+    "同じように勉強したのに受かった人と落ちた自分で何が違うんだろう、やっぱり私には才能がないんだ": 0.0,
+    "おめでとうと言う": -1.0,
+    "落ちるに": 1.0
+  },
+  "is_final_step": false,
+  "nodes": {
+    "C_6_1": {
+      "id": "C_6_1",
+      "label": "無事に合格しました",
+      "wrime_emotions": {
+        "joy": 0.167,
+        "sadness": 0.799,
+        "anticipation": 0.003,
+        "surprise": 0.002,
+        "anger": 0.0,
+        "fear": 0.007,
+        "disgust": 0.005,
+        "trust": 0.001
+      },
+      "activation": 1.0
+    },
+    "C_6_2": {
+      "id": "C_6_2",
+      "label": "同じように勉強したのに受かった人と落ちた自分で何が違うんだろう、やっぱり私には才能がないんだ",
+      "wrime_emotions": {
+        "joy": 0.006,
+        "sadness": 0.98,
+        "anticipation": 0.007,
+        "surprise": 0.005,
+        "anger": 0.003,
+        "fear": 0.009,
+        "disgust": 0.014,
+        "trust": 0.002
+      },
+      "activation": 1.0
+    },
+    "C_6_3": {
+      "id": "C_6_3",
+      "label": "おめでとうと言う",
+      "wrime_emotions": {
+        "joy": 0.008,
+        "sadness": 0.978,
+        "anticipation": 0.006,
+        "surprise": 0.005,
+        "anger": 0.002,
+        "fear": 0.008,
+        "disgust": 0.012,
+        "trust": 0.001
+      },
+      "activation": 1.0
+    }
+  },
+  "edges": [
+    {
+      "source_id": "C_6_1",
+      "target_id": "C_6_3",
+      "weight": -0.9,
+      "layer": "FCM",
+      "reasoning": "知人の合格情報が『おめでとうと言う』気持ちを抑制したため、負の因果関係があると推測される。"
+    },
+    {
+      "source_id": "C_6_2",
+      "target_id": "C_6_3",
+      "weight": -0.8,
+      "layer": "FCM",
+      "reasoning": "『同じように勉強したのに受かった人と落ちた自分で何が違うんだろう』という認知が『おめでとうと言う』気持ちを抑制したため、負の因果関係があると推測される。"
+    },
+    {
+      "source_id": "EF_sadness",
+      "target_id": "C_6_3",
+      "weight": -0.85,
+      "layer": "EF",
+      "reasoning": "悲しみの感情が『おめでとうと言う』気持ちを抑制し、消極的な反応を引き起こしたため、負の影響があると推測される。"
+    }
+  ],
+  "intervention": {
+    "target_time_step": 6,
+    "detected_loops": [],
+    "edge_perturbations": [
+      {
+        "source_id": "EF_sadness",
+        "target_id": "C_6_3",
+        "layer": "EF",
+        "old_weight": -0.85,
+        "new_weight": -0.663,
+        "delta_weight": 0.187,
+        "reason": "【偏り検知】感情フィルター（EF_sadness）による「おめでとうと言う」への過剰バイアス緩和",
+        "is_seed": true,
+        "hop_distance": 0
+      },
+      {
+        "source_id": "C_6_1",
+        "target_id": "C_6_3",
+        "layer": "FCM",
+        "old_weight": -0.9,
+        "new_weight": -0.702,
+        "delta_weight": 0.198,
+        "reason": "【偏り検知】感情フィルター（EF_sadness）による「おめでとうと言う」への過剰バイアス緩和",
+        "is_seed": false,
+        "hop_distance": 1
+      },
+      {
+        "source_id": "C_6_2",
+        "target_id": "C_6_3",
+        "layer": "FCM",
+        "old_weight": -0.8,
+        "new_weight": -0.624,
+        "delta_weight": 0.176,
+        "reason": "【偏り検知】感情フィルター（EF_sadness）による「おめでとうと言う」への過剰バイアス緩和",
+        "is_seed": false,
+        "hop_distance": 1
+      }
+    ],
+    "node_activation_before": {
+      "C_6_1": 0.0503,
+      "C_6_2": 0.0503,
+      "C_6_3": 0.0503
+    },
+    "node_activation_after": {
+      "C_6_1": 0.0503,
+      "C_6_2": 0.0503,
+      "C_6_3": 0.0503
+    },
+    "activation_diff": {
+      "C_6_1": 0.0,
+      "C_6_2": 0.0,
+      "C_6_3": 0.0
+    },
+    "reconstructed_narrative": "知人が合格したと聞いたときは少し落ち込んだものの、今はその出来事を通じて自分の目標を再確認する機会だったと思っています。彼を祝福することで、私自身も次に向けて前向きな気持ちになれました。今は自分のペースで進んでいけることに感謝しています。",
+    "intervention_summary": "感情フィルターによる過剰な悲しみのバイアスが緩和され、他者の成功を祝福することが自分自身の成長や次のステップへの準備に繋がるという柔軟な視点が生まれました。",
+    "bias_severity_score": 0.0
+  }
+}

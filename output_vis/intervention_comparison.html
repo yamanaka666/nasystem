@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>全時系列 u_th 認知変容・物語再構築 比較ビューア</title>
+<style>
+  body { font-family: sans-serif; margin: 16px; background: #f4f6f9; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  .tab-btn { padding: 8px 16px; border: none; background: #dce3ec; border-radius: 6px; cursor: pointer; font-weight: bold; }
+  .tab-btn.active { background: #047857; color: #fff; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+  .card { background: #fff; padding: 14px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+  .before { border-top: 5px solid #dc2626; }
+  .after { border-top: 5px solid #059669; }
+  .uth-box { background: #ecfdf5; padding: 12px 16px; border-left: 5px solid #059669; border-radius: 6px; margin-bottom: 14px; }
+</style>
+</head>
+<body>
+  <h3>全時系列 認知変容（u_th）および物語再構築の比較（t=1 〜 t=8）</h3>
+  <div class="tabs"><button class="tab-btn active" onclick="openTab(1, this)">t=1</button><button class="tab-btn " onclick="openTab(2, this)">t=2</button><button class="tab-btn " onclick="openTab(3, this)">t=3</button><button class="tab-btn " onclick="openTab(4, this)">t=4</button><button class="tab-btn " onclick="openTab(5, this)">t=5</button><button class="tab-btn " onclick="openTab(6, this)">t=6</button><button class="tab-btn " onclick="openTab(7, this)">t=7</button><button class="tab-btn " onclick="openTab(8, this)">t=8</button></div>
+  
+            <div id="panel-1" class="panel" style="display:block;">
+              <div class="uth-box">
+                <strong>[t=1] 導出された介入ベクトル u_th と構造全体への波及:</strong>
+                <ul></ul>
+                <p><strong>変容の経過・視点の変化:</strong> 認知構造全体の変容が穏やかだったため、極端な自己否定や過度な期待から少し距離を置き、努力の過程そのものに価値を見出す視点が自然に現れました。</p>
+              </div>
+              <div class="grid">
+                <div class="card before">
+                  <h3>変容前（ドミナント・ストーリー）</h3>
+                  <p>ずっと取りたかった専門資格の試験に向けて、半年間、仕事やプライベートの時間を削って毎日勉強を続けました。大変でしたが、合格してキャリアを広げたいと思って必死に頑張っていたんです。</p>
+                  <iframe class="comp-frame" src="cognitive_vis_t1.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+                <div class="card after">
+                  <h3>変容後（オルタナティブ・ストーリー）</h3>
+                  <p>半年間、仕事やプライベートの時間を削って勉強を続けたことは確かに大変でしたが、その過程で自分の忍耐力や集中力を高めることができたと思います。試験の結果がどうであれ、この経験が私のキャリアや人生において新たな視点を与えてくれたと感じています。</p>
+                  <iframe class="comp-frame" src="cognitive_after_t1.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+              </div>
+            </div>
+            
+            <div id="panel-2" class="panel" style="display:none;">
+              <div class="uth-box">
+                <strong>[t=2] 導出された介入ベクトル u_th と構造全体への波及:</strong>
+                <ul><li><strong>[EF] EF_sadness → C_2_1</strong>: -0.80 → <span style='color:#047857;font-weight:bold;'>-0.62</span> (【偏り検知】感情フィルター（EF_sadness）による「きっと合格できているはず」への過剰バイアス緩和)</li><li><strong>[EF] EF_surprise → C_2_5</strong>: -0.70 → <span style='color:#047857;font-weight:bold;'>-0.55</span> (【偏り検知】感情フィルター（EF_surprise）による「結果を待つ」への過剰バイアス緩和)</li><li><strong>[FCM] C_2_1 → C_2_5</strong>: +0.70 → <span style='color:#047857;font-weight:bold;'>+0.55</span> (【偏り検知】感情フィルター（EF_surprise）による「結果を待つ」への過剰バイアス緩和)</li><li><strong>[FCM] C_2_4 → C_2_1</strong>: +0.60 → <span style='color:#047857;font-weight:bold;'>+0.47</span> (【偏り検知】感情フィルター（EF_sadness）による「きっと合格できているはず」への過剰バイアス緩和)</li></ul>
+                <p><strong>変容の経過・視点の変化:</strong> 感情フィルターによる過剰な期待や不安のバイアスが緩和され、結果に対する期待よりも過程の価値を認識する視点が強まりました。これにより、結果を待つ時間が不安ではなく、自己成長を振り返る機会として捉えられるようになっています。</p>
+              </div>
+              <div class="grid">
+                <div class="card before">
+                  <h3>変容前（ドミナント・ストーリー）</h3>
+                  <p>試験当日は時間ギリギリまで解ききり、見直しも終えました。難しい問題もありましたが、やりきった感覚があったので、結果を待つ間は『きっと合格できているはず』と期待していました。</p>
+                  <iframe class="comp-frame" data-src="cognitive_vis_t2.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+                <div class="card after">
+                  <h3>変容後（オルタナティブ・ストーリー）</h3>
+                  <p>試験当日は時間ギリギリまで解ききり、見直しも終えました。難しい問題もありましたが、やりきった感覚があったので、その結果がどうであれ、努力したこと自体に価値があると思います。結果を待つ間も、試験を通じて得た学びや成長を振り返ることができ、今後の挑戦に向けての自信につながっています。</p>
+                  <iframe class="comp-frame" data-src="cognitive_after_t2.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+              </div>
+            </div>
+            
+            <div id="panel-3" class="panel" style="display:none;">
+              <div class="uth-box">
+                <strong>[t=3] 導出された介入ベクトル u_th と構造全体への波及:</strong>
+                <ul><li><strong>[EF] EF_sadness → C_3_1</strong>: +0.95 → <span style='color:#047857;font-weight:bold;'>+0.74</span> (【偏り検知】感情フィルター（EF_sadness）による「不合格」への過剰バイアス緩和)</li><li><strong>[EF] EF_sadness → C_3_5</strong>: +0.90 → <span style='color:#047857;font-weight:bold;'>+0.70</span> (【偏り検知】感情フィルター（EF_sadness）による「真っ白に」への過剰バイアス緩和)</li><li><strong>[EF] EF_sadness → C_3_4</strong>: +0.85 → <span style='color:#047857;font-weight:bold;'>+0.66</span> (【偏り検知】感情フィルター（EF_sadness）による「あと1問合っていれば」への過剰バイアス緩和)</li><li><strong>[FCM] C_3_1 → C_3_4</strong>: +0.90 → <span style='color:#047857;font-weight:bold;'>+0.70</span> (【偏り検知】感情フィルター（EF_sadness）による「あと1問合っていれば」への過剰バイアス緩和)</li><li><strong>[FCM] C_3_4 → C_3_5</strong>: +0.80 → <span style='color:#047857;font-weight:bold;'>+0.62</span> (【偏り検知】感情フィルター（EF_sadness）による「真っ白に」への過剰バイアス緩和)</li><li><strong>[FCM] C_3_5 → C_3_1</strong>: -0.70 → <span style='color:#047857;font-weight:bold;'>-0.55</span> (【偏り検知】感情フィルター（EF_sadness）による「不合格」への過剰バイアス緩和)</li></ul>
+                <p><strong>変容の経過・視点の変化:</strong> 感情フィルター（EF_sadness）による過剰なバイアスが緩和され、極端な悲しみや無力感が和らいだことで、次の挑戦への希望や努力の価値を自然に感じられる視点が立ち上がった。認知構造全体の偏りが減少し、柔軟な解釈が可能になった結果、過去の努力を前向きに捉えることができるようになった。</p>
+              </div>
+              <div class="grid">
+                <div class="card before">
+                  <h3>変容前（ドミナント・ストーリー）</h3>
+                  <p>合格発表の日、画面を開くと『不合格』の文字がありました。点数を見ると、合格ラインまであと3点だけ足りませんでした。あと1問合っていれば受かったのにと思うと、頭が真っ白になって悔しさとショックで動けなくなりました。</p>
+                  <iframe class="comp-frame" data-src="cognitive_vis_t3.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+                <div class="card after">
+                  <h3>変容後（オルタナティブ・ストーリー）</h3>
+                  <p>合格発表の日に画面を開いて『不合格』の文字を見た時は、確かにショックでした。でも、あと少しで合格だったことを考えると、次に向けての希望が持てます。今回の試験で学んだことがたくさんあり、それを活かして次の挑戦に取り組むことができると思います。過去の努力は無駄ではなく、これからの成長の土台になると感じています。</p>
+                  <iframe class="comp-frame" data-src="cognitive_after_t3.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+              </div>
+            </div>
+            
+            <div id="panel-4" class="panel" style="display:none;">
+              <div class="uth-box">
+                <strong>[t=4] 導出された介入ベクトル u_th と構造全体への波及:</strong>
+                <ul><li><strong>[EF] EF_sadness → C_4_1</strong>: +0.95 → <span style='color:#047857;font-weight:bold;'>+0.74</span> (【偏り検知】感情フィルター（EF_sadness）による「あの時もっと別の参考書をやっていれば」への過剰バイアス緩和)</li><li><strong>[EF] EF_sadness → C_4_3</strong>: +0.95 → <span style='color:#047857;font-weight:bold;'>+0.74</span> (【偏り検知】感情フィルター（EF_sadness）による「あの日休まずに」への過剰バイアス緩和)</li></ul>
+                <p><strong>変容の経過・視点の変化:</strong> 感情フィルターによる過去の選択への過剰な悲しみのバイアスが緩和され、認知構造全体が少しずつ落ち着いたことで、過去の出来事を新しい学びとして捉え、未来への希望を見出す視点が自然に湧き上がるようになった。</p>
+              </div>
+              <div class="grid">
+                <div class="card before">
+                  <h3>変容前（ドミナント・ストーリー）</h3>
+                  <p>時間が経つにつれて、『あの時もっと別の参考書をやっていれば』『あの日休まずに勉強していれば』と後悔ばかりが頭をぐるぐる回り始めました。結局、自分の詰めが甘かったせいだと思うと、自分が情けなくて嫌悪感でいっぱいになりました。</p>
+                  <iframe class="comp-frame" data-src="cognitive_vis_t4.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+                <div class="card after">
+                  <h3>変容後（オルタナティブ・ストーリー）</h3>
+                  <p>合格発表の日に不合格の文字を見た時はショックでしたが、今振り返ると、あの経験は次に進むための貴重な学びだったと思います。過去の選択に後悔するよりも、今できることに集中し、次の挑戦に向けて準備を進めることが大切だと感じています。努力は決して無駄ではなく、これからの成長の糧になると信じています。</p>
+                  <iframe class="comp-frame" data-src="cognitive_after_t4.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+              </div>
+            </div>
+            
+            <div id="panel-5" class="panel" style="display:none;">
+              <div class="uth-box">
+                <strong>[t=5] 導出された介入ベクトル u_th と構造全体への波及:</strong>
+                <ul><li><strong>[EF] EF_sadness → C_5_2</strong>: +0.95 → <span style='color:#047857;font-weight:bold;'>+0.74</span> (【偏り検知】感情フィルター（EF_sadness）による「あの不合格の画面を思い出して」への過剰バイアス緩和)</li><li><strong>[EF] EF_sadness → C_5_3</strong>: +0.92 → <span style='color:#047857;font-weight:bold;'>+0.72</span> (【偏り検知】感情フィルター（EF_sadness）による「半年間あんなに時間を費やしたのに」への過剰バイアス緩和)</li><li><strong>[EF] EF_sadness → C_5_1</strong>: +0.90 → <span style='color:#047857;font-weight:bold;'>+0.70</span> (【偏り検知】感情フィルター（EF_sadness）による「机の上に置いてある」への過剰バイアス緩和)</li><li><strong>[FCM] C_5_2 → C_5_1</strong>: +0.80 → <span style='color:#047857;font-weight:bold;'>+0.62</span> (【偏り検知】感情フィルター（EF_sadness）による「机の上に置いてある」への過剰バイアス緩和)</li><li><strong>[FCM] C_5_3 → C_5_2</strong>: +0.70 → <span style='color:#047857;font-weight:bold;'>+0.55</span> (【偏り検知】感情フィルター（EF_sadness）による「あの不合格の画面を思い出して」への過剰バイアス緩和)</li></ul>
+                <p><strong>変容の経過・視点の変化:</strong> 感情フィルターの悲しみが和らいだことで、過去の出来事に対する過剰なネガティブな結びつきが緩和され、努力の価値を再評価し、未来に向けた準備の視点が自然に生まれた。</p>
+              </div>
+              <div class="grid">
+                <div class="card before">
+                  <h3>変容前（ドミナント・ストーリー）</h3>
+                  <p>机の上に置いてあるテキストやノートを見るたびに、あの不合格の画面を思い出して胸が苦しくなりました。半年間あんなに時間を費やしたのに結果が出なかったのだから、あの時間は全部無駄だったんだと感じて、教材をすべて段ボールにしまいました。</p>
+                  <iframe class="comp-frame" data-src="cognitive_vis_t5.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+                <div class="card after">
+                  <h3>変容後（オルタナティブ・ストーリー）</h3>
+                  <p>不合格の結果を見た時は本当に辛かったですが、今はその経験を通じて学んだことがたくさんあると感じています。半年間の努力は無駄ではなく、自分を成長させるための大切な時間だったと思います。机の上の教材を見るたびに、次のステップに進むための準備ができていると感じるようになりました。</p>
+                  <iframe class="comp-frame" data-src="cognitive_after_t5.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+              </div>
+            </div>
+            
+            <div id="panel-6" class="panel" style="display:none;">
+              <div class="uth-box">
+                <strong>[t=6] 導出された介入ベクトル u_th と構造全体への波及:</strong>
+                <ul><li><strong>[EF] EF_sadness → C_6_3</strong>: -0.85 → <span style='color:#047857;font-weight:bold;'>-0.66</span> (【偏り検知】感情フィルター（EF_sadness）による「おめでとうと言う」への過剰バイアス緩和)</li><li><strong>[FCM] C_6_1 → C_6_3</strong>: -0.90 → <span style='color:#047857;font-weight:bold;'>-0.70</span> (【偏り検知】感情フィルター（EF_sadness）による「おめでとうと言う」への過剰バイアス緩和)</li><li><strong>[FCM] C_6_2 → C_6_3</strong>: -0.80 → <span style='color:#047857;font-weight:bold;'>-0.62</span> (【偏り検知】感情フィルター（EF_sadness）による「おめでとうと言う」への過剰バイアス緩和)</li></ul>
+                <p><strong>変容の経過・視点の変化:</strong> 感情フィルターによる過剰な悲しみのバイアスが緩和され、他者の成功を祝福することが自分自身の成長や次のステップへの準備に繋がるという柔軟な視点が生まれました。</p>
+              </div>
+              <div class="grid">
+                <div class="card before">
+                  <h3>変容前（ドミナント・ストーリー）</h3>
+                  <p>数日後、同じ試験を受けていた知人が『無事に合格しました』と話しているのを聞きました。おめでとうと言う気にもなれず、『同じように勉強したのに受かった人と落ちた自分で何が違うんだろう、やっぱり私には才能がないんだ』と深く落ち込みました。</p>
+                  <iframe class="comp-frame" data-src="cognitive_vis_t6.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+                <div class="card after">
+                  <h3>変容後（オルタナティブ・ストーリー）</h3>
+                  <p>知人が合格したと聞いたときは少し落ち込んだものの、今はその出来事を通じて自分の目標を再確認する機会だったと思っています。彼を祝福することで、私自身も次に向けて前向きな気持ちになれました。今は自分のペースで進んでいけることに感謝しています。</p>
+                  <iframe class="comp-frame" data-src="cognitive_after_t6.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+              </div>
+            </div>
+            
+            <div id="panel-7" class="panel" style="display:none;">
+              <div class="uth-box">
+                <strong>[t=7] 導出された介入ベクトル u_th と構造全体への波及:</strong>
+                <ul><li><strong>[EF] EF_sadness → C_7_3</strong>: -0.95 → <span style='color:#047857;font-weight:bold;'>-0.74</span> (【偏り検知】感情フィルター（EF_sadness）による「落ちるに」への過剰バイアス緩和)</li><li><strong>[EF] EF_sadness → C_7_2</strong>: -0.90 → <span style='color:#047857;font-weight:bold;'>-0.70</span> (【偏り検知】感情フィルター（EF_sadness）による「半年間頑張っても」への過剰バイアス緩和)</li><li><strong>[EF] EF_sadness → C_7_1</strong>: -0.85 → <span style='color:#047857;font-weight:bold;'>-0.66</span> (【偏り検知】感情フィルター（EF_sadness）による「来年の試験の案内メールが届きましたが」への過剰バイアス緩和)</li><li><strong>[FCM] C_7_2 → C_7_3</strong>: -0.90 → <span style='color:#047857;font-weight:bold;'>-0.70</span> (【偏り検知】感情フィルター（EF_sadness）による「落ちるに」への過剰バイアス緩和)</li><li><strong>[FCM] C_7_1 → C_7_2</strong>: -0.80 → <span style='color:#047857;font-weight:bold;'>-0.62</span> (【偏り検知】感情フィルター（EF_sadness）による「半年間頑張っても」への過剰バイアス緩和)</li><li><strong>[FCM] C_7_3 → C_7_1</strong>: -0.70 → <span style='color:#047857;font-weight:bold;'>-0.55</span> (【偏り検知】感情フィルター（EF_sadness）による「来年の試験の案内メールが届きましたが」への過剰バイアス緩和)</li></ul>
+                <p><strong>変容の経過・視点の変化:</strong> 感情フィルター（EF_sadness）が緩和されたことで、過去の失敗に対する極端な悲観的認知が和らぎ、試験の準備に対する柔軟な視点が生まれました。これにより、失敗を成長の一部として捉え、前向きに取り組む姿勢が強調されています。</p>
+              </div>
+              <div class="grid">
+                <div class="card before">
+                  <h3>変容前（ドミナント・ストーリー）</h3>
+                  <p>来年の試験の案内メールが届きましたが、開く気力も起きませんでした。また半年間頑張ってもどうせ落ちるに決まっている、もう一度あの惨めな気持ちを味わうくらいなら最初から受けない方がいいと思うようになりました。</p>
+                  <iframe class="comp-frame" data-src="cognitive_vis_t7.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+                <div class="card after">
+                  <h3>変容後（オルタナティブ・ストーリー）</h3>
+                  <p>来年の試験の案内メールを開くのは少し躊躇しましたが、今はそれを受け止める準備ができています。以前の失敗を思い出すこともありますが、それが私の成長の一部だと感じています。試験に向けて自分のペースで準備を進め、結果に関係なく自分を誇れるようになりたいです。</p>
+                  <iframe class="comp-frame" data-src="cognitive_after_t7.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+              </div>
+            </div>
+            
+            <div id="panel-8" class="panel" style="display:none;">
+              <div class="uth-box">
+                <strong>[t=8] 導出された介入ベクトル u_th と構造全体への波及:</strong>
+                <ul><li><strong>[EF] EF_sadness → C_8_1</strong>: +0.90 → <span style='color:#047857;font-weight:bold;'>+0.70</span> (【偏り検知】感情フィルター（EF_sadness）による「ここ一番で結果を出せない」への過剰バイアス緩和)</li><li><strong>[FCM] C_8_1 → C_8_2</strong>: -0.70 → <span style='color:#047857;font-weight:bold;'>-0.59</span> (シード「ここ一番で結果を出せない」の緩和に伴う波及（距離1）)</li><li><strong>[EF] EF_sadness → C_8_2</strong>: -0.50 → <span style='color:#047857;font-weight:bold;'>-0.44</span> (シード「ここ一番で結果を出せない」の緩和に伴う波及（距離1）)</li></ul>
+                <p><strong>変容の経過・視点の変化:</strong> 感情フィルターの悲しみが緩和され、過去の失敗を成長の一部として捉えられるようになりました。これにより、試験に向けて準備を進めることに対する不安が減り、結果に関係なく自分を誇るという柔軟な視点が生まれました。</p>
+              </div>
+              <div class="grid">
+                <div class="card before">
+                  <h3>変容前（ドミナント・ストーリー）</h3>
+                  <p>私はどれだけ努力してもここ一番で結果を出せない人間なんです。これからは高い目標を持ったり、自分の限界に挑戦したりするのはやめて、無難に過ごそうと思います。</p>
+                  <iframe class="comp-frame" data-src="cognitive_vis_t8.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+                <div class="card after">
+                  <h3>変容後（オルタナティブ・ストーリー）</h3>
+                  <p>試験の案内メールを開くときに少し不安を感じることはありますが、それは自然なことだと思います。以前の失敗は私の成長の一部であり、今はその経験を活かして準備を進めています。結果がどうであれ、自分の努力を誇りに思えるようにしたいです。</p>
+                  <iframe class="comp-frame" data-src="cognitive_after_t8.html?nolegend=1" width="100%" height="580px" frameborder="0"></iframe>
+                </div>
+              </div>
+            </div>
+            
+  <script>
+    function openTab(t, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.style.display = 'none');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      const targetPanel = document.getElementById('panel-' + t);
+      if (targetPanel) {
+        targetPanel.style.display = 'block';
+        targetPanel.querySelectorAll('iframe.comp-frame').forEach(fr => {
+          const pendingSrc = fr.getAttribute('data-src');
+          if (pendingSrc && !fr.getAttribute('src')) {
+            fr.setAttribute('src', pendingSrc);
+          } else if (fr.contentWindow) {
+            fr.contentWindow.dispatchEvent(new Event('resize'));
+          }
+        });
+      }
+      if (btn) btn.classList.add('active');
+    }
+
+    window.addEventListener("load", () => {
+      const params = new URLSearchParams(window.location.search);
+
+      // iframe内（embed=1）では、親画面のボタンと重複するため見出し・タブを非表示にする
+      if (params.get("embed") === "1") {
+        const titleEl = document.querySelector("h3");
+        const tabsEl = document.querySelector(".tabs");
+        if (titleEl) titleEl.style.display = "none";
+        if (tabsEl) tabsEl.style.display = "none";
+        document.body.style.margin = "8px 12px";
+      }
+
+      // URLパラメータ ?t=N がある場合に該当タブを初期表示
+      const tParam = params.get("t");
+      if (tParam) {
+        const targetBtn = Array.from(document.querySelectorAll(".tab-btn"))
+          .find(b => b.textContent.trim() === `t=${tParam}`);
+        openTab(tParam, targetBtn);
+      }
+    });
+  </script>
+</body>
+</html>

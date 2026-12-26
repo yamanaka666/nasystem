@@ -1,0 +1,195 @@
+{
+  "time_step": 7,
+  "narrative": "来年の試験の案内メールが届きましたが、開く気力も起きませんでした。また半年間頑張ってもどうせ落ちるに決まっている、もう一度あの惨めな気持ちを味わうくらいなら最初から受けない方がいいと思うようになりました。",
+  "environment": "来年の試験の案内メールが届きましたが、開く気力も起きませんでした。",
+  "action": "また半年間頑張ってもどうせ落ちるに決まっている、もう一度あの惨めな気持ちを味わうくらいなら最初から受けない方がいいと思うようになりました。",
+  "impact": {
+    "来年の試験の案内メールが届きましたが": -1.0,
+    "半年間頑張っても": -1.0,
+    "落ちるに": -1.0,
+    "ここ一番で結果を出せない": 1.0,
+    "高い目標を持ったり": 1.0
+  },
+  "is_final_step": false,
+  "nodes": {
+    "C_7_1": {
+      "id": "C_7_1",
+      "label": "来年の試験の案内メールが届きましたが",
+      "wrime_emotions": {
+        "joy": 0.009,
+        "sadness": 0.792,
+        "anticipation": 0.006,
+        "surprise": 0.002,
+        "anger": 0.001,
+        "fear": 0.145,
+        "disgust": 0.034,
+        "trust": 0.001
+      },
+      "activation": 1.0
+    },
+    "C_7_2": {
+      "id": "C_7_2",
+      "label": "半年間頑張っても",
+      "wrime_emotions": {
+        "joy": 0.005,
+        "sadness": 0.952,
+        "anticipation": 0.007,
+        "surprise": 0.002,
+        "anger": 0.002,
+        "fear": 0.023,
+        "disgust": 0.019,
+        "trust": 0.001
+      },
+      "activation": 1.0
+    },
+    "C_7_3": {
+      "id": "C_7_3",
+      "label": "落ちるに",
+      "wrime_emotions": {
+        "joy": 0.006,
+        "sadness": 0.922,
+        "anticipation": 0.006,
+        "surprise": 0.002,
+        "anger": 0.001,
+        "fear": 0.035,
+        "disgust": 0.025,
+        "trust": 0.001
+      },
+      "activation": 1.0
+    }
+  },
+  "edges": [
+    {
+      "source_id": "C_7_1",
+      "target_id": "C_7_2",
+      "weight": -0.8,
+      "layer": "FCM",
+      "reasoning": "試験の案内メールが届くことが、半年間頑張る意欲を削ぐ要因となっているため。"
+    },
+    {
+      "source_id": "C_7_2",
+      "target_id": "C_7_3",
+      "weight": -0.9,
+      "layer": "FCM",
+      "reasoning": "半年間頑張っても落ちるという認識が強化されているため。"
+    },
+    {
+      "source_id": "C_7_3",
+      "target_id": "C_7_1",
+      "weight": -0.7,
+      "layer": "FCM",
+      "reasoning": "落ちるという認識が試験の案内メールに対するネガティブな反応を強化しているため。"
+    },
+    {
+      "source_id": "EF_sadness",
+      "target_id": "C_7_1",
+      "weight": -0.85,
+      "layer": "EF",
+      "reasoning": "悲しみの感情が試験の案内メールに対する反応をネガティブに歪め、開く気力を削いでいるため。"
+    },
+    {
+      "source_id": "EF_sadness",
+      "target_id": "C_7_2",
+      "weight": -0.9,
+      "layer": "EF",
+      "reasoning": "悲しみの感情が半年間頑張ることの無意味さを強調し、意欲を削いでいるため。"
+    },
+    {
+      "source_id": "EF_sadness",
+      "target_id": "C_7_3",
+      "weight": -0.95,
+      "layer": "EF",
+      "reasoning": "悲しみの感情が落ちることへの恐れを強化し、試験に対するネガティブな見方を強めているため。"
+    }
+  ],
+  "intervention": {
+    "target_time_step": 7,
+    "detected_loops": [],
+    "edge_perturbations": [
+      {
+        "source_id": "EF_sadness",
+        "target_id": "C_7_3",
+        "layer": "EF",
+        "old_weight": -0.95,
+        "new_weight": -0.741,
+        "delta_weight": 0.209,
+        "reason": "【偏り検知】感情フィルター（EF_sadness）による「落ちるに」への過剰バイアス緩和",
+        "is_seed": true,
+        "hop_distance": 0
+      },
+      {
+        "source_id": "EF_sadness",
+        "target_id": "C_7_2",
+        "layer": "EF",
+        "old_weight": -0.9,
+        "new_weight": -0.702,
+        "delta_weight": 0.198,
+        "reason": "【偏り検知】感情フィルター（EF_sadness）による「半年間頑張っても」への過剰バイアス緩和",
+        "is_seed": true,
+        "hop_distance": 0
+      },
+      {
+        "source_id": "EF_sadness",
+        "target_id": "C_7_1",
+        "layer": "EF",
+        "old_weight": -0.85,
+        "new_weight": -0.663,
+        "delta_weight": 0.187,
+        "reason": "【偏り検知】感情フィルター（EF_sadness）による「来年の試験の案内メールが届きましたが」への過剰バイアス緩和",
+        "is_seed": true,
+        "hop_distance": 0
+      },
+      {
+        "source_id": "C_7_2",
+        "target_id": "C_7_3",
+        "layer": "FCM",
+        "old_weight": -0.9,
+        "new_weight": -0.702,
+        "delta_weight": 0.198,
+        "reason": "【偏り検知】感情フィルター（EF_sadness）による「落ちるに」への過剰バイアス緩和",
+        "is_seed": false,
+        "hop_distance": 1
+      },
+      {
+        "source_id": "C_7_1",
+        "target_id": "C_7_2",
+        "layer": "FCM",
+        "old_weight": -0.8,
+        "new_weight": -0.624,
+        "delta_weight": 0.176,
+        "reason": "【偏り検知】感情フィルター（EF_sadness）による「半年間頑張っても」への過剰バイアス緩和",
+        "is_seed": false,
+        "hop_distance": 1
+      },
+      {
+        "source_id": "C_7_3",
+        "target_id": "C_7_1",
+        "layer": "FCM",
+        "old_weight": -0.7,
+        "new_weight": -0.546,
+        "delta_weight": 0.154,
+        "reason": "【偏り検知】感情フィルター（EF_sadness）による「来年の試験の案内メールが届きましたが」への過剰バイアス緩和",
+        "is_seed": false,
+        "hop_distance": 1
+      }
+    ],
+    "node_activation_before": {
+      "C_7_1": 0.0503,
+      "C_7_2": 0.0503,
+      "C_7_3": 0.0503
+    },
+    "node_activation_after": {
+      "C_7_1": 0.0503,
+      "C_7_2": 0.0503,
+      "C_7_3": 0.0503
+    },
+    "activation_diff": {
+      "C_7_1": 0.0,
+      "C_7_2": 0.0,
+      "C_7_3": 0.0
+    },
+    "reconstructed_narrative": "来年の試験の案内メールを開くのは少し躊躇しましたが、今はそれを受け止める準備ができています。以前の失敗を思い出すこともありますが、それが私の成長の一部だと感じています。試験に向けて自分のペースで準備を進め、結果に関係なく自分を誇れるようになりたいです。",
+    "intervention_summary": "感情フィルター（EF_sadness）が緩和されたことで、過去の失敗に対する極端な悲観的認知が和らぎ、試験の準備に対する柔軟な視点が生まれました。これにより、失敗を成長の一部として捉え、前向きに取り組む姿勢が強調されています。",
+    "bias_severity_score": 0.0
+  }
+}

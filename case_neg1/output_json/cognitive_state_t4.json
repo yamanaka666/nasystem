@@ -1,123 +1,115 @@
 {
   "time_step": 4,
-  "narrative": "惨めさと怖さでいっぱいになり、『自分は全く役に立たない無能な人間だ』と思い込みました。何か聞き返したらさらに怒られる気がして、質問も反論もせず『わかりました』とだけ言って黙り込みました。",
-  "environment": "惨めさと怖さでいっぱいになり、『自分は全く役に立たない無能な人間だ』と思い込みました。",
-  "action": "何か聞き返したらさらに怒られる気がして、質問も反論もせず『わかりました』とだけ言って黙り込みました。",
+  "narrative": "時間が経つにつれて、『あの時もっと別の参考書をやっていれば』『あの日休まずに勉強していれば』と後悔ばかりが頭をぐるぐる回り始めました。結局、自分の詰めが甘かったせいだと思うと、自分が情けなくて嫌悪感でいっぱいになりました。",
+  "environment": "時間が経つにつれて、",
+  "action": "結局、自分の詰めが甘かったせいだと思うと、自分が情けなくて嫌悪感でいっぱいになりました。",
   "impact": {
-    "自分は全く役に立たない無能な人間だ": 0.0,
-    "わかりました": 0.0,
+    "あの時もっと別の参考書をやっていれば": 0.0,
+    "時間が経つにつれて": 0.0,
+    "あの日休まずに": 0.0,
+    "自分の詰めが甘かった": 0.0,
     "いっぱいに": 0.0,
-    "惨めさと怖さでいっぱいになり": 0.0,
-    "自分は全く役に立たない": 0.0,
-    "ミーティング後修正案を作ろうと": 1.0,
-    "またダメ出しされるのが怖くて": 1.0
+    "机の上に置いてある": 1.0
   },
   "is_final_step": false,
   "nodes": {
     "C_4_1": {
       "id": "C_4_1",
-      "label": "自分は全く役に立たない無能な人間だ",
+      "label": "あの時もっと別の参考書をやっていれば",
       "wrime_emotions": {
-        "joy": 0.012,
-        "sadness": 0.041,
-        "anticipation": 0.013,
-        "surprise": 0.01,
-        "anger": 0.007,
-        "fear": 0.939,
-        "disgust": 0.008,
-        "trust": 0.003
+        "joy": 0.005,
+        "sadness": 0.968,
+        "anticipation": 0.006,
+        "surprise": 0.003,
+        "anger": 0.004,
+        "fear": 0.008,
+        "disgust": 0.021,
+        "trust": 0.001
       },
       "activation": 1.0
     },
     "C_4_2": {
       "id": "C_4_2",
-      "label": "わかりました",
+      "label": "時間が経つにつれて",
       "wrime_emotions": {
-        "joy": 0.014,
-        "sadness": 0.036,
-        "anticipation": 0.014,
-        "surprise": 0.01,
-        "anger": 0.006,
-        "fear": 0.944,
-        "disgust": 0.008,
-        "trust": 0.003
+        "joy": 0.005,
+        "sadness": 0.964,
+        "anticipation": 0.006,
+        "surprise": 0.003,
+        "anger": 0.004,
+        "fear": 0.01,
+        "disgust": 0.023,
+        "trust": 0.001
       },
       "activation": 1.0
     },
     "C_4_3": {
       "id": "C_4_3",
-      "label": "いっぱいに",
+      "label": "あの日休まずに",
       "wrime_emotions": {
-        "joy": 0.012,
-        "sadness": 0.04,
-        "anticipation": 0.012,
-        "surprise": 0.011,
-        "anger": 0.007,
-        "fear": 0.94,
-        "disgust": 0.008,
-        "trust": 0.003
+        "joy": 0.005,
+        "sadness": 0.966,
+        "anticipation": 0.006,
+        "surprise": 0.003,
+        "anger": 0.004,
+        "fear": 0.009,
+        "disgust": 0.023,
+        "trust": 0.001
       },
       "activation": 1.0
     },
     "C_4_4": {
       "id": "C_4_4",
-      "label": "惨めさと怖さでいっぱいになり",
+      "label": "自分の詰めが甘かった",
       "wrime_emotions": {
-        "joy": 0.011,
-        "sadness": 0.04,
-        "anticipation": 0.013,
-        "surprise": 0.011,
-        "anger": 0.008,
-        "fear": 0.942,
-        "disgust": 0.009,
-        "trust": 0.003
+        "joy": 0.005,
+        "sadness": 0.962,
+        "anticipation": 0.006,
+        "surprise": 0.003,
+        "anger": 0.004,
+        "fear": 0.008,
+        "disgust": 0.03,
+        "trust": 0.001
       },
       "activation": 1.0
     },
     "C_4_5": {
       "id": "C_4_5",
-      "label": "自分は全く役に立たない",
+      "label": "いっぱいに",
       "wrime_emotions": {
-        "joy": 0.01,
-        "sadness": 0.066,
-        "anticipation": 0.009,
-        "surprise": 0.008,
-        "anger": 0.006,
-        "fear": 0.921,
-        "disgust": 0.007,
-        "trust": 0.002
+        "joy": 0.005,
+        "sadness": 0.962,
+        "anticipation": 0.005,
+        "surprise": 0.003,
+        "anger": 0.004,
+        "fear": 0.009,
+        "disgust": 0.024,
+        "trust": 0.001
       },
       "activation": 1.0
     }
   },
   "edges": [
     {
-      "source_id": "C_4_1",
-      "target_id": "C_4_5",
-      "weight": 0.8,
-      "layer": "FCM",
-      "reasoning": "『自分は全く役に立たない無能な人間だ』という認知が『自分は全く役に立たない』という認知を強化している。"
-    },
-    {
       "source_id": "C_4_4",
-      "target_id": "C_4_1",
-      "weight": 0.7,
-      "layer": "FCM",
-      "reasoning": "『惨めさと怖さでいっぱいになり』という感情状態が『自分は全く役に立たない無能な人間だ』という認知を強化している。"
-    },
-    {
-      "source_id": "EF_fear",
-      "target_id": "C_4_1",
-      "weight": 0.85,
-      "layer": "EF",
-      "reasoning": "恐怖の感情が『自分は全く役に立たない無能な人間だ』という認知を強く歪め、自己評価を低下させている。"
-    },
-    {
-      "source_id": "EF_fear",
-      "target_id": "C_4_4",
+      "target_id": "C_4_5",
       "weight": 0.9,
+      "layer": "FCM",
+      "reasoning": "自分の詰めが甘かったという認知が、自己嫌悪感を増幅させる因果関係があると推測される。"
+    },
+    {
+      "source_id": "EF_sadness",
+      "target_id": "C_4_1",
+      "weight": 0.95,
       "layer": "EF",
-      "reasoning": "恐怖の感情が『惨めさと怖さでいっぱいになり』という認知を強化し、全体的な感情状態を悪化させている。"
+      "reasoning": "過去の選択に対する後悔が強く、悲しみの感情がこの認知ノードを強く歪めている。"
+    },
+    {
+      "source_id": "EF_sadness",
+      "target_id": "C_4_3",
+      "weight": 0.95,
+      "layer": "EF",
+      "reasoning": "過去の行動に対する後悔が強く、悲しみの感情がこの認知ノードを強く歪めている。"
     }
   ],
   "intervention": {
@@ -125,73 +117,51 @@
     "detected_loops": [],
     "edge_perturbations": [
       {
-        "source_id": "EF_fear",
-        "target_id": "C_4_4",
+        "source_id": "EF_sadness",
+        "target_id": "C_4_1",
         "layer": "EF",
-        "old_weight": 0.9,
-        "new_weight": 0.702,
-        "delta_weight": -0.198,
-        "reason": "【偏り検知】感情フィルター（EF_fear）による「惨めさと怖さでいっぱいになり」への過剰バイアス緩和",
+        "old_weight": 0.95,
+        "new_weight": 0.741,
+        "delta_weight": -0.209,
+        "reason": "【偏り検知】感情フィルター（EF_sadness）による「あの時もっと別の参考書をやっていれば」への過剰バイアス緩和",
         "is_seed": true,
         "hop_distance": 0
       },
       {
-        "source_id": "EF_fear",
-        "target_id": "C_4_1",
+        "source_id": "EF_sadness",
+        "target_id": "C_4_3",
         "layer": "EF",
-        "old_weight": 0.85,
-        "new_weight": 0.663,
-        "delta_weight": -0.187,
-        "reason": "【偏り検知】感情フィルター（EF_fear）による「自分は全く役に立たない無能な人間だ」への過剰バイアス緩和",
+        "old_weight": 0.95,
+        "new_weight": 0.741,
+        "delta_weight": -0.209,
+        "reason": "【偏り検知】感情フィルター（EF_sadness）による「あの日休まずに」への過剰バイアス緩和",
         "is_seed": true,
         "hop_distance": 0
-      },
-      {
-        "source_id": "C_4_4",
-        "target_id": "C_4_1",
-        "layer": "FCM",
-        "old_weight": 0.7,
-        "new_weight": 0.546,
-        "delta_weight": -0.154,
-        "reason": "【偏り検知】感情フィルター（EF_fear）による「自分は全く役に立たない無能な人間だ」への過剰バイアス緩和",
-        "is_seed": false,
-        "hop_distance": 1
-      },
-      {
-        "source_id": "C_4_1",
-        "target_id": "C_4_5",
-        "layer": "FCM",
-        "old_weight": 0.8,
-        "new_weight": 0.677,
-        "delta_weight": -0.123,
-        "reason": "シード「自分は全く役に立たない無能な人間だ」の緩和に伴う波及（距離1）",
-        "is_seed": false,
-        "hop_distance": 1
       }
     ],
     "node_activation_before": {
-      "C_4_1": 0.7509,
+      "C_4_1": 0.618,
       "C_4_2": 0.0503,
-      "C_4_3": 0.0503,
-      "C_4_4": 0.585,
-      "C_4_5": 0.4794
+      "C_4_3": 0.618,
+      "C_4_4": 0.0503,
+      "C_4_5": 0.184
     },
     "node_activation_after": {
-      "C_4_1": 0.6269,
+      "C_4_1": 0.5171,
       "C_4_2": 0.0503,
-      "C_4_3": 0.0503,
-      "C_4_4": 0.487,
-      "C_4_5": 0.3808
+      "C_4_3": 0.5171,
+      "C_4_4": 0.0503,
+      "C_4_5": 0.184
     },
     "activation_diff": {
-      "C_4_1": -0.124,
+      "C_4_1": -0.1009,
       "C_4_2": 0.0,
-      "C_4_3": 0.0,
-      "C_4_4": -0.098,
-      "C_4_5": -0.0986
+      "C_4_3": -0.1009,
+      "C_4_4": 0.0,
+      "C_4_5": 0.0
     },
-    "reconstructed_narrative": "リーダーから方向性がズレていると言われた時、最初はとても怖かったし、自分が無能だと感じていました。でも今は、それが私にとって成長のきっかけだったと考えています。自分の価値を否定されたわけではなく、新しい視点を取り入れるチャンスだったのです。次回はもっと自信を持って、チームと協力しながら進めていきたいと思います。",
-    "intervention_summary": "感情フィルターによる恐怖の過剰バイアスが緩和され、自己否定の認知が少しずつ和らいだことで、出来事を成長の機会として捉える視点が自然に立ち現れた。これにより、次回への具体的な行動選択肢が柔軟に考えられるようになった。",
+    "reconstructed_narrative": "合格発表の日に不合格の文字を見た時はショックでしたが、今振り返ると、あの経験は次に進むための貴重な学びだったと思います。過去の選択に後悔するよりも、今できることに集中し、次の挑戦に向けて準備を進めることが大切だと感じています。努力は決して無駄ではなく、これからの成長の糧になると信じています。",
+    "intervention_summary": "感情フィルターによる過去の選択への過剰な悲しみのバイアスが緩和され、認知構造全体が少しずつ落ち着いたことで、過去の出来事を新しい学びとして捉え、未来への希望を見出す視点が自然に湧き上がるようになった。",
     "bias_severity_score": 0.0
   }
 }
