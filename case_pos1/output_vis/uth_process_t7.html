@@ -69,28 +69,52 @@
       </thead>
       <tbody>
             <tr>
-              <td><span class="badge-seed">FCM</span></td>
-              <td><strong>友人に見せたら</strong> → <strong>すごい、使いやすいね！</strong><div class="reason-sub">【偏り検知】最大重み結合を中心とした認知構造の再均衡化</div></td>
-              <td class="num-cell">-0.80</td>
+              <td><span class="badge-seed">EF</span></td>
+              <td><strong>EF_joy</strong> → <strong>リーダーのおかげで楽しくやりきれたよ</strong><div class="reason-sub">【偏り検知】感情フィルター（EF_joy）による「リーダーのおかげで楽しくやりきれたよ」への過剰バイアス緩和</div></td>
+              <td class="num-cell">+0.90</td>
               <td class="num-cell arrow-cell">→</td>
-              <td class="num-cell after-seed">-0.62 <span class="delta-seed">(+0.18)</span></td>
+              <td class="num-cell after-seed">+0.70 <span class="delta-seed">(-0.20)</span></td>
+            </tr>
+            
+            <tr>
+              <td><span class="badge-seed">EF</span></td>
+              <td><strong>EF_joy</strong> → <strong>イベント当日は多くの参加者が笑顔で楽しんでくれて</strong><div class="reason-sub">【偏り検知】感情フィルター（EF_joy）による「イベント当日は多くの参加者が笑顔で楽しんでくれて」への過剰バイアス緩和</div></td>
+              <td class="num-cell">+0.90</td>
+              <td class="num-cell arrow-cell">→</td>
+              <td class="num-cell after-seed">+0.70 <span class="delta-seed">(-0.20)</span></td>
+            </tr>
+            
+            <tr>
+              <td><span class="badge-seed">EF</span></td>
+              <td><strong>EF_joy</strong> → <strong>いっぱいに</strong><div class="reason-sub">【偏り検知】感情フィルター（EF_joy）による「いっぱいに」への過剰バイアス緩和</div></td>
+              <td class="num-cell">+0.90</td>
+              <td class="num-cell arrow-cell">→</td>
+              <td class="num-cell after-seed">+0.70 <span class="delta-seed">(-0.20)</span></td>
             </tr>
             </tbody>
     </table>
     <div class="seed-nodes-grid">
             <div class="seed-node-box">
-              <div class="sn-title">★ 偏り検知ノード：すごい、使いやすいね！</div>
+              <div class="sn-title">★ 偏り検知ノード：いっぱいに</div>
               <div class="sn-metrics">
-                介入前活性度: <strong>0.13</strong> → 介入後活性度: <strong>0.14</strong>
-                <span class="delta-seed">実変化 Δc = +0.01</span>
+                介入前活性度: <strong>0.79</strong> → 介入後活性度: <strong>0.67</strong>
+                <span class="delta-seed">実変化 Δc = -0.12</span>
               </div>
             </div>
             
             <div class="seed-node-box">
-              <div class="sn-title">★ 偏り検知ノード：友人に見せたら</div>
+              <div class="sn-title">★ 偏り検知ノード：リーダーのおかげで楽しくやりきれたよ</div>
               <div class="sn-metrics">
-                介入前活性度: <strong>0.39</strong> → 介入後活性度: <strong>0.36</strong>
-                <span class="delta-seed">実変化 Δc = -0.03</span>
+                介入前活性度: <strong>0.60</strong> → 介入後活性度: <strong>0.50</strong>
+                <span class="delta-seed">実変化 Δc = -0.10</span>
+              </div>
+            </div>
+            
+            <div class="seed-node-box">
+              <div class="sn-title">★ 偏り検知ノード：イベント当日は多くの参加者が笑顔で楽しんでくれて</div>
+              <div class="sn-metrics">
+                介入前活性度: <strong>0.78</strong> → 介入後活性度: <strong>0.66</strong>
+                <span class="delta-seed">実変化 Δc = -0.12</span>
               </div>
             </div>
             </div>
@@ -108,21 +132,21 @@
             <div class="turn-card">
               <div class="turn-header">
                 <span class="turn-step">働きかけ #1</span>
-                <span class='badge-other-t'>時刻 t=4 の偏りへの働きかけ（波及連動）</span>
+                <span class='badge-other-t'>時刻 t=3 の偏りへの働きかけ（波及連動）</span>
               </div>
-              <div class="turn-focus-line">狙いとする偏り箇所：<strong>EF_joyによる感情フィルターの偏り</strong></div>
-              <div class="turn-speech">「エラーに直面したとき、一瞬焦ったものの、すぐに学びの機会と捉え直したのは素晴らしいですね。この視点の転換が、他の場面でも役立ちそうですか？」</div>
-              <div class="turn-effect"><strong>▶ 意図された構造変容：</strong> エラーへの過剰な焦りを和らげ、学びの機会として冷静に捉える視点の強化</div>
+              <div class="turn-focus-line">狙いとする偏り箇所：<strong>EF_joy</strong></div>
+              <div class="turn-speech">「機材の問題が発覚した時、冷静に対処できたのは、どんな気持ちや考えが支えになったのでしょうか？」</div>
+              <div class="turn-effect"><strong>▶ 意図された構造変容：</strong> 問題発生時の冷静な対処を支えた感情や信念を振り返り、感情のバランスを見直すきっかけを作る。</div>
             </div>
             
             <div class="turn-card">
               <div class="turn-header">
                 <span class="turn-step">働きかけ #2</span>
-                <span class='badge-other-t'>時刻 t=5 の偏りへの働きかけ（波及連動）</span>
+                <span class='badge-other-t'>時刻 t=8 の偏りへの働きかけ（波及連動）</span>
               </div>
-              <div class="turn-focus-line">狙いとする偏り箇所：<strong>EF_joyによる感情フィルターの偏り</strong></div>
-              <div class="turn-speech">「他の人の作品を参考にしながら、自分のスタイルを磨いていくという考え方も素敵です。これが次のプロジェクトにも活かせそうですね。」</div>
-              <div class="turn-effect"><strong>▶ 意図された構造変容：</strong> 他者のアイデアを柔軟に取り入れつつ自己スタイルを確立する視点の強化</div>
+              <div class="turn-focus-line">狙いとする偏り箇所：<strong>仲間と力を合わせることの重要性</strong></div>
+              <div class="turn-speech">「周りの協力を得ることで、どんな新しい視点や学びが生まれたと感じていますか？」</div>
+              <div class="turn-effect"><strong>▶ 意図された構造変容：</strong> 一人でやり遂げることへの固着から、仲間と協力することへの視点転換を促す。</div>
             </div>
             
   </div>
@@ -134,9 +158,9 @@
         波及したエッジ一覧（2 本）と周辺ノードの活性度変化
       </summary>
       <ul style="margin:4px 0 10px; padding-left:18px; font-size:12px;">
-        <li><span class='badge-prop'>EF / 距離1</span> EF_joy → すごい、使いやすいね！ : +0.50 → <span class='delta-prop'>+0.41 (-0.09)</span></li><li><span class='badge-prop'>EF / 距離1</span> EF_joy → 友人に見せたら : +0.50 → <span class='delta-prop'>+0.45 (-0.05)</span></li>
+        <li><span class='badge-prop'>FCM / 距離1</span> リーダーのおかげで楽しくやりきれたよ → イベント当日は多くの参加者が笑顔で楽しんでくれて : +0.70 → <span class='delta-prop'>+0.55 (-0.15)</span></li><li><span class='badge-prop'>FCM / 距離1</span> イベント当日は多くの参加者が笑顔で楽しんでくれて → いっぱいに : +0.60 → <span class='delta-prop'>+0.47 (-0.13)</span></li>
       </ul>
-      <div class='node-row'><span>ついに自分だけのスケジュール管理アプリが完成しました</span><span>0.05 → <b>0.05</b> <span class='delta-prop'>(Δc=+0.00)</span></span></div><div class='node-row'><span>実際に毎日の生活で使ってみると</span><span>0.05 → <b>0.05</b> <span class='delta-prop'>(Δc=+0.00)</span></span></div><div class='node-row'><span>実際に毎日の生活で使ってみるとすごく便利で</span><span>0.05 → <b>0.05</b> <span class='delta-prop'>(Δc=+0.00)</span></span></div>
+      
     </details>
   </div>
 </body>

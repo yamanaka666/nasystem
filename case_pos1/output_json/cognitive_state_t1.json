@@ -1,90 +1,56 @@
 {
   "time_step": 1,
-  "narrative": "ずっと便利だと思っていた自分専用のスケジュール管理アプリを、自分の手で作ってみたいと思い立ちました。プログラミングは初心者でしたが、『自分のアイデアが形になったら面白そう！』とワクワクして学習を始めました。",
-  "environment": "ずっと便利だと思っていた自分専用のスケジュール管理アプリを、自分の手で作ってみたいと思い立ちました。",
-  "action": "プログラミングは初心者でしたが、『自分のアイデアが形になったら面白そう！』とワクワクして学習を始めました。",
+  "narrative": "地域の交流イベントの企画リーダーを初めて任されました。経験がなくて少しドキドキしましたが、『新しいことに挑戦できる良いチャンスだ』とワクワクして引き受けました。",
+  "environment": "地域の交流イベントの企画リーダーを初めて任されました。",
+  "action": "経験がなくて少しドキドキしましたが、『新しいことに挑戦できる良いチャンスだ』とワクワクして引き受けました。",
   "impact": {
-    "自分のアイデアが形になったら面白そう！": 0.0,
-    "ずっと便利だと": 0.0,
-    "ずっと便利だと思っていた": 0.0,
-    "自分のアイデアが形になったら": 0.0,
-    "自分のアイデアが形になったら面白そうと": 0.0,
-    "最初の週末チュートリアルを見ながら": 1.0,
-    "自分が書いたコードで画面が動いたのを": 1.0
+    "新しいことに挑戦できる良いチャンスだ": 0.0,
+    "地域の交流イベントの企画リーダーを初めて任されました": 0.0,
+    "経験がなくて": 0.0
   },
   "is_final_step": false,
   "nodes": {
     "C_1_1": {
       "id": "C_1_1",
-      "label": "自分のアイデアが形になったら面白そう！",
+      "label": "新しいことに挑戦できる良いチャンスだ",
       "wrime_emotions": {
-        "joy": 0.039,
-        "sadness": 0.004,
-        "anticipation": 0.962,
-        "surprise": 0.003,
-        "anger": 0.002,
-        "fear": 0.003,
-        "disgust": 0.002,
-        "trust": 0.002
-      },
-      "activation": 1.0
-    },
-    "C_1_2": {
-      "id": "C_1_2",
-      "label": "ずっと便利だと",
-      "wrime_emotions": {
-        "joy": 0.045,
-        "sadness": 0.004,
-        "anticipation": 0.957,
-        "surprise": 0.003,
-        "anger": 0.002,
-        "fear": 0.003,
-        "disgust": 0.002,
-        "trust": 0.002
-      },
-      "activation": 1.0
-    },
-    "C_1_3": {
-      "id": "C_1_3",
-      "label": "ずっと便利だと思っていた",
-      "wrime_emotions": {
-        "joy": 0.046,
-        "sadness": 0.004,
-        "anticipation": 0.956,
-        "surprise": 0.003,
-        "anger": 0.002,
+        "joy": 0.098,
+        "sadness": 0.003,
+        "anticipation": 0.915,
+        "surprise": 0.002,
+        "anger": 0.001,
         "fear": 0.003,
         "disgust": 0.001,
         "trust": 0.002
       },
       "activation": 1.0
     },
-    "C_1_4": {
-      "id": "C_1_4",
-      "label": "自分のアイデアが形になったら",
+    "C_1_2": {
+      "id": "C_1_2",
+      "label": "地域の交流イベントの企画リーダーを初めて任されました",
       "wrime_emotions": {
-        "joy": 0.03,
-        "sadness": 0.006,
-        "anticipation": 0.967,
-        "surprise": 0.003,
-        "anger": 0.002,
+        "joy": 0.155,
+        "sadness": 0.002,
+        "anticipation": 0.868,
+        "surprise": 0.002,
+        "anger": 0.001,
         "fear": 0.003,
-        "disgust": 0.002,
+        "disgust": 0.001,
         "trust": 0.002
       },
       "activation": 1.0
     },
-    "C_1_5": {
-      "id": "C_1_5",
-      "label": "自分のアイデアが形になったら面白そうと",
+    "C_1_3": {
+      "id": "C_1_3",
+      "label": "経験がなくて",
       "wrime_emotions": {
-        "joy": 0.041,
-        "sadness": 0.004,
-        "anticipation": 0.961,
-        "surprise": 0.003,
-        "anger": 0.002,
-        "fear": 0.003,
-        "disgust": 0.002,
+        "joy": 0.134,
+        "sadness": 0.003,
+        "anticipation": 0.89,
+        "surprise": 0.002,
+        "anger": 0.001,
+        "fear": 0.005,
+        "disgust": 0.001,
         "trust": 0.002
       },
       "activation": 1.0
@@ -93,31 +59,38 @@
   "edges": [
     {
       "source_id": "C_1_1",
-      "target_id": "C_1_4",
-      "weight": 0.8,
-      "layer": "FCM",
-      "reasoning": "『自分のアイデアが形になったら面白そう！』という認知が『自分のアイデアが形になったら』という具体的な行動への期待を強化している。"
-    },
-    {
-      "source_id": "C_1_4",
-      "target_id": "C_1_5",
+      "target_id": "C_1_2",
       "weight": 0.7,
       "layer": "FCM",
-      "reasoning": "『自分のアイデアが形になったら』という期待が『面白そうと』感じる認知を強化している。"
+      "reasoning": "『新しいことに挑戦できる良いチャンスだ』という認識が、地域の交流イベントの企画リーダーを任されたことに対する前向きな期待感を強化している。"
+    },
+    {
+      "source_id": "C_1_3",
+      "target_id": "C_1_2",
+      "weight": -0.3,
+      "layer": "FCM",
+      "reasoning": "『経験がなくて』という認識が、企画リーダーを任されたことに対する不安感を若干弱めているが、全体的な期待感には大きな影響を与えていない。"
     },
     {
       "source_id": "EF_anticipation",
       "target_id": "C_1_1",
-      "weight": 0.85,
+      "weight": 0.9,
       "layer": "EF",
-      "reasoning": "『自分のアイデアが形になったら面白そう！』という認知が強い期待感（anticipation）によってさらに強化されている。"
+      "reasoning": "『新しいことに挑戦できる良いチャンスだ』という認識が、強い期待感によってさらに強化されている。"
     },
     {
       "source_id": "EF_anticipation",
-      "target_id": "C_1_4",
-      "weight": 0.9,
+      "target_id": "C_1_2",
+      "weight": 0.85,
       "layer": "EF",
-      "reasoning": "『自分のアイデアが形になったら』という認知が期待感（anticipation）によって強く影響を受けている。"
+      "reasoning": "企画リーダーを任されたことに対する期待感が、全体的なポジティブな受け止め方を強化している。"
+    },
+    {
+      "source_id": "EF_anticipation",
+      "target_id": "C_1_3",
+      "weight": 0.8,
+      "layer": "EF",
+      "reasoning": "経験不足に対する不安感が、期待感によってある程度緩和されている。"
     }
   ],
   "intervention": {
@@ -126,72 +99,77 @@
     "edge_perturbations": [
       {
         "source_id": "EF_anticipation",
-        "target_id": "C_1_4",
+        "target_id": "C_1_1",
         "layer": "EF",
         "old_weight": 0.9,
         "new_weight": 0.702,
         "delta_weight": -0.198,
-        "reason": "【偏り検知】感情フィルター（EF_anticipation）による「自分のアイデアが形になったら」への過剰バイアス緩和",
+        "reason": "【偏り検知】感情フィルター（EF_anticipation）による「新しいことに挑戦できる良いチャンスだ」への過剰バイアス緩和",
         "is_seed": true,
         "hop_distance": 0
       },
       {
         "source_id": "EF_anticipation",
-        "target_id": "C_1_1",
+        "target_id": "C_1_2",
         "layer": "EF",
         "old_weight": 0.85,
         "new_weight": 0.663,
         "delta_weight": -0.187,
-        "reason": "【偏り検知】感情フィルター（EF_anticipation）による「自分のアイデアが形になったら面白そう！」への過剰バイアス緩和",
+        "reason": "【偏り検知】感情フィルター（EF_anticipation）による「地域の交流イベントの企画リーダーを初めて任されました」への過剰バイアス緩和",
+        "is_seed": true,
+        "hop_distance": 0
+      },
+      {
+        "source_id": "EF_anticipation",
+        "target_id": "C_1_3",
+        "layer": "EF",
+        "old_weight": 0.8,
+        "new_weight": 0.624,
+        "delta_weight": -0.176,
+        "reason": "【偏り検知】感情フィルター（EF_anticipation）による「経験がなくて」への過剰バイアス緩和",
         "is_seed": true,
         "hop_distance": 0
       },
       {
         "source_id": "C_1_1",
-        "target_id": "C_1_4",
+        "target_id": "C_1_2",
         "layer": "FCM",
-        "old_weight": 0.8,
-        "new_weight": 0.624,
-        "delta_weight": -0.176,
-        "reason": "【偏り検知】感情フィルター（EF_anticipation）による「自分のアイデアが形になったら」への過剰バイアス緩和",
+        "old_weight": 0.7,
+        "new_weight": 0.546,
+        "delta_weight": -0.154,
+        "reason": "【偏り検知】感情フィルター（EF_anticipation）による「地域の交流イベントの企画リーダーを初めて任されました」への過剰バイアス緩和",
         "is_seed": false,
         "hop_distance": 1
       },
       {
-        "source_id": "C_1_4",
-        "target_id": "C_1_5",
+        "source_id": "C_1_3",
+        "target_id": "C_1_2",
         "layer": "FCM",
-        "old_weight": 0.7,
-        "new_weight": 0.592,
-        "delta_weight": -0.108,
-        "reason": "シード「自分のアイデアが形になったら」の緩和に伴う波及（距離1）",
+        "old_weight": -0.3,
+        "new_weight": -0.234,
+        "delta_weight": 0.066,
+        "reason": "【偏り検知】感情フィルター（EF_anticipation）による「地域の交流イベントの企画リーダーを初めて任されました」への過剰バイアス緩和",
         "is_seed": false,
         "hop_distance": 1
       }
     ],
     "node_activation_before": {
-      "C_1_1": 0.5714,
-      "C_1_2": 0.0503,
-      "C_1_3": 0.0503,
-      "C_1_4": 0.7884,
-      "C_1_5": 0.4453
+      "C_1_1": 0.5721,
+      "C_1_2": 0.6733,
+      "C_1_3": 0.5249
     },
     "node_activation_after": {
-      "C_1_1": 0.4747,
-      "C_1_2": 0.0503,
-      "C_1_3": 0.0503,
-      "C_1_4": 0.6661,
-      "C_1_5": 0.3552
+      "C_1_1": 0.4754,
+      "C_1_2": 0.5559,
+      "C_1_3": 0.4338
     },
     "activation_diff": {
       "C_1_1": -0.0967,
-      "C_1_2": 0.0,
-      "C_1_3": 0.0,
-      "C_1_4": -0.1223,
-      "C_1_5": -0.0901
+      "C_1_2": -0.1174,
+      "C_1_3": -0.0911
     },
-    "reconstructed_narrative": "自分専用のスケジュール管理アプリを作りたいと思い立った時は、初心者ながらもワクワクしていました。今はその気持ちを少し落ち着かせて、現実的なステップを踏んでいこうと思います。アイデアが形になる過程も楽しみつつ、学びながら進めていくことに価値があると感じています。",
-    "intervention_summary": "感情フィルターの過剰な期待が緩和され、アイデアが形になることへの過度な興奮が落ち着いた結果、現実的な視点でプロジェクトに取り組む姿勢が生まれました。これにより、学習過程そのものを楽しむ余裕が生まれています。",
+    "reconstructed_narrative": "地域の交流イベントの企画リーダーを初めて任されました。最初は少しドキドキしましたが、経験がないことを不安に思うよりも、学びの機会として捉えることができるようになりました。新しい挑戦には不安もありますが、それを乗り越えることで成長できると感じています。",
+    "intervention_summary": "認知構造全体の変容により、過剰な期待や不安が緩和され、経験不足を不安視するよりも学びの機会と捉える柔軟な視点が生まれました。これにより、新しい挑戦に対するバランスの取れた期待と不安が自然に語られるようになりました。",
     "bias_severity_score": 0.0
   }
 }

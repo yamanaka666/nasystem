@@ -154,9 +154,26 @@
   }
 
   .vis-toolbar {
-    padding: 8px 14px; background: #f8fafc; border-bottom: 1px solid #e2e8f0;
-    display: flex; justify-content: space-between; align-items: center; font-size: 12px; flex-shrink: 0;
+    padding: 10px 14px; background: #f8fafc; border-bottom: 1px solid #e2e8f0;
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 10px; font-size: 12px; flex-shrink: 0;
   }
+  .toolbar-left {
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  #graphTitle {
+    font-size: 14px; font-weight: bold; color: #0f172a;
+  }
+  .time-btn-group {
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  }
+  .time-btn {
+    padding: 6px 14px; border: none; border-radius: 6px;
+    background: #dce3ec; color: #0f172a; font-size: 12.5px; font-weight: bold;
+    cursor: pointer; transition: background-color 0.15s, color 0.15s;
+  }
+  .time-btn:hover { background: #cbd5e1; }
+  .time-btn.active { background: #047857; color: #fff; }
   .vis-meta {
     padding: 8px 14px; background: #eff6ff; color: #1e3a8a; font-size: 12px; border-bottom: 1px solid #dbeafe; flex-shrink: 0;
   }
@@ -200,11 +217,11 @@
         <button class="close-drawer-btn" onclick="closeDrawer()" title="閉じる">✕</button>
       </div>
       <div class="vis-toolbar">
-        <div>
+        <div class="toolbar-left">
           <strong id="graphTitle">認知構造ネットワーク</strong>
-          <select id="stepSelector" onchange="onSelectTimeStep()" style="margin-left:8px; padding:2px 6px;"></select>
+          <div id="timeBtnGroup" class="time-btn-group"></div>
         </div>
-        <a id="openNewTabLink" href="#" target="_blank" style="color:#2563eb; font-weight:bold; text-decoration:none;">別タブで開く ↗</a>
+        <a id="openNewTabLink" href="#" target="_blank" style="color:#2563eb; font-weight:bold; text-decoration:none; white-space:nowrap;">別タブで開く ↗</a>
       </div>
       <div id="visMeta" class="vis-meta">発話横のボタンまたは右上から認知構造・u_thの作用を確認できます。</div>
       <div class="vis-frame-wrap">
@@ -229,20 +246,42 @@
   let currentTimeStep = data.time_steps[0] || 1;
   let autoTimer = null;
 
-  function init() {
-    const sel = document.getElementById("stepSelector");
-    data.time_steps.forEach(t => {
-      const opt = document.createElement("option");
-      opt.value = t;
-      opt.textContent = `時刻 t=${t}`;
-      sel.appendChild(opt);
-    });
+    function init() {
+    renderTimeButtons();
     setupResizer();
     updateProgress();
     if (data.chat_steps.length > 0) {
       nextTurn();
     }
   }
+
+  function renderTimeButtons() {
+    const group = document.getElementById("timeBtnGroup");
+    if (!group) return;
+    group.innerHTML = "";
+    data.time_steps.forEach(t => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "time-btn" + (Number(t) === Number(currentTimeStep) ? " active" : "");
+      btn.dataset.time = String(t);
+      btn.textContent = `t=${t}`;
+      btn.addEventListener("click", () => onSelectTimeStep(Number(t)));
+      group.appendChild(btn);
+    });
+  }
+
+  function updateTimeButtons(activeT) {
+    document.querySelectorAll("#timeBtnGroup .time-btn").forEach(btn => {
+      btn.classList.toggle("active", Number(btn.dataset.time) === Number(activeT));
+    });
+  }
+
+  function onSelectTimeStep(t) {
+    currentTimeStep = Number(t);
+    updateTimeButtons(currentTimeStep);
+    switchVisTab(currentVisMode);
+  }
+
 
   function setupResizer() {
     const resizer = document.getElementById("dragResizer");
@@ -471,7 +510,7 @@
     document.getElementById("phaseBadge").textContent = step.phase_label;
     document.getElementById("visMeta").textContent = step.meta_info;
     currentTimeStep = step.time_step;
-    document.getElementById("stepSelector").value = currentTimeStep;
+    updateTimeButtons(currentTimeStep);
 
     switchVisTab(step.graph_tab || "before");
     updateProgress();
@@ -489,7 +528,7 @@
   function inspectGraph(timeStep, mode, metaText) {
     if (!structureUnlocked) return;
     currentTimeStep = timeStep;
-    document.getElementById("stepSelector").value = timeStep;
+    updateTimeButtons(timeStep);
     if (metaText) {
       document.getElementById("visMeta").textContent = metaText;
     }
@@ -520,18 +559,14 @@
       targetFile = `cognitive_after_t${currentTimeStep}.html`;
       title = `t=${currentTimeStep} 再構築された認知構造（変容後）`;
     } else if (mode === "uth") {
-      targetFile = `intervention_comparison.html?t=${currentTimeStep}`;
+      targetFile = `intervention_comparison.html?t=${currentTimeStep}&embed=1`;
       title = `全時系列 u_th 変容前後の全体比較（t=${currentTimeStep} 表示中）`;
     }
 
     document.getElementById("graphTitle").textContent = title;
     document.getElementById("graphFrame").src = targetFile;
-    document.getElementById("openNewTabLink").href = targetFile;
-  }
-
-  function onSelectTimeStep() {
-    currentTimeStep = parseInt(document.getElementById("stepSelector").value, 10);
-    switchVisTab(currentVisMode);
+    document.getElementById("openNewTabLink").href =
+      mode === "uth" ? `intervention_comparison.html?t=${currentTimeStep}` : targetFile;
   }
 
   function openDrawer() {
